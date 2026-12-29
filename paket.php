@@ -1,6 +1,7 @@
 <?php
 require_once __DIR__ . '/includes/header.php';
 require_once __DIR__ . '/includes/card.php';
+ensure_installed();
 
 $slug = preg_replace('/\.html$/', '', $_GET['slug'] ?? '');
 if ($slug === '' && PRETTY_URL) {

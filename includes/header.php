@@ -4,6 +4,7 @@ require_once __DIR__ . '/helpers.php';
 require_once __DIR__ . '/icons.php';
 
 function site_header(string $title, string $desc = '', string $active = 'beranda', string $bodyClass = '', array $seo = []): void {
+    ensure_installed();
     $site = setting('site_name', APP_NAME);
     $desc = ($seo['desc'] ?? '') ?: ($desc ?: setting('meta_desc'));
     $ogImage = $seo['image'] ?? '';

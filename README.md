@@ -24,7 +24,14 @@ artikel, kontak, dan dashboard admin lengkap.
 | `assets/` | CSS, JavaScript, ilustrasi SVG (`assets/img/`) |
 | `data/` | Folder data SQLite (dipakai hanya jika `DB_DRIVER = sqlite`) |
 
-## 2. Cara Instalasi di Hosting (cPanel)
+## 2. Cara Instalasi di Hosting (cPanel / Hostinger)
+
+**Hostinger:** buat database di hPanel → **Databases → MySQL Databases** (catat *database name*, *username*, *password*,
+dan *hostname* — Hostinger baru tidak selalu `localhost`). Isi keempatnya di `config/config.php`.
+
+**Jika beranda masih tampil kosong / gelap:** itu artinya database belum terisi. Buka `https://domainanda/install.php`
+dan ikuti pesan di layar. Versi terbaru juga otomatis mengarahkan beranda ke `install.php` selama database belum terisi,
+dan menampilkan halaman bantuan berisi penyebab (host salah, database belum dibuat, kata sandi salah) bila koneksi gagal.
 
 1. Buat database MySQL di cPanel → **MySQL Databases** (catat nama DB, user, password).
 2. Buka `config/config.php`, isi:
@@ -46,7 +53,7 @@ artikel, kontak, dan dashboard admin lengkap.
 
 Catatan:
 - Jika hosting tidak mendukung `.htaccess`, set `PRETTY_URL` menjadi `false`. Semua link otomatis berubah ke bentuk `kategori.php?slug=...`.
-- PHP minimal 8.0 dengan ekstensi `pdo_mysql` (bawaan semua hosting).
+- PHP 7.4 sampai 8.3 dengan ekstensi `pdo_mysql` (bawaan semua hosting). Sudah diuji di MariaDB 11.4 dan PHP 8.3.
 
 ### Uji coba lokal tanpa MySQL (XAMPP / PHP bawaan)
 

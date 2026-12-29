@@ -1,6 +1,7 @@
 <?php
 require_once __DIR__ . '/includes/header.php';
 require_once __DIR__ . '/includes/card.php';
+ensure_installed();
 $GLOBALS['no_flashes'] = true;
 
 $slides = rows("SELECT * FROM slides WHERE status = 1 ORDER BY sort, id");

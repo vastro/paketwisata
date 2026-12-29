@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/includes/header.php';
+ensure_installed();
 
 $errors = []; $sent = false;
 if (is_post()) {

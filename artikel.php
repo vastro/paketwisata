@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/includes/header.php';
+ensure_installed();
 
 $slug = preg_replace('/\.html$/', '', $_GET['slug'] ?? '');
 if ($slug === '' && PRETTY_URL) {

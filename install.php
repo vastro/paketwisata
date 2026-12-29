@@ -5,6 +5,7 @@
    Aman dijalankan ulang: tabel & data lama tidak diubah.
    HAPUS file ini setelah selesai.
    ============================================================ */
+define('INSTALLING', true);
 require_once __DIR__ . '/config/config.php';
 require_once __DIR__ . '/includes/helpers.php';
 require_once __DIR__ . '/includes/seed.php';

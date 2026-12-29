@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/includes/header.php';
+ensure_installed();
 
 $all = rows("SELECT * FROM articles WHERE status = 'publish' ORDER BY created_at DESC");
 $GLOBALS['current_pkg'] = null;

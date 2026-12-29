@@ -2,7 +2,29 @@
 /* Fungsi bantu umum (dipakai website publik dan admin) */
 
 require_once __DIR__ . '/../config/config.php';
+
+// Polyfill agar berjalan di PHP 7.4 (hosting lama)
+if (!function_exists('str_contains')) {
+    function str_contains(string $h, string $n): bool { return $n === '' || strpos($h, $n) !== false; }
+    function str_starts_with(string $h, string $n): bool { return $n === '' || strncmp($h, $n, strlen($n)) === 0; }
+    function str_ends_with(string $h, string $n): bool { return $n === '' || substr($h, -strlen($n)) === $n; }
+}
+
 require_once __DIR__ . '/db.php';
+
+/** Jika database belum terisi (belum ada admin) dan installer masih ada, arahkan ke install.php
+ *  supaya pengunjung tidak melihat halaman kosong. Tidak berjalan di folder admin. */
+function ensure_installed(): void {
+    if (defined('INSTALLING') || !is_file(__DIR__ . '/../install.php')) return;
+    $path = (string)parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH);
+    if (str_contains($path, '/admin') || str_contains($path, 'install')) return;
+    try {
+        if ((int)val("SELECT COUNT(*) FROM users") > 0) return;
+    } catch (Throwable $t) { /* tabel belum ada */ }
+    if (headers_sent()) return;
+    header('Location: ' . u('install.php'));
+    exit;
+}
 
 // ---------- Output ----------
 function e(?string $s): string { return htmlspecialchars((string)$s, ENT_QUOTES, 'UTF-8'); }
@@ -132,8 +154,9 @@ function setting(string $key, string $default = ''): string {
     return array_key_exists($key, $cache) && $cache[$key] !== '' ? $cache[$key] : $default;
 }
 function set_setting(string $key, string $value): void {
-    $st = q("UPDATE settings SET v = ? WHERE k = ?", [$value, $key]);
-    if ($st->rowCount() === 0) q("INSERT INTO settings (k, v) VALUES (?, ?)", [$key, $value]);
+    // Jangan mengandalkan rowCount: MySQL mengembalikan 0 walau baris cocok tetapi nilainya tidak berubah.
+    if (val("SELECT COUNT(*) FROM settings WHERE k = ?", [$key]) > 0) q("UPDATE settings SET v = ? WHERE k = ?", [$value, $key]);
+    else q("INSERT INTO settings (k, v) VALUES (?, ?)", [$key, $value]);
 }
 function categories(string $extra = ''): array {
     return rows("SELECT * FROM categories $extra ORDER BY sort, id");
@@ -173,7 +196,7 @@ function flash_html(): string {
     unset($_SESSION['flash']);
     return '<div class="alert alert-' . e($t) . '">' . e($m) . '</div>';
 }
-function redirect(string $to): never { header('Location: ' . $to); exit; }
+function redirect(string $to): void { header('Location: ' . $to); exit; }
 function is_post(): bool { return $_SERVER['REQUEST_METHOD'] === 'POST'; }
 
 // ---------- Upload gambar ----------
