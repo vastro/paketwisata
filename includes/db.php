@@ -21,6 +21,8 @@ function db(): PDO {
                 PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
                 PDO::ATTR_EMULATE_PREPARES => false,
             ]);
+            // Collation koneksi dibuat eksplisit agar sama dengan tabel (hindari error 1267 Illegal mix of collations).
+            $pdo->exec("SET NAMES utf8mb4 COLLATE utf8mb4_unicode_ci");
         }
     } catch (Throwable $t) {
         db_fail($t, DB_DRIVER);

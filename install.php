@@ -19,7 +19,7 @@ try {
     $isSqlite = DB_DRIVER === 'sqlite';
     $id  = $isSqlite ? 'INTEGER PRIMARY KEY AUTOINCREMENT' : 'INT AUTO_INCREMENT PRIMARY KEY';
     $now = $isSqlite ? "DATETIME DEFAULT (datetime('now','localtime'))" : 'DATETIME DEFAULT CURRENT_TIMESTAMP';
-    $tail = $isSqlite ? '' : ' ENGINE=InnoDB DEFAULT CHARSET=utf8mb4';
+    $tail = $isSqlite ? '' : ' ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE utf8mb4_unicode_ci';
 
     $schemas = [
         'settings' => "CREATE TABLE IF NOT EXISTS settings (k VARCHAR(60) PRIMARY KEY, v TEXT NOT NULL)$tail",
@@ -89,6 +89,20 @@ try {
             db()->exec("ALTER TABLE $table ADD COLUMN " . ($isSqlite ? $def[0] : ($def[1] ?? $def[0])));
             $repaired++;
         }
+    }
+    // Kolase (collation) dibuat seragam utf8mb4_unicode_ci. Kolase koneksi dan kolase tabel yang
+    // berbeda membuat query pembandingan teks gagal: error 1267 "Illegal mix of collations".
+    $tables = ['settings', 'users', 'categories', 'packages', 'articles', 'slides', 'testimonials', 'bookings', 'messages'];
+    $converted = 0;
+    if (!$isSqlite) {
+        foreach ($tables as $table) {
+            $info = row("SELECT table_collation AS c FROM information_schema.tables WHERE table_schema = ? AND table_name = ?", [DB_NAME, $table]);
+            if ($info && $info['c'] !== null && $info['c'] !== 'utf8mb4_unicode_ci') {
+                try { db()->exec("ALTER TABLE $table CONVERT TO CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci"); $converted++; }
+                catch (Throwable $t) { $steps[] = 'Kolase <b>' . e($table) . '</b> tidak bisa diubah: ' . e($t->getMessage()); }
+            }
+        }
+        if ($converted) $steps[] = "Kolase <b>$converted</b> tabel diseragamkan menjadi utf8mb4_unicode_ci";
     }
     if ($repaired) $steps[] = "Struktur database diperbaiki: <b>$repaired</b> kolom yang kurang sudah ditambahkan";
     $addSettings = ['color_primary' => '', 'color_accent' => '', 'color_dark' => '', 'logo' => '', 'favicon' => '',
