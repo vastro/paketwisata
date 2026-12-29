@@ -71,8 +71,13 @@ function site_header(string $title, string $desc = '', string $active = 'beranda
 <header class="nav" id="nav">
   <div class="wrap nav-in">
     <a class="brand" href="<?= u() ?>" aria-label="<?= e($site) ?>">
-      <?php if ($logo = setting('logo')): ?><img class="brand-img" src="<?= img_url($logo) ?>" alt="<?= e($site) ?>"><?php else: ?><span class="brand-mark"><?= icon('compass', 26) ?></span><?php endif; ?>
-      <span class="brand-text"><b><?= e($site) ?></b><small><?= e(setting('tagline')) ?></small></span>
+      <?php if ($logo = setting('logo')): ?>
+        <?php /* Logo wide: judul situs & tagline disembunyikan, gaya seperti rentalanjogja.com */ ?>
+        <img class="brand-img" src="<?= img_url($logo) ?>" alt="<?= e($site) ?>" width="<?= (int)setting('logo_w', 275) ?>" height="<?= (int)setting('logo_h', 92) ?>">
+      <?php else: ?>
+        <span class="brand-mark"><?= icon('compass', 26) ?></span>
+        <span class="brand-text"><b><?= e($site) ?></b><small><?= e(setting('tagline')) ?></small></span>
+      <?php endif; ?>
     </a>
     <nav class="menu" id="menu" aria-label="Menu utama">
       <a class="<?= $active === 'beranda' ? 'active' : '' ?>" href="<?= u() ?>">Beranda</a>
@@ -106,8 +111,10 @@ function site_footer(): void {
 <footer class="footer">
   <div class="wrap footer-grid">
     <div>
-      <a class="brand brand-light" href="<?= u() ?>"><?php if ($logo = setting('logo')): ?><img class="brand-img" src="<?= img_url($logo) ?>" alt=""><?php else: ?><span class="brand-mark"><?= icon('compass', 26) ?></span><?php endif; ?>
-        <span class="brand-text"><b><?= e(setting('site_name', APP_NAME)) ?></b><small><?= e(setting('tagline')) ?></small></span></a>
+      <?php $flogo = setting('logo_footer') ?: setting('logo'); ?>
+      <a class="brand brand-light" href="<?= u() ?>"><?php if ($flogo): ?><img class="brand-img" src="<?= img_url($flogo) ?>" alt="<?= e(setting('site_name', APP_NAME)) ?>" width="<?= (int)setting('logo_fw', 180) ?>" height="<?= (int)setting('logo_fh', 55) ?>">
+        <?php else: ?><span class="brand-mark"><?= icon('compass', 26) ?></span>
+        <span class="brand-text"><b><?= e(setting('site_name', APP_NAME)) ?></b><small><?= e(setting('tagline')) ?></small></span><?php endif; ?></a>
       <p class="muted mt"><?= e(excerpt(setting('about'), 220)) ?></p>
       <div class="socials">
         <?php if (setting('instagram')): ?><a href="<?= e(setting('instagram')) ?>" target="_blank" rel="noopener" aria-label="Instagram"><?= icon('ig', 18) ?></a><?php endif; ?>

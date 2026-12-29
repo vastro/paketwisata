@@ -34,7 +34,11 @@ function admin_header(string $title, string $active = ''): void {
 <body>
 <aside class="sb" id="sb">
   <a class="brand" href="<?= u(ADMIN_PATH . '/index.php') ?>">
-    <span class="brand-mark"><?= icon('compass', 22) ?></span>
+    <?php if ($logo = setting('logo')): ?>
+      <img class="brand-img" src="<?= img_url($logo) ?>" alt="<?= e(setting('site_name', APP_NAME)) ?>" style="max-height:44px;max-width:190px;width:auto;height:auto">
+    <?php else: ?>
+      <span class="brand-mark"><?= icon('compass', 22) ?></span>
+    <?php endif; ?>
     <span class="brand-text"><b>Admin Panel</b><small><?= e(setting('site_name', APP_NAME)) ?></small></span>
   </a>
   <nav class="sb-nav">
@@ -91,6 +95,19 @@ function opts(array $list, $selected, string $key = 'id', string $label = 'name'
     foreach ($list as $it) $o .= '<option value="' . e($it[$key]) . '" ' . ((string)$it[$key] === (string)$selected ? 'selected' : '') . '>' . e($it[$label]) . '</option>';
     return $o;
 }
+
+/** Kotak pratinjau logo dengan latar papan catur (menandai area transparan), sesuai ukuran tersimpan. */
+function logo_preview(?string $file, bool $footer = false): string {
+    $w = (int)setting($footer ? 'logo_fw' : 'logo_w', $footer ? 180 : 275);
+    $h = (int)setting($footer ? 'logo_fh' : 'logo_h', $footer ? 55 : 92);
+    if ($file) {
+        $img = '<img src="' . img_url($file) . '" alt="Pratinjau logo" style="width:' . min($w, 340) . 'px;height:' . min($h, 120) . 'px;object-fit:contain">';
+    } else {
+        $img = '<span class="logo-none">Belum ada logo</span>';
+    }
+    return '<div class="logo-prev" style="min-height:' . min($h + 22, 140) . 'px">' . $img . '</div>';
+}
+
 function image_picker(string $name, string $current): string {
     $files = array_values(array_diff(scandir(__DIR__ . '/../../assets/img'), ['.', '..']));
     sort($files);

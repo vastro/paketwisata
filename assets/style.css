@@ -401,8 +401,8 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 18px 0; }
 }
 
 /* v2: logo, label kategori, kartu mobile rapi */
-.brand-img { height: 44px; width: auto; max-width: 200px; object-fit: contain; flex: none; }
-.footer .brand-img { height: 36px; max-width: 120px; }
+.brand-img { height: auto; width: auto; max-height: 76px; max-width: 300px; object-fit: contain; flex: none; } /* logo wide tetap proporsional, gaya rentalanjogja.com */
+.footer .brand-img { max-height: 60px; max-width: 200px; }
 .footer .brand { flex-wrap: wrap; row-gap: 6px; }
 .brand-text { min-width: 0; }
 .brand-text b { white-space: nowrap; }
@@ -410,7 +410,7 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 18px 0; }
 @media (max-width: 820px) {
   .menu.open { transform: none; visibility: visible; }
   .menu { visibility: hidden; transition: transform .3s, visibility .3s; }
-  .brand-img { height: 38px; }
+  .brand-img { max-height: 56px; max-width: 220px; }
   html { scroll-padding-bottom: 90px; }
   .cards-3.cardlist .card-body { min-width: 0; }
   .cards-3.cardlist .card-cat { font-size: 10.5px; letter-spacing: .08em; }

@@ -25,9 +25,14 @@ if (is_post() && isset($_POST['save_maps'])) {
 }
 if (is_post() && isset($_POST['save_look'])) {
     csrf_check();
-    foreach (['logo', 'favicon'] as $k) {
+    foreach (['logo', 'logo_footer', 'favicon'] as $k) {
         try { $up = handle_upload($k . '_upload'); if ($up === null && !empty($_POST['remove_' . $k])) $up = ''; if ($up !== null) set_setting($k, $up); }
         catch (Throwable $t) { $err = $t->getMessage(); }
+    }
+    foreach (['logo_w' => 275, 'logo_h' => 92, 'logo_fw' => 180, 'logo_fh' => 55] as $k => $d) {
+        $n = (int)($_POST[$k] ?? $d);
+        if ($n < 10) $n = $d; if ($n > 1000) $n = 1000;
+        set_setting($k, (string)$n);
     }
     foreach ($colorFields as $k => $f) {
         $c = strtolower(trim($_POST[$k] ?? '')); $old = setting($k, $f[1]);
@@ -73,19 +78,57 @@ $tabs = [['identitas', 'Identitas & Kontak'], ['tampilan', 'Logo, Favicon & Warn
 
 <?php elseif ($tab === 'tampilan'): $c1 = setting('color_primary', '#b4441f'); $c2 = setting('color_accent', '#d9a441'); $c3 = setting('color_dark', '#1e1814'); ?>
 <form method="post" enctype="multipart/form-data" class="form panel"><?= csrf_field() ?><input type="hidden" name="save_look" value="1">
-  <div class="panel-head"><h2 class="sect-title"><?= icon('image') ?> Logo & Favicon</h2><button class="btn btn-primary btn-sm">Simpan</button></div>
+  <div class="panel-head"><h2 class="sect-title"><?= icon('image') ?> Logo &amp; Favicon</h2><button class="btn btn-primary btn-sm">Simpan</button></div>
   <div class="form-grid">
-    <div class="field"><span>Logo utama (header)</span>
-      <div class="logo-prev mb"><img src="<?= setting('logo') ? img_url(setting('logo')) : u('assets/favicon.svg') ?>" alt="Logo saat ini"></div>
+    <div class="field"><span><b>Logo utama</b> &mdash; format wide (tampil di navbar &amp; admin)</span>
+      <?= logo_preview(setting('logo')) ?>
       <input type="file" name="logo_upload" accept="image/*">
-      <label class="check"><input type="checkbox" name="remove_logo" value="1"> Hapus logo, kembali ke logo bawaan</label>
-      <small class="hint">PNG/WEBP/SVG transparan, tinggi maksimal 60 px (otomatis diskalakan). Tanpa logo teks, nama situs tetap tampil di sebelahnya.</small></div>
-    <div class="field"><span>Favicon (ikon tab browser)</span>
-      <div class="logo-prev mb"><img src="<?= setting('favicon') ? img_url(setting('favicon')) : u('assets/favicon.svg') ?>" alt="Favicon saat ini" style="max-height:32px;max-width:32px"></div>
-      <input type="file" name="favicon_upload" accept="image/*">
-      <label class="check"><input type="checkbox" name="remove_favicon" value="1"> Kembalikan ke favicon bawaan</label>
-      <small class="hint">Persegi, disarankan PNG 64×64 atau SVG. Muat ulang tab untuk melihat perubahan.</small></div>
+      <label class="check"><input type="checkbox" name="remove_logo" value="1"> Hapus logo, kembali ke teks nama situs</label>
+      <small class="hint">PNG/SVG/WebP latar transparan paling ideal, format wide (mis. 275&times;80). Pola kotak-kotak = area transparan; di situs logo tampil apa adanya tanpa latar putih. Saat ini: <code><?= setting('logo') ? 'assets/img/' . e(setting('logo')) : '(kosong &mdash; memakai teks nama situs)' ?></code></small></div>
+    <div class="field"><span><b>Logo footer</b> (kosongkan bila ingin memakai logo utama)</span>
+      <?= logo_preview(setting('logo_footer'), true) ?>
+      <input type="file" name="logo_footer_upload" accept="image/*">
+      <label class="check"><input type="checkbox" name="remove_logo_footer" value="1"> Hapus logo footer (pakai logo utama)</label>
+      <small class="hint">Versi logo untuk latar gelap bila warnanya berbeda. Saat ini: <code><?= setting('logo_footer') ? 'assets/img/' . e(setting('logo_footer')) : '(kosong &mdash; memakai logo utama)' ?></code></small></div>
   </div>
+  <div class="form-grid">
+    <div class="field"><span><b>Ukuran logo header</b> &mdash; lebar &times; tinggi (px)</span>
+      <div class="swatches">
+        <input type="number" name="logo_w" value="<?= (int)setting('logo_w', 275) ?>" min="10" max="1000" style="width:90px"> &times;
+        <input type="number" name="logo_h" value="<?= (int)setting('logo_h', 92) ?>" min="10" max="1000" style="width:90px">
+      </div>
+      <small class="hint">Default wide 275 &times; 92. Pratinjau logo utama di atas ikut menyesuaikan langsung. Di ponsel logo otomatis diperkecil agar navbar tetap rapi.</small></div>
+    <div class="field"><span><b>Ukuran logo footer</b> &mdash; lebar &times; tinggi (px)</span>
+      <div class="swatches">
+        <input type="number" name="logo_fw" value="<?= (int)setting('logo_fw', 180) ?>" min="10" max="1000" style="width:90px"> &times;
+        <input type="number" name="logo_fh" value="<?= (int)setting('logo_fh', 55) ?>" min="10" max="1000" style="width:90px">
+      </div>
+      <small class="hint">Default wide 180 &times; 55. Gambar tidak gepeng &amp; tidak terpotong (object-fit contain).</small></div>
+  </div>
+  <div class="field"><span><b>Favicon</b> (ikon tab browser)</span>
+    <div class="logo-prev favicon"><img src="<?= setting('favicon') ? img_url(setting('favicon')) : u('assets/favicon.svg') ?>" alt="Favicon saat ini"></div>
+    <input type="file" name="favicon_upload" accept="image/*">
+    <label class="check"><input type="checkbox" name="remove_favicon" value="1"> Kembalikan ke favicon bawaan</label>
+    <small class="hint">Persegi, disarankan 64&times;64. Saat ini: <code><?= setting('favicon') ? 'assets/img/' . e(setting('favicon')) : '(bawaan)' ?></code>. Muat ulang tab browser untuk melihat favicon baru.</small></div>
+  <script>
+  // Pratinjau ikut berubah begitu file dipilih; angka ukuran mengubah pratinjau logo langsung.
+  document.querySelectorAll('input[type=file]').forEach(function (f) {
+    f.addEventListener('change', function () {
+      if (!f.files || !f.files[0]) return;
+      var box = f.closest('.field');
+      var img = box.querySelector('.logo-prev img');
+      if (img) { img.style.objectFit = 'contain'; img.src = URL.createObjectURL(f.files[0]); }
+    });
+  });
+  var wh = {logo_w: 'width', logo_h: 'height'};
+  ['logo_w', 'logo_h'].forEach(function (n) {
+    var el = document.querySelector('[name=' + n + ']');
+    el && el.addEventListener('input', function () {
+      var img = document.querySelector('.field .logo-prev img');
+      if (img && parseInt(el.value, 10) >= 10) img.style[wh[n]] = el.value + 'px';
+    });
+  });
+  </script>
   <hr>
   <div class="panel-head"><h3 class="sect-title"><?= icon('palette') ?> Warna Website</h3></div>
   <div class="form-grid">

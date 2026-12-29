@@ -219,5 +219,8 @@ select, input[type="text"], input[type="number"], input[type="search"], input:no
 .tabs-adm { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
 .tabs-adm a { padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); color: var(--ink); font-weight: 600; font-size: 13px; background: #fff; }
 .tabs-adm a.active { background: var(--ink); border-color: var(--ink); color: #fff; }
-.logo-prev { display: flex; align-items: center; gap: 14px; }
-.logo-prev img { max-height: 60px; max-width: 200px; object-fit: contain; border: 1px solid var(--line); border-radius: 8px; padding: 6px; background: #fff; }
+.logo-prev { display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 10px; padding: 10px;
+  background: repeating-conic-gradient(#e4e7ec 0% 25%, #ffffff 0% 50%) 0 0 / 16px 16px; border: 1px solid var(--line); border-radius: 10px; max-width: 380px; min-height: 70px; }
+.logo-prev img { max-width: 100%; object-fit: contain; }
+.logo-prev .logo-none { color: var(--muted); font-size: 12.5px; background: #fff; border: 1px dashed var(--muted); border-radius: 6px; padding: 4px 12px; }
+.logo-prev.favicon { width: 76px; height: 76px; min-height: 0; max-width: none; }
