@@ -57,17 +57,40 @@ try {
     ];
     foreach ($schemas as $name => $sql) { db()->exec($sql); $steps[] = 'Tabel <b>' . e($name) . '</b> siap'; }
 
-    // --- Migrasi: kolom yang ditambahkan pada versi baru (aman dijalankan berulang) ---
-    $newCols = [
-        'packages'   => ['meta_title' => "VARCHAR(190) NOT NULL DEFAULT ''", 'meta_desc' => "VARCHAR(320) NOT NULL DEFAULT ''", 'article' => 'TEXT'],
-        'categories' => ['article' => 'TEXT'],
+    // Definisi kolom: string berlaku untuk kedua database, array [SQLite, MySQL] bila tipenya berbeda.
+    $t = fn(string $n) => "$n TEXT"; // TEXT tidak boleh punya DEFAULT di MySQL lama, jadi dibiarkan NULL
+    $v = fn(string $n, int $len, string $d = '') => "$n VARCHAR($len) NOT NULL DEFAULT '$d'";
+    $i = fn(string $n, int $d) => "$n INT NOT NULL DEFAULT $d";
+    $colDefs = [
+        'users'        => ['email' => $v('email', 120), 'role' => $v('role', 20, 'admin')],
+        'categories'   => ['tagline' => $v('tagline', 190), 'description' => $t('description'), 'icon' => $v('icon', 40, 'sunset'),
+            'image' => $v('image', 190), 'sort' => $i('sort', 10), 'seo_title' => $v('seo_title', 190), 'seo_desc' => $v('seo_desc', 320), 'article' => $t('article')],
+        'packages'     => ['duration' => $v('duration', 60), 'price_tiers' => $t('price_tiers'), 'highlights' => $v('highlights', 255),
+            'excerpt' => $v('excerpt', 320), 'itinerary' => $t('itinerary'), 'includes' => $t('includes'), 'excludes' => $t('excludes'),
+            'notes' => $t('notes'), 'meta_title' => $v('meta_title', 190), 'meta_desc' => $v('meta_desc', 320), 'article' => $t('article'),
+            'image' => $v('image', 190), 'featured' => $i('featured', 0), 'sort' => $i('sort', 10), 'status' => $v('status', 20, 'publish')],
+        'articles'     => ['excerpt' => $v('excerpt', 320), 'body' => $t('body'), 'image' => $v('image', 190), 'author' => $v('author', 80, 'Sindu Wisata'),
+            'status' => $v('status', 20, 'publish'), 'views' => $i('views', 0)],
+        'slides'       => ['eyebrow' => $v('eyebrow', 60), 'subtitle' => $v('subtitle', 320), 'image' => $v('image', 190),
+            'button_text' => $v('button_text', 40, 'Lihat Paket'), 'button_link' => $v('button_link', 190), 'sort' => $i('sort', 10), 'status' => $i('status', 1)],
+        'testimonials' => ['city' => $v('city', 60), 'rating' => $i('rating', 5), 'sort' => $i('sort', 10), 'status' => $i('status', 1)],
+        'bookings'     => ['code' => $v('code', 20), 'whatsapp' => $v('whatsapp', 30), 'email' => $v('email', 120),
+            'travel_date' => ['travel_date DATE NULL', 'travel_date DATE NULL'], 'pax' => $i('pax', 1), 'note' => $t('note'), 'status' => $v('status', 20, 'baru')],
+        'messages'     => ['email' => $v('email', 120), 'phone' => $v('phone', 30), 'subject' => $v('subject', 160), 'is_read' => $i('is_read', 0)],
     ];
-    foreach ($newCols as $table => $cols) {
+    $repaired = 0;
+    foreach ($colDefs as $table => $cols) {
+        $have = DB_DRIVER === 'sqlite'
+            ? array_column(rows("PRAGMA table_info($table)"), 'name')
+            : array_column(rows("SHOW COLUMNS FROM $table"), 'Field');
         foreach ($cols as $col => $def) {
-            try { db()->exec("ALTER TABLE $table ADD COLUMN $col $def"); $steps[] = "Kolom <b>$table.$col</b> ditambahkan"; }
-            catch (Throwable $t) { /* kolom sudah ada */ }
+            if (in_array($col, $have, true)) continue;
+            $def = (array)$def;
+            db()->exec("ALTER TABLE $table ADD COLUMN " . ($isSqlite ? $def[0] : ($def[1] ?? $def[0])));
+            $repaired++;
         }
     }
+    if ($repaired) $steps[] = "Struktur database diperbaiki: <b>$repaired</b> kolom yang kurang sudah ditambahkan";
     $addSettings = ['color_primary' => '', 'color_accent' => '', 'color_dark' => '', 'logo' => '', 'favicon' => '',
                     'meta_title_home' => '', 'robots_index' => '1', 'analytics' => '', 'site_verification' => ''];
     foreach ($addSettings as $k => $v) if (val('SELECT v FROM settings WHERE k = ?', [$k]) === null) { q('INSERT INTO settings (k, v) VALUES (?, ?)', [$k, $v]); }

@@ -213,3 +213,46 @@ function handle_upload(string $field, string $dir = 'upload'): ?string {
     if (!move_uploaded_file($f['tmp_name'], $target)) throw new Exception('Gagal menyimpan gambar. Cek izin folder assets/img.');
     return $name;
 }
+
+// ---------- Penanganan error ----------
+/** Hapus kata sandi database dari pesan error agar tidak ikut tampil. */
+function safe_err_text(string $msg): string {
+    if (DB_PASS !== '') $msg = str_replace(DB_PASS, '***', $msg);
+    return preg_replace('/(password\s*=\s*)\S+/i', '$1***', $msg);
+}
+/** Halaman error yang menjelaskan penyebab (pengganti "HTTP ERROR 500" kosong dari browser). */
+function render_error_page(Throwable $t, ?string $file = null, ?int $line = null): void {
+    if (!headers_sent()) { http_response_code(500); header('Content-Type: text/html; charset=utf-8'); header('Cache-Control: no-store'); }
+    $msg = safe_err_text($t->getMessage());
+    $file = $file ?? $t->getFile(); $line = $line ?? $t->getLine();
+    $where = basename($file) . ':' . $line;
+    error_log('Sindu Wisata error: ' . $msg . ' in ' . $file . ':' . $line);
+    // Detail teknis hanya ditampilkan di area admin; halaman publik menerima pesan umum.
+    $path = (string)parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH);
+    $detail = str_contains($path, '/' . ADMIN_PATH) || !empty($_SESSION['admin_id']);
+    $x = fn(string $v): string => htmlspecialchars($v, ENT_QUOTES, 'UTF-8');
+    $hint = 'Buka <a href="' . u('install.php') . '">install.php</a> untuk memeriksa dan memperbaiki tabel database. ';
+    if (preg_match("/Table '[^']*\.([a-z_]+)' doesn't exist|no such table: ([a-z_]+)/i", $msg, $m)) $hint = 'Tabel <b>' . $x($m[1] ?: $m[2]) . '</b> belum ada di database. Buka <a href="' . u('install.php') . '">install.php</a> sekali lagi untuk membuatnya.';
+    elseif (preg_match("/Unknown column '([^']+)'/i", $msg, $m)) $hint = 'Kolom <b>' . $x($m[1]) . '</b> belum ada di tabel database (struktur lama). Buka <a href="' . u('install.php') . '">install.php</a> sekali lagi untuk menambahkannya.';
+    elseif (preg_match('/SQLSTATE\[(\w+)\]|base table|syntax error/i', $msg)) $hint = 'Query database gagal. Buka <a href="' . u('install.php') . '">install.php</a> untuk memeriksa struktur tabel. ';
+    if (!headers_sent()) {
+        echo '<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Terjadi kesalahan &middot; Sindu Wisata</title>
+<style>body{font-family:system-ui,sans-serif;background:#f6f1e7;color:#231a14;margin:0;padding:40px 16px}.card{max-width:720px;margin:auto;background:#fff;border-radius:16px;padding:28px 32px;box-shadow:0 10px 30px rgba(0,0,0,.08)}h1{margin:0 0 8px;font-size:24px}p,li{line-height:1.6}code,pre{background:#f1ece3;padding:1px 6px;border-radius:5px;font-size:13px}pre{padding:12px;white-space:pre-wrap;background:#1e1814;color:#ffd9a8}.badge{display:inline-block;background:#fdecea;color:#b42318;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:700}a{color:#b4441f}</style></head><body><div class="card">
+<p><span class="badge">Error 500</span></p><h1>Terjadi kesalahan di server</h1>
+<p>' . ($detail ? '<b>Penyebab:</b> ' . $hint : 'Halaman ini tidak bisa ditampilkan. Silakan coba muat ulang, atau hubungi administrator website.') . '</p>'
+. ($detail ? '<p><b>Database:</b> ' . $x(DB_DRIVER) . ' &middot; PHP ' . PHP_VERSION . ' &middot; <code>' . $x($where) . '</code></p><pre>' . $x($msg) . '</pre>' : '')
+. '<p><a href="javascript:history.back()">&larr; Kembali</a> &middot; <a href="./">Beranda</a></p></div></body></html>';
+    } else {
+        echo '<div style="margin:16px;padding:14px 18px;background:#fdecea;color:#b42318;border-radius:10px;font:14px/1.5 system-ui,sans-serif"><b>Terjadi kesalahan.</b> ' . ($detail ? $x($msg) . ' <small>(' . $x($where) . ')</small>' : 'Silakan muat ulang halaman.') . '</div>';
+    }
+}
+if (PHP_SAPI !== 'cli') {
+    // Error yang tidak tertangkap: tampilkan penyebabnya, bukan halaman 500 kosong.
+    set_exception_handler(function (Throwable $t): void { render_error_page($t); });
+    register_shutdown_function(function (): void {
+        $e = error_get_last();
+        if ($e && in_array($e['type'], [E_ERROR, E_PARSE, E_CORE_ERROR, E_COMPILE_ERROR], true)) {
+            render_error_page(new Error($e['message'], 0), $e['file'], $e['line']);
+        }
+    });
+}

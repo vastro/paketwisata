@@ -359,11 +359,16 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 18px 0; }
 /* ============================================================
    v2: teks panjang dengan tombol "Selengkapnya", kartu mobile, bilah booking
    ============================================================ */
-.longtext { position: relative; display: grid; gap: 18px; justify-items: center; }
+.longtext { position: relative; display: grid; gap: 0; justify-items: center; margin: 28px 0 36px; }
 .longtext-body { width: 100%; }
 .longtext.collapsed .longtext-body { max-height: 260px; overflow: hidden; -webkit-mask-image: linear-gradient(#000 55%, transparent); mask-image: linear-gradient(#000 55%, transparent); }
 .longtext:not(.collapsed) .toggle-more svg { transform: rotate(180deg); }
 .toggle-more svg { transition: transform .25s; }
+/* Jarak tombol "Selengkapnya": cukup renggang dari teks di atas dan chip/section di bawah */
+.toggle-more { margin-top: 30px; margin-bottom: 6px; }
+.longtext.collapsed .toggle-more { margin-top: 36px; }
+.longtext:not(.collapsed) .toggle-more { margin-top: 28px; }
+.prose .chips { margin-top: 8px; }
 .prose .longtext-body h2, .prose.longtext-body h2 { margin-top: 30px; }
 .cat-article .longtext-body h2:first-child { margin-top: 0; }
 .longtext-body img { border-radius: 14px; margin: 10px 0; }
