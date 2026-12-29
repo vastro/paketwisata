@@ -1,0 +1,747 @@
+<?php
+/* Data contoh Sindu Wisata. Dipakai install.php saat database masih kosong. */
+require_once __DIR__ . '/seed_articles.php';
+require_once __DIR__ . '/seed_pkg.php';
+
+
+
+function sindu_seed(): array {
+
+$incMobil = "Mobil dengan AC (Avanza / Innova / Hiace sesuai jumlah peserta)
+Sopir berpengalaman + BBM
+Parkir & retribusi di lokasi wisata
+Air mineral selama perjalanan
+Antar-jemput area kota Yogyakarta (radius 15 km)";
+$excMobil = "Tiket masuk objek wisata
+Makan & minum
+Tip sopir (sukarela)
+Tiket pesawat / kereta";
+$incOrang = "Transportasi AC + sopir + BBM
+Tiket masuk destinasi sesuai rute
+Parkir & retribusi
+Air mineral & snack
+Antar-jemput area kota Yogyakarta
+ dokumentasi spot foto
+Asuransi perjalanan";
+$excOrang = "Makan (kecuali disebutkan)
+Tiket pesawat / kereta
+Keperluan pribadi
+Tip sopir (sukarela)";
+$noteMobil = "Private trip, tidak digabung dengan peserta lain
+Harga berlaku untuk maksimal 5 orang (Avanza) / 7 orang (Innova)
+Rute bisa dimodifikasi sesuai permintaan
+Berlaku surcharge untuk tanggal merah & libur nasional";
+
+$packages = [];
+
+/* ---------------- 1 HARI ---------------- */
+$packages = array_merge($packages, [
+ ['cat' => 'h1', 'title' => 'Jogja City Tour – Keraton, Taman Sari & Malioboro', 'slug' => 'jogja-city-tour-keraton-taman-sari-malioboro', 'duration' => '12 Jam', 'type' => 'per_mobil', 'price' => 550000, 'tiers' => "Avanza (maks 5 orang): Rp550.000 / mobil
+Innova (maks 7 orang): Rp700.000 / mobil
+Hiace (maks 14 orang): Rp1.400.000 / mobil", 'highlights' => 'Keraton Yogyakarta, Taman Sari, Malioboro, Titik Nol', 'image' => 'kraton.svg', 'featured' => 1,
+  'excerpt' => 'Keliling ikon budaya Yogyakarta dalam satu hari bersama sopir yang paham sejarah kota.',
+  'itinerary' => "08.00 – Antar-jemput hotel / rumah (area kota Jogja)
+09.00 – Keraton Yogyakarta & Alun-alun Utara
+11.00 – Taman Sari (Sumur Gumuling & Lorong Mungkang)
+12.30 – Makan siang (biaya sendiri)
+14.00 – Malioboro & Titik Nol Kilometer
+16.00 – Tugu Yogyakarta (foto)
+17.00 – Selesai, antar kembali ke hotel",
+  'includes' => $incMobil, 'excludes' => $excMobil, 'notes' => $noteMobil],
+
+ ['cat' => 'h1', 'title' => 'Borobudur Sunrise via Setumbu + Jeep Merapi', 'slug' => 'borobudur-sunrise-setumbu-merapi-jeep', 'duration' => '14 Jam', 'type' => 'per_orang', 'price' => 350000, 'tiers' => "2 orang: Rp480.000 / orang
+3–4 orang: Rp390.000 / orang
+5–8 orang: Rp350.000 / orang
+> 8 orang: hubungi admin", 'highlights' => 'Puncak Setumbu, Candi Borobudur, Jeep Merapi, Museum Sisa Hartaku', 'image' => 'temple.svg', 'featured' => 1,
+  'excerpt' => 'Paket terlaris: matahari terbit di Setumbu, Borobudur, lalu seru-seruan naik jeep lava tour Merapi.',
+  'itinerary' => "03.30 – Antar-jemput area kota Jogja
+04.30 – Treking singkat ke Puncak Setumbu, menunggu sunrise
+06.00 – Menuju Candi Borobudur, mengelilingi tingkat candi
+09.00 – Sarapan (disajikan)
+10.30 – Jeep Merapi lava tour: Museum Sisa Hartaku, Batu Alien, Alien Stone
+13.00 – Selesai, antar kembali ke hotel",
+  'includes' => $incOrang . "
+Sarapan pagi
+Sewa jeep Merapi (4–6 orang per jeep)", 'excludes' => $excOrang, 'notes' => "Private trip
+Sunrise tidak dijamin saat langit mendung
+Bawa jaket, karena suhu Puncak Setumbu 15–18°C"],
+
+ ['cat' => 'h1', 'title' => 'Prambanan Sunset – Tebing Breksi & Candi Ijo', 'slug' => 'prambanan-sunset-tebing-breksi-candi-ijo', 'duration' => '10 Jam', 'type' => 'per_orang', 'price' => 390000, 'tiers' => "2 orang: Rp480.000 / orang
+3–4 orang: Rp390.000 / orang
+5–8 orang: Rp350.000 / orang
+> 8 orang: hubungi admin", 'highlights' => 'Candi Prambanan, Tebing Breksi, Candi Ijo, Tebing Binkaew', 'image' => 'temple.svg', 'featured' => 0,
+  'excerpt' => 'Candi Hindu terbesar di Indonesia, batu kapur Tebing Breksi, dan senja dari Candi Ijo.',
+  'itinerary' => "13.00 – Antar-jemput area kota Jogja
+14.00 – Tebing Breksi & Tebing Binkaew
+16.00 – Candi Ijo (bukit dengan pemandangan di ketinggian 200 mdpl)
+17.30 – Candi Prambanan, menikmati senja di pelataran
+19.30 – Opsional Sendratari Ramayana (tiket tambahan)
+20.30 – Selesai, antar kembali ke hotel",
+  'includes' => $incOrang, 'excludes' => $excOrang, 'notes' => "Private trip
+Sendratari Ramayana hanya berjalan beberapa malam, konfirmasi admin"],
+
+ ['cat' => 'h1', 'title' => 'Pantai Parangtritis, Gumuk Pasir & Pantai Depok', 'slug' => 'pantai-parangtritis-gumuk-pasir-pantai-depok', 'duration' => '8 Jam', 'type' => 'per_mobil', 'price' => 500000, 'tiers' => "Avanza (maks 5 orang): Rp500.000 / mobil
+Innova (maks 7 orang): Rp650.000 / mobil
+Hiace (maks 14 orang): Rp1.250.000 / mobil", 'highlights' => 'Pantai Parangtritis, Gumuk Pasir Parangkusumo, Pantai Depok', 'image' => 'beach.svg', 'featured' => 0,
+  'excerpt' => 'Hari santai di pesisir selatan Jogja: sunset, gumuk pasir, dan seafood segar.',
+  'itinerary' => "09.00 – Antar-jemput area kota Jogja
+10.00 – Gumuk Pasir Parangkusumo (opsional ATV, tiket sendiri)
+12.00 – Pantai Depok (makan seafood, biaya sendiri)
+15.00 – Pantai Parangtritis, menikmati senja
+18.00 – Selesai, antar kembali ke hotel",
+  'includes' => $incMobil, 'excludes' => $excMobil . "
+ATV / ride gajah / perahu", 'notes' => $noteMobil],
+
+ ['cat' => 'h1', 'title' => 'Goa Pindul, Pantai Drini & Gunung Sepanjang', 'slug' => 'goa-pindul-pantai-drini-gunung-sepanjang', 'duration' => '11 Jam', 'type' => 'per_orang', 'price' => 330000, 'tiers' => "2 orang: Rp420.000 / orang
+3–4 orang: Rp390.000 / orang
+5–8 orang: Rp350.000 / orang
+9–14 orang: Rp330.000 / orang", 'highlights' => 'Body rafting Goa Pindul, Pantai Drini, Gunung Sepanjang, Sungai Oyo', 'image' => 'cave.svg', 'featured' => 1,
+  'excerpt' => 'Body rafting di Goa Pindul dan menyusuri bibir pantai Gunung Sepanjang, satu hari penuh petualangan Gunungkidul.',
+  'itinerary' => "07.30 – Antar-jemput area kota Jogja
+09.00 – Goa Pindul, body rafting (perahu & pelampung disediakan)
+11.30 – Sungai Oyo / Gua Tiring (tergantung kondisi air)
+13.00 – Makan siang (disajikan)
+14.30 – Pantai Drini & Gunung Sepanjang
+17.00 – Selesai, kembali ke Yogyakarta",
+  'includes' => $incOrang . "
+Sewa perahu & body rafting Goa Pindul
+Makan siang", 'excludes' => $excOrang, 'notes' => "Private trip
+Tutup saat hujan lebat / debit Sungai Oyo tinggi
+Bawa baju ganti & pembungkus HP"],
+
+ ['cat' => 'h1', 'title' => 'Jeep Merapi Lava Tour + Puncak Telomoyo', 'slug' => 'jeep-merapi-lava-tour-puncak-telomoyo', 'duration' => '9 Jam', 'type' => 'per_orang', 'price' => 410000, 'tiers' => "2 orang: Rp450.000 / orang
+3–4 orang: Rp410.000 / orang
+5–8 orang: Rp370.000 / orang", 'highlights' => 'Jeep Merapi, Museum Sisa Hartaku, Puncak Telomoyo', 'image' => 'jeep.svg', 'featured' => 0,
+  'excerpt' => 'Jeep kerenangi trek lava Merapi, lawang Kaliadem, lalu minum kopi di Puncak Telomoyo.',
+  'itinerary' => "08.00 – Antar-jemput area kota Jogja
+09.30 – Jeep lava tour: Museum Sisa Hartaku, Batu Alien, Lawang Kaliadem, bunker Kaliadem
+12.00 – Makan siang (biaya sendiri) di Kopi Klotok, Sawangan
+14.00 – Puncak Telomoyo (spot foto & coffee)
+16.30 – Selesai, antar kembali ke hotel",
+  'includes' => $incOrang . "
+Sewa jeep Merapi (4–6 orang per jeep)", 'excludes' => $excOrang, 'notes' => "Private trip
+Pakai sandal/gunung & bawa masker (debu)"],
+
+ ['cat' => 'h1', 'title' => 'Kalibiru & Puncak Panguk Kediwo', 'slug' => 'kalibiru-puncak-panguk-kediwo', 'duration' => '10 Jam', 'type' => 'per_orang', 'price' => 385000, 'tiers' => "2 orang: Rp480.000 / orang
+3–4 orang: Rp410.000 / orang
+5–8 orang: Rp385.000 / orang", 'highlights' => 'Kalibiru, Puncak Panguk Kediwo, Waduk Sermo', 'image' => 'hills.svg', 'featured' => 0,
+  'excerpt' => 'Hutan pinus, spot foto di atas pohon, dan curug Panguk Kediwo yang viral.',
+  'itinerary' => "08.00 – Antar-jemput area kota Jogja
+09.30 – Kalibiru, hutan pinus dengan spot foto di atas pohon
+12.00 – Makan siang (biaya sendiri) dengan view Waduk Sermo
+14.00 – Puncak Panguk Kediwo, curug & flying spot
+16.30 – Selesai, antar kembali ke hotel",
+  'includes' => $incOrang, 'excludes' => $excOrang . "
+Tiket wahana foto (hanging bike, flying fox)", 'notes' => "Private trip
+Jalan menuju lokasi menanjak, mudik saat hujan"],
+
+ ['cat' => 'h1', 'title' => 'Umbul Ponggok, Pinus Pengger & Sunset Breksi', 'slug' => 'umbul-ponggok-pinus-pengger-sunset-breksi', 'duration' => '10 Jam', 'type' => 'per_orang', 'price' => 400000, 'tiers' => "2 orang: Rp450.000 / orang
+3–4 orang: Rp400.000 / orang
+5–8 orang: Rp365.000 / orang", 'highlights' => 'Umbul Ponggok, Hutan Pinus Pengger, Tebing Breksi', 'image' => 'hills.svg', 'featured' => 0,
+  'excerpt' => 'Berenang di umbul jernih, foto-foto di pinus Pengger, tutup hari dengan senja Breksi.',
+  'itinerary' => "08.00 – Antar-jemput area kota Jogja
+09.30 – Umbul Ponggok (bebas berenang & foto air terjun)
+12.30 – Makan siang (biaya sendiri)
+14.00 – Hutan Pinus Pengger
+17.00 – Sunset di Tebing Breksi
+19.00 – Selesai, antar kembali ke hotel",
+  'includes' => $incOrang, 'excludes' => $excOrang . "
+Sewa pelampung & sideslip", 'notes' => "Private trip
+Bawa baju renang & baju ganti"],
+]);
+
+/* ---------------- 2 HARI ---------------- */
+$t2 = "2 orang: Rp730.000 / orang
+3–4 orang: Rp640.000 / orang
+5–8 orang: Rp590.000 / orang
+9–14 orang: Rp540.000 / orang";
+$inc2 = "Transportasi AC + sopir + BBM selama 2 hari
+Tiket masuk destinasi sesuai rute
+Parkir & retribusi
+Air mineral & snack
+Menginap homestay / hotel kelas melati 1 malam (1 kamar / 2 orang)
+Sarapan hari kedua";
+$note2 = "Private trip
+Menginap hotel bintang 3 tersedia dengan penyesuaian harga
+Itinerary bisa dimodifikasi, diskusikan dengan admin
+Surcharge menginap hari Minggu & tanggal merah";
+
+$packages = array_merge($packages, [
+ ['cat' => 'h2', 'title' => 'Paket Wisata Jogja 2 Hari – Borobudur, Merapi & Malioboro', 'slug' => 'paket-wisata-jogja-2-hari-borobudur-merapi-malioboro', 'duration' => '2 Hari 1 Malam', 'type' => 'per_orang', 'price' => 540000, 'tiers' => $t2, 'highlights' => 'Borobudur, Jeep Merapi, Malioboro, Tugu Jogja', 'image' => 'temple.svg', 'featured' => 1,
+  'excerpt' => 'Paket best seller untuk first timer: candi, gunung, dan belanja dalam 2 hari.',
+  'itinerary' => "Hari 1:
+08.00 – Antar-jemput stasiun / bandara / hotel
+09.30 – Candi Borobudur (pelataran & museum Samudraraksa)
+13.00 – Makan siang & check-in hotel
+15.00 – Jeep Merapi lava tour
+19.00 – Malioboro & Tugu Yogyakarta, makan malam (biaya sendiri)
+Hari 2:
+07.00 – Sarapan, check-out
+08.30 – Candi Prambanan
+11.30 – Belanja oleh-oleh
+13.00 – Antar ke stasiun / bandara. Selesai.",
+  'includes' => $inc2 . "
+Sewa jeep Merapi", 'excludes' => $excOrang . "
+Makan siang & malam
+Tiket kereta / pesawat", 'notes' => $note2],
+
+ ['cat' => 'h2', 'title' => 'Paket Wisata Jogja 2 Hari – Pantai Timang & Goa Pindul', 'slug' => 'paket-wisata-jogja-2-hari-timang-pindul', 'duration' => '2 Hari 1 Malam', 'type' => 'per_orang', 'price' => 590000, 'tiers' => $t2, 'highlights' => 'Pantai Timang, Goa Pindul, Pantai Drini, Pantai Sepanjang', 'image' => 'beach.svg', 'featured' => 0,
+  'excerpt' => 'Dua hari penuh petualangan di pesisir selatan: gondola Timang dan body rafting Pindul.',
+  'itinerary' => "Hari 1:
+08.00 – Antar-jemput, menuju Gunungkidul
+10.00 – Goa Pindul body rafting
+13.00 – Makan siang (biaya sendiri), check-in homestay
+15.00 – Pantai Sepanjang & Pantai Drini
+18.30 – Kembali homestay, istirahat
+Hari 2:
+08.00 – Sarapan, check-out
+09.30 – Pantai Timang, gondola & jembatan (tiket tambahan)
+13.00 – Makan siang (biaya sendiri)
+15.00 – Pulang ke Yogyakarta. Selesai.",
+  'includes' => $inc2 . "
+Body rafting Goa Pindul", 'excludes' => $excOrang . "
+Gondola & jembatan Pantai Timang
+Makan siang & malam", 'notes' => $note2],
+
+ ['cat' => 'h2', 'title' => 'Paket Wisata Jogja 2 Hari – City Tour & Parangtritis', 'slug' => 'paket-wisata-jogja-2-hari-city-tour-parangtritis', 'duration' => '2 Hari 1 Malam', 'type' => 'per_orang', 'price' => 620000, 'tiers' => "2 orang: Rp730.000 / orang
+3–4 orang: Rp650.000 / orang
+5–8 orang: Rp600.000 / orang
+9–14 orang: Rp550.000 / orang", 'highlights' => 'Keraton, Taman Sari, Pantai Parangtritis, De Mata Museum', 'image' => 'kraton.svg', 'featured' => 0,
+  'excerpt' => 'Untuk keluarga: budaya kota Jogja hari pertama, pantai dan main hari kedua.',
+  'itinerary' => "Hari 1:
+09.00 – Antar-jemput
+10.00 – Keraton Yogyakarta & Alun-alun (naik odong-odong)
+12.30 – Makan siang (biaya sendiri)
+14.00 – Taman Sari & Malioboro
+19.00 – Check-in hotel, acara bebas
+Hari 2:
+07.00 – Sarapan, check-out
+09.00 – Gumuk Pasir Parangkusumo
+13.00 – Makan siang (biaya sendiri)
+15.00 – Pantai Parangtritis, senja
+18.30 – Selesai, antar kembali.",
+  'includes' => $inc2, 'excludes' => $excOrang . "
+Makan siang & malam
+Tiket wahana", 'notes' => $note2],
+
+ ['cat' => 'h2', 'title' => 'Paket Wisata Jogja 2 Hari – Sunset di Dieng (Via Wonosobo)', 'slug' => 'paket-wisata-jogja-2-hari-sunset-dieng', 'duration' => '2 Hari 1 Malam', 'type' => 'per_orang', 'price' => 730000, 'tiers' => "2 orang: Rp990.000 / orang
+3–4 orang: Rp840.000 / orang
+5–8 orang: Rp790.000 / orang
+9–14 orang: Rp730.000 / orang", 'highlights' => 'Dieng Plateau, Kawah Sikidang, Telaga Warna, Candi Arjuna', 'image' => 'dieng.svg', 'featured' => 0,
+  'excerpt' => 'Nikmati sunrise, Telaga Warna, dan fenomena anak gunung di Dieng Plateau, surga di atas awan.',
+  'itinerary' => "Hari 1:
+07.00 – Antar-jemput, perjalanan ke Wonosobo (± 2,5 jam)
+11.00 – Telaga Warna, Telaga Pengilon, Kawah Sikidang
+15.00 – Candi Arjuna & Candi Bima
+17.00 – Sunset di Bukit Candi Dvaravati / Tieng
+19.00 – Check-in penginapan Dieng / Wonosobo, makan malam (biaya sendiri)
+Hari 2:
+05.30 – Matahari terbit di Sikunir (naik ± 30 menit)
+08.00 – Sarapan, check-out
+09.30 – Sumur Jalatunda & Bukit Batu Pandang Ratapan Angin
+13.00 – Makan siang (biaya sendiri), pulang
+17.00 – Tiba Yogyakarta. Selesai.",
+  'includes' => $inc2 . "
+Tiket Kawah Sikidang & Sikunir", 'excludes' => $excOrang . "
+Makan siang & malam
+Tiket wahana", 'notes' => "Private trip
+Suhu Dieng pagi 5–10°C, bawa jaket tebal & sarung tangan"],
+
+ ['cat' => 'h2', 'title' => 'Paket Wisata Jogja 2 Hari – Jeep Merapi & Sunset Borobudur', 'slug' => 'paket-wisata-jogja-2-hari-jeep-merapi-borobudur', 'duration' => '2 Hari 1 Malam', 'type' => 'per_orang', 'price' => 560000, 'tiers' => "2 orang: Rp740.000 / orang
+3–4 orang: Rp650.000 / orang
+5–8 orang: Rp600.000 / orang
+9–14 orang: Rp560.000 / orang", 'highlights' => 'Jeep Merapi, Borobudur, Taman Sari, Tugu Jogja', 'image' => 'jeep.svg', 'featured' => 0,
+  'excerpt' => 'Kombinasi olahraga jeep lava tour dan sore santai di Candi Borobudur.',
+  'itinerary' => "Hari 1:
+08.00 – Antar-jemput
+09.30 – Jeep Merapi lava tour & Museum Sisa Hartaku
+13.00 – Makan siang (biaya sendiri), check-in hotel, istirahat
+15.30 – Candi Borobudur, mengelilingi tingkat candi
+19.00 – Malioboro & Tugu Yogyakarta, makan malam (biaya sendiri)
+Hari 2:
+07.00 – Sarapan, check-out
+08.30 – Taman Sari, Keraton Yogyakarta (Jumat tutup lebih awal)
+11.30 – Belanja oleh-oleh
+13.00 – Antar stasiun / bandara. Selesai.",
+  'includes' => $inc2 . "
+Sewa jeep Merapi", 'excludes' => $excOrang . "
+Makan siang & malam
+Tiket kereta / pesawat", 'notes' => $note2],
+
+ ['cat' => 'h2', 'title' => 'Paket Wisata Jogja 2 Hari – Kasunanan Solo & Tawangmangu', 'slug' => 'paket-wisata-jogja-2-hari-solo-tawangmangu', 'duration' => '2 Hari 1 Malam', 'type' => 'per_orang', 'price' => 590000, 'tiers' => "2 orang: Rp780.000 / orang
+3–4 orang: Rp660.000 / orang
+5–8 orang: Rp620.000 / orang
+9–14 orang: Rp590.000 / orang", 'highlights' => 'Keraton Surakarta, Candi Cetho, Air Terjun Tawangmangu, Grobogan', 'image' => 'dieng.svg', 'featured' => 0,
+  'excerpt' => 'Keluar dari Jogja sebentar: keraton Kasunanan, candi di lereng Lawu, dan air terjun Tawangmangu.',
+  'itinerary' => "Hari 1:
+08.00 – Antar-jemput, perjalanan ke Solo
+10.00 – Keraton Surakarta & Pasar Gede
+12.00 – Makan siang (biaya sendiri) – coba sate kere & nasi liwet
+14.00 – Museum Batik Danar Hadi
+17.00 – Check-in hotel Solo, acara bebas
+Hari 2:
+07.00 – Sarapan, check-out
+08.30 – Candi Cetho & Candi Sukuh di lereng Lawu
+12.00 – Air Terjun Grobogan / Tawangmangu
+15.00 – Pulang ke Yogyakarta. Selesai.",
+  'includes' => $inc2, 'excludes' => $excOrang . "
+Makan siang & malam
+Tiket wahana", 'notes' => $note2],
+
+ ['cat' => 'h2', 'title' => 'Paket Wisata Jogja 2 Hari – Family Fun & kids', 'slug' => 'paket-wisata-jogja-2-hari-family-fun', 'duration' => '2 Hari 1 Malam', 'type' => 'per_orang', 'price' => 540000, 'tiers' => "2 orang: Rp700.000 / orang
+3–4 orang: Rp620.000 / orang
+5–8 orang: Rp570.000 / orang
+9–14 orang: Rp540.000 / orang", 'highlights' => 'Taman Pintar, Gembira Loka, De Mata Museum, Kaliurang', 'image' => 'city.svg', 'featured' => 0,
+  'excerpt' => 'Dibuat untuk keluarga dengan anak: edukasi, taman bermain, dan udara sejuk Kaliurang.',
+  'itinerary' => "Hari 1:
+08.00 – Antar-jemput
+09.00 – Taman Pintar Yogyakarta
+12.00 – Makan siang (biaya sendiri)
+13.30 – De Mata Museum (illusion & 3D)
+16.30 – Check-in hotel, istirahat
+Hari 2:
+07.00 – Sarapan, check-out
+08.30 – Kebun Binatang Gembira Loka
+12.00 – Makan siang (biaya sendiri)
+14.00 – Taman Rekreasi Kaliurang & Ullen Sentalu (opsional)
+17.00 – Selesai, antar kembali.",
+  'includes' => $inc2, 'excludes' => $excOrang . "
+Makan siang & malam
+Tiket wahana & Ullen Sentalu", 'notes' => $note2],
+]);
+
+/* ---------------- 3 HARI ---------------- */
+$t3 = "2 orang: Rp1.015.000 / orang
+3–4 orang: Rp920.000 / orang
+5–8 orang: Rp870.000 / orang
+9–14 orang: Rp850.000 / orang";
+$inc3 = "Transportasi AC + sopir + BBM selama 3 hari
+Tiket masuk destinasi sesuai rute
+Parkir & retribusi
+Air mineral & snack
+Menginap hotel / homestay 2 malam (1 kamar / 2 orang)
+Sarapan hari kedua & ketiga";
+$note3 = "Private trip
+Itinerary bisa dimodifikasi, diskusikan dengan admin
+Surcharge menginap hari Minggu & tanggal merah";
+
+$packages = array_merge($packages, [
+ ['cat' => 'h3', 'title' => 'Paket Wisata Jogja 3 Hari 2 Malam – Best of Jogja', 'slug' => 'paket-wisata-jogja-3-hari-best-of-jogja', 'duration' => '3 Hari 2 Malam', 'type' => 'per_orang', 'price' => 850000, 'tiers' => $t3, 'highlights' => 'Borobudur, Prambanan, Jeep Merapi, Pantai Parangtritis, Malioboro', 'image' => 'hero-borobudur.svg', 'featured' => 1,
+  'excerpt' => 'Paket lengkap: candi dunia, gunung berapi, pantai, dan budaya kota dalam 3 hari.',
+  'itinerary' => "Hari 1:
+08.00 – Antar-jemput stasiun / bandara / hotel
+09.30 – Candi Borobudur
+13.00 – Makan siang (biaya sendiri), check-in hotel
+15.00 – Jeep Merapi lava tour
+19.00 – Malioboro & Tugu Yogyakarta, makan malam (biaya sendiri)
+Hari 2:
+07.00 – Sarapan
+08.30 – Keraton & Taman Sari
+11.30 – Makan siang (biaya sendiri)
+13.30 – Pantai Parangtritis & Gumuk Pasir
+18.00 – Kembali hotel, istirahat
+Hari 3:
+07.00 – Sarapan, check-out
+08.30 – Candi Prambanan
+11.30 – Belanja oleh-oleh
+13.00 – Antar ke stasiun / bandara. Selesai.",
+  'includes' => $inc3 . "
+Sewa jeep Merapi", 'excludes' => $excOrang . "
+Makan siang & malam
+Tiket kereta / pesawat", 'notes' => $note3],
+
+ ['cat' => 'h3', 'title' => 'Paket Wisata Jogja 3 Hari 2 Malam – Adventure Gunungkidul', 'slug' => 'paket-wisata-jogja-3-hari-adventure-gunungkidul', 'duration' => '3 Hari 2 Malam', 'type' => 'per_orang', 'price' => 890000, 'tiers' => "2 orang: Rp1.050.000 / orang
+3–4 orang: Rp960.000 / orang
+5–8 orang: Rp920.000 / orang
+9–14 orang: Rp890.000 / orang", 'highlights' => 'Pantai Timang, Goa Pindul, Pantai Sepanjang, Pantai Siung', 'image' => 'cave.svg', 'featured' => 0,
+  'excerpt' => 'Tiga hari penuh untuk menjelajah pesisir karst Gunungkidul, dari timur sampai barat.',
+  'itinerary' => "Hari 1:
+08.00 – Antar-jemput, menuju Gunungkidul
+10.00 – Pantai Sepanjang & Pantai Drini
+13.00 – Makan siang (biaya sendiri), check-in homestay
+15.00 – Pantai Siung & Watu Lumbung, senja
+19.00 – Makan malam (biaya sendiri), istirahat
+Hari 2:
+07.30 – Sarapan
+09.00 – Goa Pindul body rafting
+12.00 – Makan siang (biaya sendiri)
+14.00 – Pantai Timang, gondola (tiket sendiri)
+17.00 – Kembali homestay
+Hari 3:
+07.00 – Sarapan, check-out
+09.00 – Pantai Ngrenehan / Ngobaran
+12.00 – Makan siang (biaya sendiri), pulang
+17.00 – Tiba Yogyakarta. Selesai.",
+  'includes' => $inc3 . "
+Body rafting Goa Pindul", 'excludes' => $excOrang . "
+Gondola Pantai Timang
+Makan siang & malam", 'notes' => $note3],
+
+ ['cat' => 'h3', 'title' => 'Paket Wisata Jogja 3 Hari 2 Malam – Sunrise & Sunset', 'slug' => 'paket-wisata-jogja-3-hari-sunrise-sunset', 'duration' => '3 Hari 2 Malam', 'type' => 'per_orang', 'price' => 870000, 'tiers' => "2 orang: Rp1.015.000 / orang
+3–4 orang: Rp920.000 / orang
+5–8 orang: Rp880.000 / orang
+9–14 orang: Rp870.000 / orang", 'highlights' => 'Setumbu, Borobudur, Puncak Telomoyo, Candi Ijo, Prambanan', 'image' => 'hills.svg', 'featured' => 0,
+  'excerpt' => 'Buru matahari terbit dan terbenam terindah Jogja: Setumbu, Telomoyo, Candi Ijo, Prambanan.',
+  'itinerary' => "Hari 1:
+13.00 – Antar-jemput
+14.00 – Tebing Breksi
+16.00 – Candi Ijo
+17.30 – Prambanan sunset
+19.30 – Makan malam (biaya sendiri), check-in hotel
+Hari 2:
+03.30 – Berangkat ke Puncak Setumbu
+05.30 – Sunrise di Setumbu
+07.00 – Candi Borobudur
+11.00 – Kembali hotel, istirahat
+16.00 – Puncak Telomoyo, kopi & senja
+20.00 – Kembali hotel
+Hari 3:
+07.00 – Sarapan, check-out
+08.30 – Taman Sari & Malioboro, belanja oleh-oleh
+13.00 – Antar stasiun / bandara. Selesai.",
+  'includes' => $inc3, 'excludes' => $excOrang . "
+Makan siang & malam
+Tiket kereta / pesawat", 'notes' => $note3],
+
+ ['cat' => 'h3', 'title' => 'Paket Wisata Jogja 3 Hari 2 Malam – Dieng & Jogja', 'slug' => 'paket-wisata-jogja-3-hari-dieng-jogja', 'duration' => '3 Hari 2 Malam', 'type' => 'per_orang', 'price' => 1200000, 'tiers' => "2 orang: Rp1.480.000 / orang
+3–4 orang: Rp1.290.000 / orang
+5–8 orang: Rp1.250.000 / orang
+9–14 orang: Rp1.200.000 / orang", 'highlights' => 'Dieng Plateau, Sikunir, Telaga Warna, Borobudur, Prambanan', 'image' => 'dieng.svg', 'featured' => 0,
+  'excerpt' => 'Gabungan dataran tinggi Dieng dengan candi dunia, lengkap untuk 3 hari.',
+  'itinerary' => "Hari 1:
+08.00 – Antar-jemput, menuju Dieng via Wonosobo
+11.30 – Telaga Warna & Kawah Sikidang
+15.00 – Candi Arjuna, sunset di Bukit Candi Dvaravati
+19.00 – Check-in penginapan Dieng, makan malam (biaya sendiri)
+Hari 2:
+05.00 – Sunrise Bukit Sikunir
+09.00 – Sarapan, check-out
+10.30 – Bukit Batu Pandang Ratapan Angin
+13.00 – Makan siang (biaya sendiri), kembali ke Jogja
+17.00 – Check-in hotel Yogyakarta, Malioboro
+Hari 3:
+07.00 – Sarapan, check-out
+08.30 – Candi Borobudur
+12.00 – Makan siang (biaya sendiri)
+13.30 – Candi Prambanan
+16.30 – Antar stasiun / bandara. Selesai.",
+  'includes' => $inc3, 'excludes' => $excOrang . "
+Makan siang & malam
+Tiket kereta / pesawat", 'notes' => $note3],
+]);
+
+/* ---------------- 4 HARI ---------------- */
+$t4 = "2 orang: Rp1.550.000 / orang
+3–4 orang: Rp1.390.000 / orang
+5–8 orang: Rp1.320.000 / orang
+9–14 orang: Rp1.250.000 / orang";
+$inc4 = "Transportasi AC + sopir + BBM selama 4 hari
+Tiket masuk destinasi sesuai rute
+Parkir & retribusi
+Air mineral & snack
+Menginap hotel kelas melati 3 malam (1 kamar / 2 orang)
+Sarapan setiap pagi
+Sewa jeep Merapi";
+$note4 = "Private trip
+Itinerary bisa dimodifikasi, diskusikan dengan admin
+Surcharge menginap hari Minggu & tanggal merah
+Sudah termasuk Tiket masuk, belum termasuk makan";
+
+$packages = array_merge($packages, [
+ ['cat' => 'h4', 'title' => 'Paket Wisata Jogja 4 Hari 3 Malam – Best of Jogja', 'slug' => 'paket-wisata-jogja-4-hari-best-of-jogja', 'duration' => '4 Hari 3 Malam', 'type' => 'per_orang', 'price' => 1250000, 'tiers' => $t4, 'highlights' => 'Borobudur, Prambanan, Jeep Merapi, Pantai Timang, Keraton', 'image' => 'hero-merapi.svg', 'featured' => 1,
+  'excerpt' => 'Empat hari menikmati semua yang membuat Jogja spesial, cocok untuk liburan panjang.',
+  'itinerary' => "Hari 1:
+08.00 – Antar-jemput stasiun / bandara / hotel
+09.30 – Candi Borobudur
+13.00 – Makan siang (biaya sendiri), check-in hotel
+15.00 – Keraton & Taman Sari
+19.00 – Malioboro & Tugu Yogyakarta
+Hari 2:
+08.00 – Sarapan
+09.00 – Jeep Merapi lava tour
+12.30 – Makan siang (biaya sendiri)
+14.00 – Puncak Telomoyo
+17.00 – Kembali hotel, istirahat
+Hari 3:
+07.00 – Sarapan
+08.30 – Goa Pindul body rafting
+12.00 – Makan siang (biaya sendiri)
+14.00 – Pantai Timang, senja di pesisir selatan
+18.30 – Kembali hotel
+Hari 4:
+07.00 – Sarapan, check-out
+08.30 – Candi Prambanan
+11.30 – Belanja oleh-oleh
+13.00 – Antar ke stasiun / bandara. Selesai.",
+  'includes' => $inc4 . "
+Body rafting Goa Pindul", 'excludes' => $excOrang . "
+Gondola Pantai Timang
+Makan siang & malam
+Tiket kereta / pesawat", 'notes' => $note4],
+
+ ['cat' => 'h4', 'title' => 'Paket Wisata Jogja 4 Hari 3 Malam – Jogja, Dieng & Solo', 'slug' => 'paket-wisata-jogja-4-hari-jogja-dieng-solo', 'duration' => '4 Hari 3 Malam', 'type' => 'per_orang', 'price' => 1450000, 'tiers' => "2 orang: Rp1.780.000 / orang
+3–4 orang: Rp1.620.000 / orang
+5–8 orang: Rp1.530.000 / orang
+9–14 orang: Rp1.450.000 / orang", 'highlights' => 'Borobudur, Dieng, Sikunir, Keraton Surakarta, Candi Cetho', 'image' => 'dieng.svg', 'featured' => 0,
+  'excerpt' => 'Jelajahi dua kota sejarah dan dataran tinggi Dieng dalam satu perjalanan 4 hari.',
+  'itinerary' => "Hari 1:
+08.00 – Antar-jemput
+09.30 – Candi Borobudur
+13.00 – Makan siang (biaya sendiri), menuju Dieng
+16.00 – Telaga Warna & Kawah Sikidang
+19.00 – Check-in penginapan Dieng, makan malam (biaya sendiri)
+Hari 2:
+05.00 – Sunrise Bukit Sikunir
+09.00 – Sarapan, check-out
+10.30 – Candi Arjuna & Batu Pandang Ratapan Angin
+13.00 – Makan siang (biaya sendiri), kembali ke Jogja
+17.00 – Check-in hotel, Malioboro
+Hari 3:
+07.00 – Sarapan
+08.30 – Menuju Solo, Keraton Surakarta & Pasar Gede
+12.00 – Makan siang (biaya sendiri), nasi liwet & sate kere
+14.30 – Candi Cetho / Sukuh
+18.00 – Kembali Yogyakarta, istirahat
+Hari 4:
+07.00 – Sarapan, check-out
+08.30 – Candi Prambanan
+11.30 – Belanja oleh-oleh
+13.00 – Antar stasiun / bandara. Selesai.",
+  'includes' => $inc4, 'excludes' => $excOrang . "
+Makan siang & malam
+Tiket kereta / pesawat", 'notes' => $note4],
+
+ ['cat' => 'h4', 'title' => 'Paket Wisata Jogja 4 Hari 3 Malam – Full Adventure', 'slug' => 'paket-wisata-jogja-4-hari-full-adventure', 'duration' => '4 Hari 3 Malam', 'type' => 'per_orang', 'price' => 1590000, 'tiers' => "2 orang: Rp1.980.000 / orang
+3–4 orang: Rp1.800.000 / orang
+5–8 orang: Rp1.700.000 / orang
+9–14 orang: Rp1.590.000 / orang", 'highlights' => 'Jeep Merapi, Timang, Pindul, Parangtritis, Jomblang', 'image' => 'jeep.svg', 'featured' => 0,
+  'excerpt' => 'Untuk pemburu adrenalin: lava tour, body rafting, gondola Timang, dan jurang Jomblang.',
+  'itinerary' => "Hari 1:
+08.00 – Antar-jemput
+09.30 – Jeep Merapi lava tour
+12.30 – Makan siang (biaya sendiri)
+14.00 – Kalibiru, spot foto di atas pohon
+17.00 – Check-in hotel
+Hari 2:
+07.00 – Sarapan
+08.00 – Menuju Gunungkidul, Goa Jomblang (tiket & slot terbatas)
+13.00 – Makan siang (biaya sendiri)
+15.00 – Goa Pindul body rafting
+18.00 – Kembali hotel
+Hari 3:
+07.00 – Sarapan
+08.30 – Pantai Timang, gondola & trekking
+13.00 – Makan siang (biaya sendiri)
+15.00 – Pantai Sepanjang / Drini
+18.30 – Kembali hotel
+Hari 4:
+07.00 – Sarapan, check-out
+09.00 – Gumuk Pasir & Pantai Parangtritis
+13.00 – Makan siang (biaya sendiri), antar stasiun / bandara. Selesai.",
+  'includes' => $inc4 . "
+Body rafting Goa Pindul
+Tiket Goa Jomblang (paket 2 orang / slot)
+Tiket gondola Pantai Timang", 'excludes' => $excOrang . "
+Makan siang & malam
+Tiket kereta / pesawat", 'notes' => $note4 . "
+Slot Goa Jomblang terbatas, booking minimal 7 hari sebelumnya"],
+]);
+
+/* ---------------- HONEYMOON ---------------- */
+$tH = "Per pasangan (2 orang):
+Weekday: lihat harga
+Weekend / tanggal merah: tambah Rp150.000 per malam";
+$incH = " Antar-jemput bandara / stasiun selama paket
+Mobil + sopir + BBM selama perjalanan
+Menginap hotel / villa sesuai paket (1 kamar)
+Dekorasi kamar bunga & hand bouquet
+Sarapan untuk 2 orang
+Dinner romantis 1 malam (keramaik dinner / private dinner sesuai paket)
+Sesi foto pre-wedding / couple (10 edit foto)
+Tiket masuk destinasi sesuai rute
+Snack & air mineral";
+
+$packages = array_merge($packages, [
+ ['cat' => 'hm', 'title' => 'Honeymoon Jogja 2 Hari 1 Malam – Romantis Borobudur Sunrise', 'slug' => 'honeymoon-jogja-2-hari-1-malam-borobudur-sunrise', 'duration' => '2 Hari 1 Malam', 'type' => 'per_pasangan', 'price' => 1850000, 'tiers' => "Weekday (Senin–Kamis): Rp1.850.000 / pasangan
+Weekend (Jumat–Minggu): Rp1.990.000 / pasangan
+Tanggal merah: Rp2.150.000 / pasangan", 'highlights' => 'Sunrise di Setumbu, Borobudur, Dekorasi kamar, Dinner romantis', 'image' => 'honeymoon.svg', 'featured' => 1,
+  'excerpt' => 'Bulan madu singkat tapi berkesan: sunrise berdua di Setumbu dan malam romantis di hotel.',
+  'itinerary' => "Hari 1:
+10.00 – Antar-jemput bandara / stasiun
+11.30 – Check-in hotel, kamar sudah berisi dekorasi bunga
+14.00 – Sesi foto couple di Taman Satya / Hotel
+16.30 – Tea time berdua
+19.00 – Dinner romantis private di hotel
+Hari 2:
+03.30 – Berangkat ke Puncak Setumbu
+05.30 – Sunrise berdua di Setumbu
+07.00 – Candi Borobudur
+10.00 – Sarapan, check-out, antar bandara / stasiun. Selesai.",
+  'includes' => "Antar-jemput bandara / stasiun
+Transportasi + sopir + BBM
+1 malam hotel bintang 3 (1 kamar, dekorasi bunga & hand bouquet)
+Sarapan untuk 2 orang
+Dinner romantis 1 malam
+10 foto couple hasil edit
+Tiket masuk sesuai rute", 'excludes' => "Tiket pesawat / kereta
+Makan di luar program
+Keperluan pribadi", 'notes' => "Private, hanya berdua
+Pilih tanggal merah menyesuaikan harga
+Boleh request tambahan dekorasi / cake (biaya tambahan)"],
+
+ ['cat' => 'hm', 'title' => 'Honeymoon Jogja 3 Hari 2 Malam – Private Pool & Sunset', 'slug' => 'honeymoon-jogja-3-hari-2-malam-private-pool', 'duration' => '3 Hari 2 Malam', 'type' => 'per_pasangan', 'price' => 2950000, 'tiers' => "Weekday: Rp2.950.000 / pasangan
+Weekend: Rp3.250.000 / pasangan
+Tanggal merah: Rp3.500.000 / pasangan", 'highlights' => 'Villa private pool, Sunset Candi Ijo, Foto couple, Dinner romantis', 'image' => 'honeymoon.svg', 'featured' => 0,
+  'excerpt' => 'Dua malam di villa ber-private pool, sore berkeliling candi, dan sesi foto pre-wedding.',
+  'itinerary' => "Hari 1:
+10.00 – Antar-jemput bandara / stasiun, check-in villa
+13.00 – Makan siang (biaya sendiri)
+15.00 – Sesi foto couple di Tebing Breksi
+17.00 – Sunset di Candi Ijo
+19.00 – Dinner romantis
+Hari 2:
+08.00 – Sarapan di villa
+10.00 – Rileks di private pool (acara bebas)
+15.00 – Spa / couples massage (opsional)
+19.00 – Acara bebas
+Hari 3:
+05.30 – Sunrise di Puncak Setumbu
+07.30 – Candi Borobudur
+10.00 – Kembali villa, check-out
+12.00 – Antar bandara / stasiun. Selesai.",
+  'includes' => "Antar-jemput bandara / stasiun
+Transportasi + sopir + BBM
+2 malam villa private pool (1 kamar, dekorasi bunga)
+Sarapan & dinner romantis 1 malam
+15 foto couple hasil edit
+Tiket masuk sesuai rute", 'excludes' => "Tiket pesawat / kereta
+Spa & makan di luar program
+Keperluan pribadi", 'notes' => "Private, hanya berdua
+Tersedia upgrade villa / hotel bintang 4–5
+Hubungi admin untuk request surprise (cake, bunga)"],
+
+ ['cat' => 'hm', 'title' => 'Honeymoon Jogja 2 Hari 1 Malam – Beach Romantic', 'slug' => 'honeymoon-jogja-2-hari-1-malam-beach-romantic', 'duration' => '2 Hari 1 Malam', 'type' => 'per_pasangan', 'price' => 1700000, 'price_fix' => 1, 'tiers' => "Weekday: Rp1.700.000 / pasangan
+Weekend: Rp1.850.000 / pasangan
+Tanggal merah: Rp2.000.000 / pasangan", 'highlights' => 'Pantai Drini, Sunset Parangtritis, Dekorasi kamar, Dinner', 'image' => 'beach.svg', 'featured' => 0,
+  'excerpt' => 'Bulan madu penuh warna senja di pesisir selatan Jogja dengan menginap dekat pantai.',
+  'itinerary' => "Hari 1:
+10.00 – Antar-jemput, check-in resort dekat pantai / hotel
+14.00 – Sesi foto couple di Pantai Drini
+17.00 – Sunset di Pantai Parangtritis
+19.00 – Dinner romantis seafood
+Hari 2:
+07.00 – Sarapan, acara bebas
+10.00 – Gumuk Pasir Parangkusumo
+12.00 – Check-out, antar bandara / stasiun. Selesai.",
+  'includes' => "Antar-jemput bandara / stasiun
+Transportasi + sopir + BBM
+1 malam hotel / resort (1 kamar, dekorasi bunga)
+Sarapan untuk 2 orang
+Dinner romantis 1 malam
+10 foto couple hasil edit
+Tiket masuk sesuai rute", 'excludes' => "Tiket pesawat / kereta
+Makan di luar program
+Keperluan pribadi", 'notes' => "Private, hanya berdua
+Sunset tergantung cuaca"],
+
+ ['cat' => 'hm', 'title' => 'Honeymoon Jogja 4 Hari 3 Malam – Romantic Journey', 'slug' => 'honeymoon-jogja-4-hari-3-malam-romantic-journey', 'duration' => '4 Hari 3 Malam', 'type' => 'per_pasangan', 'price' => 3900000, 'tiers' => "Weekday: Rp3.900.000 / pasangan
+Weekend: Rp4.250.000 / pasangan
+Tanggal merah: Rp4.600.000 / pasangan", 'highlights' => 'Villa private pool, Borobudur, Dieng, Sesi foto, Dinner romantis', 'image' => 'honeymoon.svg', 'featured' => 0,
+  'excerpt' => 'Perjalanan romantis 4 hari: villa private pool, sunrise Dieng, candi dunia, dan sesi foto lengkap.',
+  'itinerary' => "Hari 1:
+10.00 – Antar-jemput, check-in villa
+15.00 – Sesi foto couple di Tebing Breksi
+19.00 – Dinner romantis
+Hari 2:
+05.30 – Sunrise di Puncak Setumbu
+07.30 – Candi Borobudur
+11.00 – Kembali villa, rileks di pool
+Hari 3:
+04.00 – Berangkat ke Dieng
+06.30 – Sunrise Sikunir, Telaga Warna
+11.00 – Sarapan, kembali ke Jogja, istirahat
+Hari 4:
+08.00 – Sarapan, acara bebas sampai check-out
+12.00 – Antar bandara / stasiun. Selesai.",
+  'includes' => "Antar-jemput bandara / stasiun
+Transportasi + sopir + BBM selama 4 hari
+3 malam villa private pool (1 kamar, dekorasi bunga)
+Sarapan & 2 dinner romantis
+25 foto couple hasil edit
+Tiket masuk sesuai rute
+Couples spa 60 menit", 'excludes' => "Tiket pesawat / kereta
+Makan di luar program
+Keperluan pribadi", 'notes' => "Private, hanya berdua
+Harga di atas berlaku untuk 2 orang (1 pasangan)
+Boleh request tambahan dekorasi / cake (biaya tambahan)"],
+]);
+
+$ART = sindu_articles(); $PKGART = sindu_pkg_articles();
+foreach ($packages as $i => $p) {
+    $packages[$i]['art'] = $PKGART[$p['slug']] ?? '';
+    $packages[$i]['meta_title'] = $p['title'] . ' – Harga & Rute Lengkap';
+    $packages[$i]['meta_desc'] = $p['excerpt'];
+}
+
+$OUT = [
+ 'settings' => [
+  'site_name' => 'Sindu Wisata', 'tagline' => 'Biro Perjalanan Wisata Jogja Terpercaya',
+  'phone' => '0812-3456-7890', 'whatsapp' => '6281234567890', 'email' => 'halo@sinduwisata.id',
+  'address' => 'Jl. Prawirotaman No. 10, Mergangsan, Yogyakarta 55153',
+  'instagram' => 'https://instagram.com/sinduwisata', 'facebook' => 'https://facebook.com/sinduwisata', 'tiktok' => 'https://tiktok.com/@sinduwisata',
+  'maps_embed' => '<iframe src="https://www.google.com/maps?q=-7.7956,110.3659&z=13&output=embed" width="100%" height="100%" style="border:0" loading="lazy" title="Lokasi Sindu Wisata"></iframe>',
+  'meta_desc' => 'Sindu Wisata – biro perjalanan & paket wisata Jogja 1, 2, 3, 4 hari, honeymoon Jogja, city tour, dan rental. Private trip, harga terjangkau, sopir berpengalaman.',
+  'about' => 'Sindu Wisata adalah biro perjalanan wisata yang berbasis di Yogyakarta. Sejak 2015 kami membantu ribuan keluarga, pasangan, dan rombongan menjelajahi Jogja dan sekitarnya dengan private trip: rute fleksibel, harga transparan, dan tim lokal yang paham betul medannya.',
+  'bank' => 'BCA 1234567890 a.n. Sindu Wisata',
+  'color_primary' => '#b4441f', 'color_accent' => '#d9a441', 'color_dark' => '#1e1814', 'logo' => '', 'favicon' => '',
+  'meta_title_home' => 'Sindu Wisata – Paket Wisata Jogja 1, 2, 3, 4 Hari & Honeymoon',
+  'robots_index' => '1', 'analytics' => '', 'site_verification' => '',
+ ],
+ 'categories' => [
+  ['key' => 'h1', 'name' => 'Paket Wisata Jogja 1 Hari', 'slug' => 'paket-wisata-1-hari', 'tagline' => 'City tour, sunrise, jeep, pantai – pilih sesuai suasana hati', 'icon' => 'sun', 'image' => 'hero-merapi.svg',
+   'description' => 'Paket wisata Jogja satu hari untuk Anda yang waktu liburannya terbatas. Semua paket bersifat private trip: harga per mobil atau per orang dengan tarif makin murah saat jumlah peserta bertambah.',
+   'seo_title' => 'Paket Wisata Jogja 1 Hari Terbaik 2026 – Sindu Wisata', 'seo_desc' => '8 pilihan paket wisata Jogja 1 hari: Borobudur sunrise, Jeep Merapi, Parangtritis, Goa Pindul. Private trip, tiket & antar-jemput tersedia.'],
+  ['key' => 'h2', 'name' => 'Paket Wisata Jogja 2 Hari', 'slug' => 'paket-wisata-2-hari', 'tagline' => 'Santai, tidak buru-buru, menginap 1 malam', 'icon' => 'moon', 'image' => 'hero-pantai.svg',
+   'description' => 'Paket 2 hari 1 malam memberi waktu lebih untuk menikmati Jogja tanpa terburu-buru. Menginap, sarapan, dan transportasi sudah kami atur; Anda tinggal menikmati.',
+   'seo_title' => 'Paket Wisata Jogja 2 Hari 1 Malam – Sindu Wisata', 'seo_desc' => 'Paket wisata Jogja 2 hari 1 malam: Borobudur, Merapi, Pantai Timang, Dieng. Sudah termasuk hotel, sopir, tiket.'],
+  ['key' => 'h3', 'name' => 'Paket Wisata Jogja 3 Hari', 'slug' => 'paket-wisata-3-hari', 'tagline' => 'Best of Jogja dalam 3 hari 2 malam', 'icon' => 'route', 'image' => 'hero-borobudur.svg',
+   'description' => 'Tiga hari cukup untuk menjelajahi candi dunia, gunung, pantai, dan kota budaya tanpa perlu berpindah hotel setiap hari.',
+   'seo_title' => 'Paket Wisata Jogja 3 Hari 2 Malam – Sindu Wisata', 'seo_desc' => 'Paket wisata Jogja 3 hari 2 malam lengkap dengan hotel, jeep Merapi, Borobudur, Prambanan, Pantai.'],
+  ['key' => 'h4', 'name' => 'Paket Wisata Jogja 4 Hari', 'slug' => 'paket-wisata-4-hari', 'tagline' => 'Liburan panjang, semua spot kejar', 'icon' => 'compass', 'image' => 'dieng.svg',
+   'description' => 'Empat hari tiga malam untuk liburan panjang: Jogja, Dieng, hingga Solo dalam satu perjalanan nyaman.',
+   'seo_title' => 'Paket Wisata Jogja 4 Hari 3 Malam – Sindu Wisata', 'seo_desc' => 'Paket wisata Jogja 4 hari 3 malam: Borobudur, Merapi, Dieng, Solo, Pantai Timang. Private trip all-in.'],
+  ['key' => 'hm', 'name' => 'Honeymoon Jogja', 'slug' => 'honeymoon-jogja', 'tagline' => 'Bulan madu romantis, private & berkesan', 'icon' => 'heart', 'image' => 'honeymoon.svg',
+   'description' => 'Paket honeymoon Jogja untuk pasangan baru: villa private pool, dekorasi bunga, dinner romantis, dan sesi foto couple. Semua sudah kami siapkan, Anda tinggal jatuh cinta lagi.',
+   'seo_title' => 'Paket Honeymoon Jogja Romantis 2026 – Sindu Wisata', 'seo_desc' => 'Paket honeymoon Jogja 2–4 hari: villa private pool, dinner romantis, foto couple, sunrise Borobudur.'],
+ ],
+ 'packages' => $packages,
+ 'slides' => [
+  ['eyebrow' => 'Selamat datang di Yogyakarta', 'title' => 'Jelajahi Jogja Bersama Sindu Wisata', 'subtitle' => 'Paket wisata 1, 2, 3, 4 hari & honeymoon Jogja. Private trip, harga transparan, sopir lokal berpengalaman.', 'image' => 'hero-merapi.svg', 'button_text' => 'Lihat Paket Wisata', 'button_link' => '#paket'],
+  ['eyebrow' => 'Candi Dunia', 'title' => 'Sunrise Borobudur & Lava Tour Merapi', 'subtitle' => 'Buru matahari terbit di Puncak Setumbu, lalu tantang trek lava bersama jeep Merapi.', 'image' => 'hero-borobudur.svg', 'button_text' => 'Paket 1 Hari', 'button_link' => 'paket-wisata-1-hari.html'],
+  ['eyebrow' => 'Untuk Berdua', 'title' => 'Honeymoon Romantis di Jogja', 'subtitle' => 'Villa private pool, dinner romantis, dan foto couple berbingkai senja. Tinggal datang, sisanya kami urus.', 'image' => 'hero-pantai.svg', 'button_text' => 'Lihat Honeymoon', 'button_link' => 'honeymoon-jogja.html'],
+ ],
+ 'testimonials' => [
+  ['name' => 'Rina & Andi', 'city' => 'Jakarta', 'rating' => 5, 'text' => 'Paket honeymoonnya luar biasa. Kamar sudah berdekorasi bunga saat check-in, dinner romantisnya pun sungguh romantis. Terima kasih Sindu Wisata!'],
+  ['name' => 'Bagus Prasetyo', 'city' => 'Bandung', 'rating' => 5, 'text' => 'Sopirnya ramah dan paham spot foto. Jeep Merapinya seru banget, anak-anak senang sekali. Recommended.'],
+  ['name' => 'Sari Wulandari', 'city' => 'Surabaya', 'rating' => 5, 'text' => 'Paket 3 harinya padat tapi tidak melelahkan. Hotel bersih, itinerary jelas, harga sesuai.'],
+  ['name' => 'Keluarga Hartono', 'city' => 'Semarang', 'rating' => 4, 'text' => 'Communicasinya cepat via WhatsApp, antar-jemput tepat waktu. Rute bisa disesuaikan, pelayanan top.'],
+  ['name' => 'Maya & Fajar', 'city' => 'Malang', 'rating' => 5, 'text' => 'Sunrise di Setumbu tertutup kabut, tapi pandangannya tetap bagus. Tim Sindu Wisata sigap mengatur ulang jadwal.'],
+ ],
+ 'articles' => [
+  ['title' => '7 Destinasi Wajib di Yogyakarta untuk First Timer', 'slug' => 'destinasi-wajib-yogyakarta-first-timer', 'image' => 'art-borobudur.svg',
+   'excerpt' => 'Baru pertama kali ke Jogja? Ini tujuh tempat yang tidak boleh dilewatkan, dari candi dunia sampai pesisir selatan.',
+   'body' => "## Candi Borobudur\nCandi Buddha terbesar di dunia ini wajib masuk daftar. Datanglah pagi saat udara masih sejuk dan pelataran belum ramai. Sunrise dari Puncak Setumbu adalah cara paling populer untuk membuka hari.\n\n## Candi Prambanan\nRongga candi Hindu tinggi menjulang, paling indah dikunjungi menjelang senja. Jika beruntung, Anda bisa menonton Sendratari Ramayana di panggung terbuka.\n\n## Candi Keraton Yogyakarta\nKeraton Yogyakarta adalah jantung budaya kota. Naik odong-odong di Alun-alun Utara dan coba tebak banyan beringin dengan mata tertutup.\n\n## Pantai Parangtritis\nPesisir selatan dengan ombak besar dan pasir hitam. Sunset-nya jadi penutup yang sempurna untuk hari yang panjang.\n\n## Jeep Merapi\nNaik jeep menembus trek lava Gunung Merapi, mengunjungi Museum Sisa Hartaku dan Batu Alien. Olahraga yang seru untuk semua umur.\n\n## Goa Pindul\nBody rafting di dalam gua dengan stalaktit dan stalagmit. Airnya tenang, cocok untuk pemula.\n\n## Malioboro\nJalan belanja legendaris. Belanja oleh-oleh, lihat seni jalanan, dan coba angkringan di malam hari.\n\n## Tips\nMusim ramai adalah Juni–Juli dan libur nasional. Book paket wisata minimal dua minggu sebelumnya agar hotel dan jeep tersedia."],
+  ['title' => 'Panduan Lengkap Jeep Merapi Lava Tour', 'slug' => 'panduan-jeep-merapi-lava-tour', 'image' => 'art-jeep.svg',
+   'excerpt' => 'Rute, harga tiket, dan tips naik jeep lava tour Merapi supaya pengalaman Anda maksimal.',
+   'body' => "## Apa itu Lava Tour?\nLava tour adalah perjalanan dengan jeep 4x4 menyusuri jalur lava Gunung Merapi yang meleleh saat erupsi 2010. Treknya berupa pasir dan batu vulkanik yang menantang.\n\n## Rute Populer\nRute biasa meliputi Museum Sisa Hartaku, Batu Alien, dan bunker Kaliadem. Rute panjang menambah Puncak Merapi, Kaliurang Park, dan Rocky River.\n\n## Durasi & Harga\nSatu jeep muat 4–6 orang. Durasi 1–2 jam tergantung rute. Harga tiket resmi dibayar di lokasi, namun paket wisata Sindu Wisata biasanya sudah memasukkannya.\n\n## Tips\n- Pakai masker, jalanan berdebu.\n- Bawa kacamata hitam dan jaket tipis.\n- Kunci gadget Anda, medan cukup bergolak.\n- Datang pagi atau sore untuk cahaya terbaik."],
+  ['title' => 'Paket Honeymoon Jogja: Pilihan Terbaik 2026', 'slug' => 'paket-honeymoon-jogja-terbaik', 'image' => 'art-honeymoon.svg',
+   'excerpt' => 'Dari villa private pool sampai dinner romantis di bawah bintang, inilah paket honeymoon Jogja yang layak dipilih tahun ini.',
+   'body' => "## Kenapa Jogja untuk Bulan Madu?\nYogyakarta punya semua: pantai, gunung, candi, dan kuliner. Harga akomodasinya juga jauh lebih ramah dibanding Bali, tapi keromantisannya tidak kalah.\n\n## Villa Private Pool\nBeberapa villa di Prawirotaman dan area Borobudur menawarkan private pool dengan harga mulai Rp800 ribu per malam. Paket honeymoon Sindu Wisata sudah termasuk villa, dekorasi bunga, dan hand bouquet.\n\n## Momen Romantis yang Bisa Dibuat\nSunrise berdua di Puncak Setumbu, sunset di Candi Ijo, dan dinner romantis. Semua bisa Anda request ke kami.\n\n## Kapan Waktu Terbaik?\nApril–Oktober adalah musim kemarau, langit paling cerah. Book 2–4 minggu sebelumnya untuk tanggal weekend."],
+  ['title' => 'Tips Hemat Liburan ke Jogja Saat Musim Ramai', 'slug' => 'tips-hemat-liburan-jogja-musim-ramai', 'image' => 'art-city.svg',
+   'excerpt' => 'Libur panjang tidak harus mahal. Ikuti tips ini untuk tetap hemat saat hotel dan tiket sedang ramai.',
+   'body' => "## Pesan Lebih Awal\nHotel dan jeep di Jogja cepat penuh saat libur nasional. Pesan minimal 3 minggu sebelumnya untuk harga terbaik.\n\n## Datang di Hari Kerja\nSenin–Kamis harga hotel bisa Rp100–200 ribu lebih murah, dan objek wisata jauh lebih sepi.\n\n## Pakai Paket Wisata\nPaket wisata biasanya lebih murah daripada menyusun sendiri karena tiket, transportasi, dan hotel sudah dibundel. Paket grup semakin murah per orangnya.\n\n## Makan seperti Lokal\nAngkringan, gudeg, dan sate klathak harganya sangat terjangkau. Tidak perlu makan di restoran mahal setiap waktu."],
+ ],
+ ];
+foreach ($OUT['categories'] as $i => $c) if (isset($ART[$c['key']])) $OUT['categories'][$i]['article'] = $ART[$c['key']];
+return $OUT;
+}

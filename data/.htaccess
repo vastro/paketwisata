@@ -1,0 +1,3 @@
+# larang akses langsung ke folder data
+Order allow,deny
+Deny from all

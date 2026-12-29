@@ -1,0 +1,159 @@
+<?php
+/* ============================================================
+   Sindu Wisata - Installer sekaligus pengisi data contoh
+   Jalankan SEKALI lewat browser: https://domainanda.com/install.php
+   Aman dijalankan ulang: tabel & data lama tidak diubah.
+   HAPUS file ini setelah selesai.
+   ============================================================ */
+require_once __DIR__ . '/config/config.php';
+require_once __DIR__ . '/includes/helpers.php';
+require_once __DIR__ . '/includes/seed.php';
+
+$ok = false; $error = ''; $steps = [];
+header('Content-Type: text/html; charset=utf-8');
+
+function ddl(string $sqlite, string $mysql): string { return DB_DRIVER === 'sqlite' ? $sqlite : $mysql; }
+
+try {
+    $isSqlite = DB_DRIVER === 'sqlite';
+    $id  = $isSqlite ? 'INTEGER PRIMARY KEY AUTOINCREMENT' : 'INT AUTO_INCREMENT PRIMARY KEY';
+    $now = $isSqlite ? "DATETIME DEFAULT (datetime('now','localtime'))" : 'DATETIME DEFAULT CURRENT_TIMESTAMP';
+    $tail = $isSqlite ? '' : ' ENGINE=InnoDB DEFAULT CHARSET=utf8mb4';
+
+    $schemas = [
+        'settings' => "CREATE TABLE IF NOT EXISTS settings (k VARCHAR(60) PRIMARY KEY, v TEXT NOT NULL)$tail",
+        'users' => "CREATE TABLE IF NOT EXISTS users (id $id, name VARCHAR(100) NOT NULL, username VARCHAR(60) NOT NULL UNIQUE,
+            email VARCHAR(120) NOT NULL DEFAULT '', password VARCHAR(255) NOT NULL, role VARCHAR(20) NOT NULL DEFAULT 'admin', created_at $now)$tail",
+        'categories' => "CREATE TABLE IF NOT EXISTS categories (id $id, name VARCHAR(120) NOT NULL, slug VARCHAR(140) NOT NULL UNIQUE,
+            tagline VARCHAR(190) NOT NULL DEFAULT '', description TEXT, icon VARCHAR(40) NOT NULL DEFAULT 'sunset',
+            image VARCHAR(190) NOT NULL DEFAULT '', sort INT NOT NULL DEFAULT 10, seo_title VARCHAR(190) NOT NULL DEFAULT '',
+            seo_desc VARCHAR(320) NOT NULL DEFAULT '', article TEXT)$tail",
+        'packages' => "CREATE TABLE IF NOT EXISTS packages (id $id, category_id INT NOT NULL, title VARCHAR(150) NOT NULL,
+            slug VARCHAR(170) NOT NULL UNIQUE, duration VARCHAR(60) NOT NULL DEFAULT '', price_type VARCHAR(20) NOT NULL DEFAULT 'per_orang',
+            price DECIMAL(12,2) NOT NULL DEFAULT 0, is_from INT NOT NULL DEFAULT 1, price_tiers TEXT, highlights VARCHAR(255) NOT NULL DEFAULT '',
+            excerpt VARCHAR(320) NOT NULL DEFAULT '', itinerary TEXT, includes TEXT, excludes TEXT, notes TEXT,
+            meta_title VARCHAR(190) NOT NULL DEFAULT '', meta_desc VARCHAR(320) NOT NULL DEFAULT '', article TEXT,
+            image VARCHAR(190) NOT NULL DEFAULT '', featured INT NOT NULL DEFAULT 0, sort INT NOT NULL DEFAULT 10,
+            status VARCHAR(20) NOT NULL DEFAULT 'publish', created_at $now,
+            FOREIGN KEY (category_id) REFERENCES categories(id) ON DELETE CASCADE)$tail",
+        'articles' => "CREATE TABLE IF NOT EXISTS articles (id $id, title VARCHAR(160) NOT NULL, slug VARCHAR(180) NOT NULL UNIQUE,
+            excerpt VARCHAR(320) NOT NULL DEFAULT '', body TEXT, image VARCHAR(190) NOT NULL DEFAULT '',
+            author VARCHAR(80) NOT NULL DEFAULT 'Sindu Wisata', status VARCHAR(20) NOT NULL DEFAULT 'publish', views INT NOT NULL DEFAULT 0,
+            created_at $now)$tail",
+        'slides' => "CREATE TABLE IF NOT EXISTS slides (id $id, eyebrow VARCHAR(60) NOT NULL DEFAULT '', title VARCHAR(160) NOT NULL,
+            subtitle VARCHAR(320) NOT NULL DEFAULT '', image VARCHAR(190) NOT NULL DEFAULT '', button_text VARCHAR(40) NOT NULL DEFAULT 'Lihat Paket',
+            button_link VARCHAR(190) NOT NULL DEFAULT '', sort INT NOT NULL DEFAULT 10, status INT NOT NULL DEFAULT 1)$tail",
+        'testimonials' => "CREATE TABLE IF NOT EXISTS testimonials (id $id, name VARCHAR(80) NOT NULL, city VARCHAR(60) NOT NULL DEFAULT '',
+            text TEXT NOT NULL, rating INT NOT NULL DEFAULT 5 CHECK(rating BETWEEN 1 AND 5), sort INT NOT NULL DEFAULT 10, status INT NOT NULL DEFAULT 1)$tail",
+        'bookings' => "CREATE TABLE IF NOT EXISTS bookings (id $id, package_id INT NULL, code VARCHAR(20) NOT NULL UNIQUE,
+            name VARCHAR(100) NOT NULL, phone VARCHAR(30) NOT NULL, whatsapp VARCHAR(30) NOT NULL DEFAULT '',
+            email VARCHAR(120) NOT NULL DEFAULT '', travel_date DATE NULL, pax INT NOT NULL DEFAULT 1, note TEXT,
+            status VARCHAR(20) NOT NULL DEFAULT 'baru', created_at $now,
+            FOREIGN KEY (package_id) REFERENCES packages(id) ON DELETE SET NULL)$tail",
+        'messages' => "CREATE TABLE IF NOT EXISTS messages (id $id, name VARCHAR(100) NOT NULL, email VARCHAR(120) NOT NULL DEFAULT '',
+            phone VARCHAR(30) NOT NULL DEFAULT '', subject VARCHAR(160) NOT NULL DEFAULT '', body TEXT NOT NULL,
+            is_read INT NOT NULL DEFAULT 0, created_at $now)$tail",
+    ];
+    foreach ($schemas as $name => $sql) { db()->exec($sql); $steps[] = 'Tabel <b>' . e($name) . '</b> siap'; }
+
+    // --- Migrasi: kolom yang ditambahkan pada versi baru (aman dijalankan berulang) ---
+    $newCols = [
+        'packages'   => ['meta_title' => "VARCHAR(190) NOT NULL DEFAULT ''", 'meta_desc' => "VARCHAR(320) NOT NULL DEFAULT ''", 'article' => 'TEXT'],
+        'categories' => ['article' => 'TEXT'],
+    ];
+    foreach ($newCols as $table => $cols) {
+        foreach ($cols as $col => $def) {
+            try { db()->exec("ALTER TABLE $table ADD COLUMN $col $def"); $steps[] = "Kolom <b>$table.$col</b> ditambahkan"; }
+            catch (Throwable $t) { /* kolom sudah ada */ }
+        }
+    }
+    $addSettings = ['color_primary' => '', 'color_accent' => '', 'color_dark' => '', 'logo' => '', 'favicon' => '',
+                    'meta_title_home' => '', 'robots_index' => '1', 'analytics' => '', 'site_verification' => ''];
+    foreach ($addSettings as $k => $v) if (val('SELECT v FROM settings WHERE k = ?', [$k]) === null) { q('INSERT INTO settings (k, v) VALUES (?, ?)', [$k, $v]); }
+    $steps[] = 'Pengaturan SEO, logo &amp; warna siap';
+
+    $seed = sindu_seed();
+    $fresh = val('SELECT COUNT(*) FROM categories') == 0;
+    if ($fresh) {
+        $ins = function (string $table, array $cols) {
+            return 'INSERT INTO ' . $table . ' (' . implode(',', $cols) . ') VALUES (' . implode(',', array_fill(0, count($cols), '?')) . ')';
+        };
+        foreach ($seed['settings'] as $k => $v) set_setting($k, $v);
+        $steps[] = 'Pengaturan situs disimpan';
+
+        q('INSERT INTO users (name, username, email, password, role) VALUES (?,?,?,?,?)',
+            ['Administrator', 'admin', 'admin@sinduwisata.id', password_hash('sindu12345', PASSWORD_DEFAULT), 'admin']);
+        $steps[] = 'Akun admin dibuat: <b>admin</b> / <b>sindu12345</b>';
+
+        $cids = [];
+        foreach ($seed['categories'] as $i => $c) {
+            q('INSERT INTO categories (name, slug, tagline, description, icon, image, sort, seo_title, seo_desc, article) VALUES (?,?,?,?,?,?,?,?,?,?)', [
+                $c['name'], $c['slug'], $c['tagline'], $c['description'], $c['icon'], $c['image'], ($i + 1) * 10,
+                $c['seo_title'], $c['seo_desc'], $c['article'] ?? '',
+            ]);
+            $cids[$c['key']] = (int)db()->lastInsertId();
+        }
+        $steps[] = count($seed['categories']) . ' kategori paket dibuat';
+
+        $n = 0;
+        foreach ($seed['packages'] as $i => $p) {
+            q('INSERT INTO packages (category_id, title, slug, duration, price_type, price, is_from, price_tiers, highlights, excerpt, itinerary, includes, excludes, notes, image, featured, sort, status, meta_title, meta_desc, article)
+               VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)', [
+                $cids[$p['cat']], $p['title'], $p['slug'], $p['duration'], $p['type'], $p['price'], $p['from'] ?? 1,
+                $p['tiers'], $p['highlights'], $p['excerpt'], $p['itinerary'], $p['includes'], $p['excludes'], $p['notes'],
+                $p['image'], $p['featured'] ?? 0, ($i + 1) * 10, 'publish', $p['meta_title'] ?? '', $p['meta_desc'] ?? '', $p['art'] ?? '',
+            ]);
+            $n++;
+        }
+        $steps[] = "$n paket wisata dibuat";
+
+        foreach ($seed['slides'] as $i => $s) q('INSERT INTO slides (eyebrow, title, subtitle, image, button_text, button_link, sort, status) VALUES (?,?,?,?,?,?,?,?)', [
+            $s['eyebrow'], $s['title'], $s['subtitle'], $s['image'], $s['button_text'], $s['button_link'], ($i + 1) * 10, 1,
+        ]);
+        foreach ($seed['testimonials'] as $i => $t) q('INSERT INTO testimonials (name, city, text, rating, sort, status) VALUES (?,?,?,?,?,?)', [
+            $t['name'], $t['city'], $t['text'], $t['rating'], ($i + 1) * 10, 1,
+        ]);
+        foreach ($seed['articles'] as $i => $a) q('INSERT INTO articles (title, slug, excerpt, body, image, author, status, views, created_at) VALUES (?,?,?,?,?,?,?,?,?)', [
+            $a['title'], $a['slug'], $a['excerpt'], $a['body'], $a['image'], 'Tim Sindu Wisata', 'publish', rand(120, 900), date('Y-m-d H:i:s', strtotime('-' . ($i * 6 + 2) . ' days')),
+        ]);
+        $steps[] = 'Slider, testimoni, dan ' . count($seed['articles']) . ' artikel contoh dibuat';
+    } else {
+        $steps[] = 'Data sudah ada &mdash; data contoh tidak diisi ulang.';
+        $filled = 0;
+        foreach ($seed['categories'] as $c) {
+            if (!empty($c['article']) && !(int)val("SELECT COUNT(*) FROM categories WHERE slug = ? AND article IS NOT NULL AND article <> ''", [$c['slug']])) {
+                q("UPDATE categories SET article = ? WHERE slug = ?", [$c['article'], $c['slug']]); $filled++;
+            }
+        }
+        foreach ($seed['packages'] as $p) {
+            if (!empty($p['art']) && !(int)val("SELECT COUNT(*) FROM packages WHERE slug = ? AND article IS NOT NULL AND article <> ''", [$p['slug']])) {
+                q("UPDATE packages SET article = ? WHERE slug = ?", [$p['art'], $p['slug']]); $filled++;
+            }
+        }
+        if ($filled) $steps[] = "Artikel panjang diisi untuk $filled data lama.";
+    }
+    $ok = true;
+} catch (Throwable $t) {
+    $error = $t->getMessage();
+}
+$driver = DB_DRIVER;
+$badgeCls = $ok ? 'ok' : 'err';
+$badgeTxt = $ok ? 'Berhasil' : 'Gagal';
+$errTxt = $ok ? '' : '&mdash; ' . e($error);
+$stepHtml = $ok ? implode('', array_map(fn($s) => "<li>$s</li>", $steps)) : '';
+echo <<<HTML
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Instalasi Sindu Wisata</title>
+<style>body{font-family:system-ui,sans-serif;background:#f6f1e7;color:#2b2118;margin:0;padding:40px 16px}
+.card{max-width:640px;margin:auto;background:#fff;border-radius:16px;padding:28px 32px;box-shadow:0 10px 30px rgba(0,0,0,.08)}
+h1{margin:0 0 4px;font-size:24px}.badge{display:inline-block;padding:4px 10px;border-radius:99px;font-size:13px;font-weight:600}
+.badge.ok{background:#e3f6ea;color:#137a44}.badge.err{background:#fde8e8;color:#b42318}
+ol{padding-left:20px}li{margin:6px 0}.warn{margin-top:16px;padding:12px 14px;background:#fff4d6;border-radius:10px;font-size:14px}
+a{color:#b4441f}</style></head><body><div class="card">
+<h1>Instalasi Sindu Wisata <span class="badge {$badgeCls}">{$badgeTxt}</span></h1>
+<p>Database: <b>{$driver}</b> {$errTxt}</p>
+<ol>{$stepHtml}</ol>
+<div class="warn"><b>Penting:</b> login admin di <a href="admin/">admin/</a> dengan <b>admin</b> / <b>sindu12345</b>, segera ganti kata sandi,
+lalu <b>hapus file install.php</b> dari server.</div>
+<p><a href="index.php">&larr; Buka beranda</a></p></div></body></html>
+HTML;

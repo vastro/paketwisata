@@ -1,0 +1,6 @@
+# file lokal & rahasia
+data/*.sqlite
+data/*.sqlite-*
+.DS_Store
+*.zip
+/config/config.local.php
