@@ -562,5 +562,67 @@ Apakah butuh surat nikah? Tidak, semua pasangan boleh memesan. Apakah bisa tamba
 Bulan madu di Yogyakarta adalah pilihan bijak: privat, romantis, dan terjangkau. Dengan villa berdekorasi bunga, dinner romantis, sesi foto, dan sunrise berdua di puncak bukit, Sindu Wisata siap menjadi bagian dari awal cerita Anda. Hubungi admin untuk ketersediaan tanggal dan villa.
 TXT;
 
+/* ================= GATHERING JOGJA ================= */
+$A['gt'] = <<<TXT
+Yogyakarta bukan hanya tujuan liburan keluarga atau bulan madu. Kota ini juga menjadi pilihan favorit untuk gathering komunitas, alumni, organisasi, dan keluarga besar. Dengan paket gathering Jogja dari Sindu Wisata, satu hari bisa berisi outbound, main bersama di pantai, sampai makan malam ramai di satu meja panjang.
+
+## Apa Itu Paket Gathering
+
+Gathering adalah perjalanan bersama dengan tujuan mempererat hubungan antar anggota kelompok. Bedanya dengan paket wisata biasa, di sini fokusnya ada pada aktivitas yang dilakukan bersama: games, outbound, lomba, dan acara makan bersama. Sindu Wisata menyiapkan tempat, instruktur, konsumsi, dan transportasinya, Anda tinggal membawa rombongan.
+
+## Kegiatan yang Bisa Disusun
+
+### Outbound dan Team Building
+
+Outbound ringan seperti games kelompok, estafet air, dan tantangan kerja sama bisa dilakukan di area Umbul Ponggok, Hutan Pinus Pengger, atau area outbound di lereng Menoreh. Instruktur kami memandu semua permainan, jadi tidak perlu pengalaman khusus.
+
+### Fun Games di Pantai
+
+Pantai Sepanjang atau Pantai Drini di Gunungkidul punya pasir luas yang cocok untuk lomba tarik tambang, voli pantai, dan games pantai lain. Sore hari ditutup dengan foto bersama saat matahari terbenam.
+
+### Makan Bersama dan Malam Keakraban
+
+Malam hari bisa diisi barbeque atau makan malam dengan menu spesial. Untuk gathering yang menginap, tersedia sesi malam keakraban di sekitar api unggun di homestay atau villa.
+
+## Pilihan Lokasi
+
+Untuk komunitas yang ingin suasana sejuk, Hutan Pinus Pengger dan Kalibiru di Kulon Progo adalah pilihan terbaik. Untuk rombongan yang ingin terbuka, pesisir Gunungkidul lebih cocok. Semua lokasi bisa didiskusikan dengan admin agar sesuai jumlah peserta dan budget.
+
+## Tips Menyusun Jadwal
+
+Rombongan gathering sebaiknya berangkat pagi agar seluruh acara selesai sebelum malam. Untuk rombongan lebih dari 30 orang, kami menyediakan bus pariwisata. Konfirmasi jumlah peserta akhir minimal seminggu sebelum keberangkatan karena beberapa lokasi membatasi jumlah pengunjung.
+TXT;
+
+/* ================= GATHERING PERUSAHAAN ================= */
+$A['gc'] = <<<TXT
+Paket gathering perusahaan adalah solusi one-stop untuk company outing, family gathering kantor, year-end party, dan team building karyawan. Sindu Wisata menangani transportasi, venue, konsumsi, hingga MC dan instruktur, sehingga panitia tidak perlu berurusan dengan banyak vendor.
+
+## Kenapa Perusahaan Memilih Jogja
+
+Yogyakarta terhubung dengan kereta dan pesawat dari hampir semua kota besar di Indonesia, tiketnya terjangkau, dan pilihannya lengkap: dari hotel berballroom sampai pantai dan gunung. Karyawan dari berbagai cabang bisa berkumpul di satu tempat tanpa perjalanan yang melelahkan.
+
+## Aktivitas untuk Karyawan
+
+### Meeting dan Team Building
+
+Pagi hari bisa diisi meeting atau seminar di ballroom hotel, dilanjutkan outbound team building di sore hari. Games dirancang untuk melatih kerja sama, komunikasi, dan kepemimpinan, dipandu instruktur berpengalaman.
+
+### City Tour dan Belanja
+
+Rombongan bisa diajak mengunjungi Keraton, Malioboro, dan Taman Sari dengan tempo santai, sambil tetap memberi waktu belanja oleh-oleh sebelum pulang.
+
+### Gala Dinner dan Apresiasi Karyawan
+
+Malam terakhir bisa diisi gala dinner dengan panggung, sound system, dan penyerahan penghargaan untuk karyawan. Sindu Wisata menyiapkan tempat dan kateringnya, perusahaan tinggal menyiapkan rundown acara.
+
+## Kapasitas dan Harga
+
+Paket gathering perusahaan dihitung per orang dengan minimal 20 peserta. Semakin banyak peserta, harga per orang semakin ekonomis. Bus pariwisata, konsumsi tiga kali sehari, dan asuransi perjalanan sudah termasuk.
+
+## Cara Pesan
+
+Kirim jumlah peserta, tanggal, dan rundown yang diinginkan melalui form booking atau WhatsApp. Tim kami akan menyusun proposal dan penawaran harga resmi untuk perusahaan Anda dalam waktu satu sampai dua hari kerja.
+TXT;
+
 return $A;
 }

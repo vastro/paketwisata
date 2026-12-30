@@ -137,7 +137,7 @@ function img_url(?string $name): string {
 }
 function wa_number(string $n): string { return preg_replace('/\D/', '', $n); }
 function wa_link(string $text): string {
-    $num = wa_number(setting('whatsapp', '6281234567890'));
+    $num = wa_number(setting('whatsapp', '6287829609156'));
     if (str_starts_with($num, '0')) $num = '62' . substr($num, 1);
     return 'https://wa.me/' . $num . '?text=' . rawurlencode($text);
 }

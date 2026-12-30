@@ -175,6 +175,43 @@ try {
             }
         }
         if ($filled) $steps[] = "Artikel panjang diisi untuk $filled data lama.";
+
+        // --- Pembaruan v2: kategori gathering, nomor WhatsApp, gambar asli (dijalankan sekali; aman diulang) ---
+        $upd = 0;
+        foreach ($seed['categories'] as $i => $c) {
+            $cid = (int)val("SELECT id FROM categories WHERE slug = ?", [$c['slug']]);
+            if (!$cid) { // kategori baru -> buat beserta paketnya
+                q('INSERT INTO categories (name, slug, tagline, description, icon, image, sort, seo_title, seo_desc, article) VALUES (?,?,?,?,?,?,?,?,?,?)', [
+                    $c['name'], $c['slug'], $c['tagline'], $c['description'], $c['icon'], $c['image'], ($i + 1) * 10, $c['seo_title'], $c['seo_desc'], $c['article'] ?? '',
+                ]);
+                $cid = (int)db()->lastInsertId();
+                foreach ($seed['packages'] as $pi => $p) if ($p['cat'] === $c['key']) {
+                    q('INSERT INTO packages (category_id, title, slug, duration, price_type, price, is_from, price_tiers, highlights, excerpt, itinerary, includes, excludes, notes, image, featured, sort, status, meta_title, meta_desc, article)
+                       VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)', [
+                        $cid, $p['title'], $p['slug'], $p['duration'], $p['type'], $p['price'], $p['from'] ?? 1,
+                        $p['tiers'], $p['highlights'], $p['excerpt'], $p['itinerary'], $p['includes'], $p['excludes'], $p['notes'],
+                        $p['image'], $p['featured'] ?? 0, ($pi + 1) * 10, 'publish', $p['meta_title'] ?? '', $p['meta_desc'] ?? '', $p['art'] ?? '',
+                    ]);
+                    $upd++;
+                }
+                $steps[] = 'Kategori <b>' . e($c['name']) . '</b> ditambahkan';
+            } elseif ($c['image'] !== '' && (string)val("SELECT image FROM categories WHERE id = ?", [$cid]) !== $c['image']
+                      && preg_match('/\.(svg)$/i', (string)val("SELECT image FROM categories WHERE id = ?", [$cid]))) {
+                q('UPDATE categories SET image = ? WHERE id = ?', [$c['image'], $cid]); $upd++;
+            }
+        }
+        foreach ($seed['packages'] as $p) {
+            $cur = (string)val("SELECT image FROM packages WHERE slug = ?", [$p['slug']]);
+            if ($cur !== '' && preg_match('/\.(svg)$/i', $cur) && $cur !== $p['image']) { q('UPDATE packages SET image = ? WHERE slug = ?', [$p['image'], $p['slug']]); $upd++; }
+        }
+        $imgMap = ['hero-merapi.svg' => 'slide-1.jpg', 'hero-borobudur.svg' => 'slide-2.jpg', 'hero-pantai.svg' => 'slide-3.jpg',
+                   'art-borobudur.svg' => 'art-1.jpg', 'art-jeep.svg' => 'art-2.jpg', 'art-honeymoon.svg' => 'cat-hm.jpg', 'art-city.svg' => 'art-4.jpg'];
+        foreach ($imgMap as $old => $new) { $upd += (int)q("UPDATE slides SET image = ? WHERE image = ?", [$new, $old])->rowCount(); }
+        foreach ($imgMap as $old => $new) { $upd += (int)q("UPDATE articles SET image = ? WHERE image = ?", [$new, $old])->rowCount(); }
+        foreach (['whatsapp' => $seed['settings']['whatsapp'], 'phone' => $seed['settings']['phone']] as $k => $v) {
+            if (setting($k) !== $v) { set_setting($k, $v); $upd++; }
+        }
+        if ($upd) $steps[] = "Pembaruan v2 diterapkan ($upd perubahan: kategori gathering, nomor WhatsApp, gambar asli).";
     }
     $ok = true;
 } catch (Throwable $t) {

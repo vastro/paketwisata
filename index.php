@@ -73,7 +73,7 @@ site_header('index', setting('meta_desc'), 'beranda', 'page-home');
         <span class="eyebrow">Paket Wisata Jogja</span>
         <h2>Pilih Petualangan Anda</h2>
       </div>
-      <p class="muted">Dari city tour satu hari sampai honeymoon empat hari, semua sudah termasuk transportasi, tiket, dan sopir.</p>
+      <p class="muted">Dari city tour satu hari, honeymoon, sampai gathering perusahaan, semua sudah termasuk transportasi, tiket, dan sopir.</p>
     </div>
     <div class="tabs" role="tablist">
       <?php $i = 0; foreach ($byCat as $g): if (!$g['items']) continue; ?>
@@ -96,7 +96,7 @@ site_header('index', setting('meta_desc'), 'beranda', 'page-home');
 <section class="section section-cream" id="why">
   <div class="wrap two-col">
     <div class="about-media">
-      <img src="<?= img_url('hero-pantai.svg') ?>" alt="Senja di pantai Yogyakarta" loading="lazy" width="700" height="520">
+      <img src="<?= img_url('about.jpg') ?>" alt="Senja di pantai Yogyakarta" loading="lazy" width="700" height="520">
       <div class="about-badge"><b>10+</b><span>Tahun<br>melayani</span></div>
     </div>
     <div>
