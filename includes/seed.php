@@ -652,6 +652,148 @@ Tip sopir, MC & instruktur (sukarela)", 'notes' => $noteG . "
 Rundown gala dinner dikirimkan minimal 7 hari sebelumnya"],
 ]);
 
+/* ---------------- OUTBOUND ---------------- */
+$incOB = "Bus / Hiace antar-jemput dalam kota Yogyakarta
+Tiket masuk & sewa area outbound
+Instruktur outbound & game master
+Peralatan games (ball, tali, drum, pelampung)
+Makan siang, snack, & air mineral
+Dokumentasi foto kelompok
+Peralatan P3K & asuransi peserta";
+$excOB = "Makan malam
+Tiket pesawat / kereta
+Penginapan
+Keperluan pribadi
+Tip instruktur & sopir (sukarela)";
+$noteOB = "Minimal 15 peserta per rombongan
+Harga per orang, turun bila peserta lebih banyak
+Rundown games bisa disesuaikan dengan tujuan acara
+Peserta sebaiknya memakai pakaian olahraga & sandal gunung";
+
+$packages = array_merge($packages, [
+ ['cat' => 'ob', 'title' => 'Paket Outbound Jogja 1 Hari – Team Building & Fun Games', 'slug' => 'paket-outbound-jogja-1-hari-team-building-fun-games', 'duration' => '10 Jam', 'type' => 'per_orang', 'price' => 185000, 'from' => 0, 'tiers' => "15–29 orang: Rp225.000 / orang
+30–49 orang: Rp200.000 / orang
+50–99 orang: Rp185.000 / orang
+> 100 orang: hubungi admin", 'highlights' => 'Ice breaking, Games kerja sama, Estafet air, Flying fox ringan, Makan siang bersama', 'image' => 'outbound-1.jpg', 'featured' => 1,
+  'excerpt' => 'Satu hari outbound ringan untuk melatih kerja sama dan komunikasi: ice breaking, games kelompok, estafet air, dan flying fox.',
+  'itinerary' => "07.30 – Kumpul & antar-jemput dalam kota Jogja
+08.30 – Tiba di area outbound, pembagian kelompok & ice breaking
+09.30 – Games kerja sama: human knot, pipa bola, menara sedotan
+11.00 – Estafet air & games air (bawa baju ganti)
+12.00 – Makan siang bersama
+13.30 – Flying fox & flying spider (opsional)
+15.00 – Games penutup, refleksi & penganugerahan kelompok terbaik
+16.00 – Foto kelompok, pulang ke Yogyakarta. Selesai.",
+  'includes' => $incOB, 'excludes' => $excOB, 'notes' => $noteOB],
+
+ ['cat' => 'ob', 'title' => 'Paket Outbound Jogja 2 Hari 1 Malam – Outbound & Malam Keakraban', 'slug' => 'paket-outbound-jogja-2-hari-1-malam-outbound-malam-keakraban', 'duration' => '2 Hari 1 Malam', 'type' => 'per_orang', 'price' => 465000, 'from' => 0, 'tiers' => "15–29 orang: Rp560.000 / orang
+30–49 orang: Rp500.000 / orang
+50–99 orang: Rp465.000 / orang
+> 100 orang: hubungi admin", 'highlights' => 'Outbound team building, Fun games, BBQ dinner, Api unggun, Menginap villa / homestay', 'image' => 'outbound-2.jpg', 'featured' => 0,
+  'excerpt' => 'Dua hari outbound yang lebih dalam: games team building siang hari, BBQ dan api unggun malam hari, ditutup games refleksi pagi berikutnya.',
+  'itinerary' => "Hari 1:
+07.30 – Kumpul & berangkat menuju lokasi outbound
+09.00 – Pembagian kelompok, ice breaking
+09.30 – Team building: games komunikasi, kepemimpinan, kepercayaan
+12.00 – Makan siang
+14.00 – Fun games & challenge kelompok
+16.30 – Check-in villa / homestay, istirahat
+19.00 – BBQ dinner, api unggun & malam keakraban
+Hari 2:
+07.30 – Sarapan & senam pagi
+09.00 – Games penutup, refleksi & penganugerahan
+11.30 – Makan siang, check-out
+13.00 – Pulang ke Yogyakarta. Selesai.",
+  'includes' => $incOB . "
+Menginap villa / homestay 1 malam (1 kamar / 4 orang)
+BBQ dinner, api unggun & sarapan hari kedua", 'excludes' => $excOB, 'notes' => $noteOB],
+]);
+
+/* ---------------- RENTAL MOBIL ---------------- */
+$incRental = "Mobil dengan AC & kondisi terawat
+Sopir berpengalaman + BBM
+Parkir & tol selama pemakaian
+Air mineral untuk penumpang
+Antar-jemput dalam kota Yogyakarta
+Asuransi penumpang";
+$excRental = "Tiket masuk objek wisata
+Makan & minum
+Tip sopir (sukarela)
+Surcharge luar kota / tanggal merah";
+$noteRental = "Harga berlaku untuk 12 jam pemakaian dalam kota Yogyakarta
+Tujuan luar kota (Dieng, Solo, Semarang) surcharge sesuai jarak
+Surcharge Rp150.000 untuk tanggal merah & libur nasional
+Lepas kunci tersedia untuk armada tertentu, syarat & ketentuan berlaku";
+
+$packages = array_merge($packages, [
+ ['cat' => 'rm', 'title' => 'Sewa Avanza Jogja', 'slug' => 'sewa-avanza-jogja', 'duration' => '12 Jam', 'type' => 'per_hari', 'price' => 500000, 'from' => 0, 'tiers' => "Dengan sopir (12 jam): Rp500.000 / hari
+Lepas kunci (24 jam): Rp450.000 / hari
+Luar kota / all-in: Rp750.000 / hari", 'highlights' => 'Toyota Avanza, 5–7 penumpang, AC, sopir + BBM', 'image' => 'car-avanza.jpg', 'featured' => 1,
+  'excerpt' => 'MPV paling ekonomis untuk keluarga kecil: nyaman di kota, irit BBM, dan sopir sudah termasuk.',
+  'itinerary' => "Layanan sewa:
+Durasi 12 jam, mulai maksimal 06.00 dan selesai maksimal 22.00
+Kapasitas 5–7 penumpang dengan bagasi
+Area antar-jemput: seluruh kota Yogyakarta & sekitarnya (radius 15 km)
+Tujuan luar kota tersedia dengan surcharge
+Antar-jemput bandara / stasiun tersedia", 'includes' => $incRental, 'excludes' => $excRental, 'notes' => $noteRental],
+
+ ['cat' => 'rm', 'title' => 'Sewa Innova Jogja', 'slug' => 'sewa-innova-jogja', 'duration' => '12 Jam', 'type' => 'per_hari', 'price' => 700000, 'from' => 0, 'tiers' => "Innova Reborn (12 jam): Rp700.000 / hari
+Innova Zenix (12 jam): Rp850.000 / hari
+Luar kota / all-in: Rp1.000.000 / hari", 'highlights' => 'Toyota Innova Reborn / Zenix, 6–7 penumpang, AC, sopir + BBM', 'image' => 'car-innova.jpg', 'featured' => 1,
+  'excerpt' => 'MPV lega dengan suspensi nyaman, pilihan terbaik untuk perjalanan jauh dan rombongan 6–7 orang.',
+  'itinerary' => "Layanan sewa:
+Durasi 12 jam, mulai maksimal 06.00 dan selesai maksimal 22.00
+Kapasitas 6–7 penumpang dengan bagasi besar
+Area antar-jemput: seluruh kota Yogyakarta & sekitarnya (radius 15 km)
+Cocok untuk rute luar kota: Dieng, Solo, Semarang
+Antar-jemput bandara / stasiun tersedia", 'includes' => $incRental, 'excludes' => $excRental, 'notes' => $noteRental],
+
+ ['cat' => 'rm', 'title' => 'Sewa HiAce Jogja', 'slug' => 'sewa-hiace-jogja', 'duration' => '12 Jam', 'type' => 'per_hari', 'price' => 1300000, 'from' => 0, 'tiers' => "HiAce Premio (12 jam): Rp1.300.000 / hari
+HiAce Commuter (12 jam): Rp1.150.000 / hari
+Luar kota / all-in: Rp1.800.000 / hari", 'highlights' => 'Toyota HiAce, 14 penumpang, AC, sopir + BBM', 'image' => 'car-hiace.jpg', 'featured' => 0,
+  'excerpt' => 'Microbus 14 kursi untuk rombongan keluarga besar atau komunitas, dengan kabin lega dan bagasi luas.',
+  'itinerary' => "Layanan sewa:
+Durasi 12 jam, mulai maksimal 06.00 dan selesai maksimal 22.00
+Kapasitas 14 penumpang dengan bagasi besar
+Area antar-jemput: seluruh kota Yogyakarta & sekitarnya (radius 15 km)
+Tersedia untuk rute luar kota dengan surcharge
+Antar-jemput bandara / stasiun tersedia", 'includes' => $incRental, 'excludes' => $excRental, 'notes' => $noteRental],
+
+ ['cat' => 'rm', 'title' => 'Sewa Elf Jogja', 'slug' => 'sewa-elf-jogja', 'duration' => '12 Jam', 'type' => 'per_hari', 'price' => 1500000, 'from' => 0, 'tiers' => "Elf short trip 16 kursi (12 jam): Rp1.500.000 / hari
+Elf long trip 20 kursi (12 jam): Rp1.800.000 / hari
+Luar kota / all-in: Rp2.400.000 / hari", 'highlights' => 'Isuzu Elf, 16–20 penumpang, AC, sopir + BBM', 'image' => 'car-elf.jpg', 'featured' => 0,
+  'excerpt' => 'Microbus 16–20 kursi untuk rombongan menengah, pilihan hemat untuk gathering dan studi tour.',
+  'itinerary' => "Layanan sewa:
+Durasi 12 jam, mulai maksimal 06.00 dan selesai maksimal 22.00
+Kapasitas 16–20 penumpang dengan bagasi luas
+Area antar-jemput: seluruh kota Yogyakarta & sekitarnya (radius 15 km)
+Tersedia untuk rute luar kota dengan surcharge
+Antar-jemput bandara / stasiun tersedia", 'includes' => $incRental, 'excludes' => $excRental, 'notes' => $noteRental],
+
+ ['cat' => 'rm', 'title' => 'Sewa Alphard Jogja', 'slug' => 'sewa-alphard-jogja', 'duration' => '12 Jam', 'type' => 'per_hari', 'price' => 2500000, 'from' => 0, 'tiers' => "Alphard G (12 jam): Rp2.500.000 / hari
+Alphard X (12 jam): Rp3.000.000 / hari
+Luar kota / all-in: Rp3.500.000 / hari", 'highlights' => 'Toyota Alphard, 6 penumpang, VIP, sopir + BBM', 'image' => 'car-alphard.jpg', 'featured' => 0,
+  'excerpt' => 'MPV premium untuk tamu VIP, pengantin, atau keluarga yang mengutamakan kenyamanan.',
+  'itinerary' => "Layanan sewa:
+Durasi 12 jam, mulai maksimal 06.00 dan selesai maksimal 22.00
+Kapasitas 6 penumpang dengan kabin premium
+Area antar-jemput: seluruh kota Yogyakarta & sekitarnya (radius 15 km)
+Sopir khusus dengan seragam
+Tersedia untuk wedding, airport transfer, dan tamu perusahaan", 'includes' => $incRental, 'excludes' => $excRental, 'notes' => $noteRental],
+
+ ['cat' => 'rm', 'title' => 'Sewa Bus Pariwisata Jogja', 'slug' => 'sewa-bus-pariwisata-jogja', 'duration' => '12 Jam', 'type' => 'per_hari', 'price' => 3500000, 'from' => 0, 'tiers' => "Bus 31 kursi (12 jam): Rp3.500.000 / hari
+Bus 45–59 kursi (12 jam): Rp4.500.000 / hari
+Luar kota / all-in: hubungi admin", 'highlights' => 'Bus pariwisata AC, 31–59 penumpang, sopir + BBM, kru', 'image' => 'car-bus.jpg', 'featured' => 0,
+  'excerpt' => 'Bus pariwisata besar untuk rombongan tour, gathering perusahaan, dan studi tour dengan kru lengkap.',
+  'itinerary' => "Layanan sewa:
+Durasi 12 jam, mulai maksimal 06.00 dan selesai maksimal 22.00
+Kapasitas 31, 45, atau 59 kursi dengan AC dingin
+Area antar-jemput: seluruh kota Yogyakarta & sekitarnya (radius 15 km)
+Sopir profesional dan kru kapal
+Tersedia untuk rute luar kota dan antar provinsi", 'includes' => $incRental . "
+Kru kapal (kondektur)", 'excludes' => $excRental, 'notes' => $noteRental],
+]);
+
 /* ---------------- HONEYMOON ---------------- */
 $tH = "Per pasangan (2 orang):
 Weekday: lihat harga
@@ -821,6 +963,12 @@ $OUT = [
   ['key' => 'gc', 'name' => 'Paket Gathering Perusahaan', 'slug' => 'paket-gathering-perusahaan', 'tagline' => 'Company outing & team building karyawan, satu vendor untuk semua', 'icon' => 'shield', 'image' => 'cat-gc.jpg',
    'description' => 'Paket gathering perusahaan di Jogja untuk company outing, team building, dan year-end party. Meeting di ballroom, outbound karyawan, gala dinner, bus pariwisata, dan asuransi sudah kami tangani.',
    'seo_title' => 'Paket Gathering Perusahaan di Jogja – Company Outing & Team Building | Sindu Wisata', 'seo_desc' => 'Paket gathering perusahaan Jogja: company outing, team building karyawan, meeting ballroom, gala dinner. Proposal resmi untuk perusahaan.'],
+  ['key' => 'ob', 'name' => 'Paket Outbound Jogja', 'slug' => 'paket-outbound-jogja', 'tagline' => 'Team building & fun games untuk sekolah, komunitas, dan kantor', 'icon' => 'users', 'image' => 'cat-ob.jpg',
+   'description' => 'Paket outbound Jogja dengan instruktur dan peralatan lengkap: ice breaking, games kerja sama, estafet air, flying fox, dan malam keakraban. Untuk pelajar, mahasiswa, komunitas, dan karyawan.',
+   'seo_title' => 'Paket Outbound Jogja – Team Building & Fun Games 2026 | Sindu Wisata', 'seo_desc' => 'Paket outbound Jogja 1 dan 2 hari: team building, fun games, flying fox, api unggun. Instruktur, konsumsi & transportasi lengkap.'],
+  ['key' => 'rm', 'name' => 'Rental Mobil Jogja', 'slug' => 'rental-mobil-jogja', 'tagline' => 'Sewa mobil + sopir untuk keluarga hingga rombongan besar', 'icon' => 'car', 'image' => 'cat-rm.jpg',
+   'description' => 'Rental mobil di Jogja dengan sopir dan BBM: Avanza, Innova, HiAce, Elf, Alphard, hingga bus pariwisata. Semua armada terawat, asuransi penumpang, dan antar-jemput bandara / stasiun.',
+   'seo_title' => 'Rental Mobil Jogja – Sewa Avanza, Innova, HiAce, Elf, Alphard & Bus | Sindu Wisata', 'seo_desc' => 'Sewa mobil Jogja murah dengan sopir: Avanza, Innova, HiAce, Elf, Alphard, bus pariwisata. BBM & parkir termasuk, armada terawat.'],
   ['key' => 'hm', 'name' => 'Honeymoon Jogja', 'slug' => 'honeymoon-jogja', 'tagline' => 'Bulan madu romantis, private & berkesan', 'icon' => 'heart', 'image' => 'cat-hm.jpg',
    'description' => 'Paket honeymoon Jogja untuk pasangan baru: villa private pool, dekorasi bunga, dinner romantis, dan sesi foto couple. Semua sudah kami siapkan, Anda tinggal jatuh cinta lagi.',
    'seo_title' => 'Paket Honeymoon Jogja Romantis 2026 – Sindu Wisata', 'seo_desc' => 'Paket honeymoon Jogja 2–4 hari: villa private pool, dinner romantis, foto couple, sunrise Borobudur.'],

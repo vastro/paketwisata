@@ -55,6 +55,16 @@ try {
             phone VARCHAR(30) NOT NULL DEFAULT '', subject VARCHAR(160) NOT NULL DEFAULT '', body TEXT NOT NULL,
             is_read INT NOT NULL DEFAULT 0, created_at $now)$tail",
     ];
+    $schemas['click_events'] = ddl(
+        "CREATE TABLE IF NOT EXISTS click_events (id INTEGER PRIMARY KEY AUTOINCREMENT, kind VARCHAR(20) NOT NULL, source VARCHAR(200) NOT NULL DEFAULT '',
+            item VARCHAR(150) NOT NULL DEFAULT '', message VARCHAR(500) NOT NULL DEFAULT '', referrer VARCHAR(300) NOT NULL DEFAULT '',
+            landing VARCHAR(300) NOT NULL DEFAULT '', ip VARCHAR(45) NOT NULL DEFAULT '', user_agent VARCHAR(200) NOT NULL DEFAULT '',
+            created_at DATETIME DEFAULT (datetime('now','localtime')))",
+        "CREATE TABLE IF NOT EXISTS click_events (id INT AUTO_INCREMENT PRIMARY KEY, kind VARCHAR(20) NOT NULL, source VARCHAR(200) NOT NULL DEFAULT '',
+            item VARCHAR(150) NOT NULL DEFAULT '', message VARCHAR(500) NOT NULL DEFAULT '', referrer VARCHAR(300) NOT NULL DEFAULT '',
+            landing VARCHAR(300) NOT NULL DEFAULT '', ip VARCHAR(45) NOT NULL DEFAULT '', user_agent VARCHAR(200) NOT NULL DEFAULT '',
+            created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP, KEY idx_events_kind (kind), KEY idx_events_created (created_at))$tail");
+    $schemas['click_events'] = str_replace('VARCHAR(500)', 'VARCHAR(255)', $schemas['click_events']);
     foreach ($schemas as $name => $sql) { db()->exec($sql); $steps[] = 'Tabel <b>' . e($name) . '</b> siap'; }
 
     // Definisi kolom: string berlaku untuk kedua database, array [SQLite, MySQL] bila tipenya berbeda.
@@ -105,7 +115,7 @@ try {
         if ($converted) $steps[] = "Kolase <b>$converted</b> tabel diseragamkan menjadi utf8mb4_unicode_ci";
     }
     if ($repaired) $steps[] = "Struktur database diperbaiki: <b>$repaired</b> kolom yang kurang sudah ditambahkan";
-    $addSettings = ['color_primary' => '', 'color_accent' => '', 'color_dark' => '', 'logo' => '', 'logo_footer' => '', 'logo_w' => '275', 'logo_h' => '92', 'logo_fw' => '180', 'logo_fh' => '55', 'favicon' => '',
+    $addSettings = ['gads_id' => '', 'gads_label_wa' => '', 'gads_label_booking' => '', 'ga4_id' => '', 'meta_pixel' => '', 'track_wa' => '1', 'color_primary' => '', 'color_accent' => '', 'color_dark' => '', 'logo' => '', 'logo_footer' => '', 'logo_w' => '275', 'logo_h' => '92', 'logo_fw' => '180', 'logo_fh' => '55', 'favicon' => '',
                     'meta_title_home' => '', 'robots_index' => '1', 'analytics' => '', 'site_verification' => ''];
     foreach ($addSettings as $k => $v) if (val('SELECT v FROM settings WHERE k = ?', [$k]) === null) { q('INSERT INTO settings (k, v) VALUES (?, ?)', [$k, $v]); }
     $steps[] = 'Pengaturan SEO, logo &amp; warna siap';
@@ -182,7 +192,7 @@ try {
             $cid = (int)val("SELECT id FROM categories WHERE slug = ?", [$c['slug']]);
             if (!$cid) { // kategori baru -> buat beserta paketnya
                 q('INSERT INTO categories (name, slug, tagline, description, icon, image, sort, seo_title, seo_desc, article) VALUES (?,?,?,?,?,?,?,?,?,?)', [
-                    $c['name'], $c['slug'], $c['tagline'], $c['description'], $c['icon'], $c['image'], ($i + 1) * 10, $c['seo_title'], $c['seo_desc'], $c['article'] ?? '',
+                    $c['name'], $c['slug'], $c['tagline'], $c['description'], $c['icon'], $c['image'], (int)val('SELECT COALESCE(MAX(sort), 0) FROM categories') + 10, $c['seo_title'], $c['seo_desc'], $c['article'] ?? '',
                 ]);
                 $cid = (int)db()->lastInsertId();
                 foreach ($seed['packages'] as $pi => $p) if ($p['cat'] === $c['key']) {
@@ -211,7 +221,7 @@ try {
         foreach (['whatsapp' => $seed['settings']['whatsapp'], 'phone' => $seed['settings']['phone']] as $k => $v) {
             if (setting($k) !== $v) { set_setting($k, $v); $upd++; }
         }
-        if ($upd) $steps[] = "Pembaruan v2 diterapkan ($upd perubahan: kategori gathering, nomor WhatsApp, gambar asli).";
+        if ($upd) $steps[] = "Pembaruan diterapkan ($upd perubahan: kategori &amp; paket baru, nomor WhatsApp, gambar asli).";
     }
     $ok = true;
 } catch (Throwable $t) {

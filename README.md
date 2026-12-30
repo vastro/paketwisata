@@ -126,3 +126,15 @@ contoh – sebaiknya diganti dengan foto asli paket wisata Anda.
 Installer mengisi 26 paket (8 paket 1 hari, 7 paket 2 hari, 4 paket 3 hari, 3 paket 4 hari, 4 paket honeymoon),
 3 slide, 5 testimoni, 4 artikel blog, 5 artikel panjang kategori (1–4 hari & honeymoon), dan 26 deskripsi panjang paket. Harga, nomor telepon, alamat, dan rekening adalah **contoh** –
 ubah lewat menu **Pengaturan** dan **Paket Wisata**.
+
+---
+
+## 10. Pelacakan Chat WhatsApp & Konversi Iklan
+
+- Setiap klik tombol WhatsApp, form booking, dan form kontak tercatat di tabel `click_events`
+  (paket/halaman asal, teks pesan, IP, serta `gclid` / `fbclid` / `utm_*` dari halaman pertama yang dikunjungi).
+- Lihat rekapnya di **Admin → Pelacakan Chat & Iklan**: paket paling sering dichat, tombol asal, sumber iklan, rincian peristiwa, export CSV.
+- **Admin → Pengaturan → Iklan & Pelacakan**: isi ID Google Ads (`AW-…`), label konversi klik WhatsApp & form booking,
+  ID GA4 (`G-…`), dan Meta Pixel. Konversi otomatis terkirim saat pengunjung menekan tombol WhatsApp atau mengirim form booking.
+- Endpoint pencatat: `track.php` (POST, hanya menerima klik dari domain situs sendiri). Bisa dimatikan dari pengaturan.
+

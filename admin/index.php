@@ -29,9 +29,12 @@ $statusColor = ['baru' => '#d9a441', 'dikonfirmasi' => '#2f6fb3', 'selesai' => '
 $recent = rows("SELECT b.*, p.title FROM bookings b LEFT JOIN packages p ON p.id = b.package_id ORDER BY b.id DESC LIMIT 6");
 $top = rows("SELECT p.title, COUNT(b.id) AS n FROM bookings b JOIN packages p ON p.id = b.package_id GROUP BY p.id ORDER BY n DESC LIMIT 5");
 $msgs = rows("SELECT * FROM messages ORDER BY id DESC LIMIT 4");
+$waToday = (int)val("SELECT COUNT(*) FROM click_events WHERE kind = 'wa' AND " . (DB_DRIVER === 'sqlite' ? "substr(created_at,1,10)" : "DATE(created_at)") . " = ?", [date('Y-m-d')]);
+$waMonth = (int)val("SELECT COUNT(*) FROM click_events WHERE " . (DB_DRIVER === 'sqlite' ? "substr(created_at,1,7)" : "DATE_FORMAT(created_at, '%Y-%m')") . " = ?", [date('Y-m')]);
 admin_header('Dashboard', 'dashboard');
 ?>
-<div class="kpis">
+<div class="kpis small">
+  <a class="kpi" href="pelacakan.php"><span class="kpi-ic green"><?= icon('wa') ?></span><div><b><?= $waToday ?></b><small>Klik WhatsApp Hari Ini</small><em><?= $waMonth ?> bulan ini</em></div></a>
   <div class="kpi"><span class="kpi-ic gold"><?= icon('calendar') ?></span><div><b><?= $totalBook ?></b><small>Booking Masuk</small><em><?= $monthBook ?> bulan ini</em></div></div>
   <div class="kpi"><span class="kpi-ic"><?= icon('clock') ?></span><div><b><?= $newBook ?></b><small>Perlu Diproses</small><em>booking berstatus baru</em></div></div>
   <div class="kpi"><span class="kpi-ic green"><?= icon('check') ?></span><div><b><?= $doneBook ?></b><small>Dikonfirmasi / Selesai</small><em>dari <?= $totalBook ?> booking</em></div></div>

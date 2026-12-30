@@ -41,6 +41,20 @@ function site_header(string $title, string $desc = '', string $active = 'beranda
 <?php if ($an = setting('analytics')): ?>
 <script><?= preg_replace('/<\/?script[^>]*>/i', '', $an) ?></script>
 <?php endif; ?>
+<?php // Google Ads (gtag) & GA4 - ID diisi dari admin > Pengaturan > Iklan & Pelacakan
+$gads = trim(setting('gads_id')); $ga4 = trim(setting('ga4_id'));
+if (preg_match('/^AW-\d+$/i', $gads) || preg_match('/^G-[A-Z0-9]+$/i', $ga4)): ?>
+<script async src="https://www.googletagmanager.com/gtag/js?id=<?= e($gads !== '' && preg_match('/^AW-\d+$/i', $gads) ? $gads : $ga4) ?>"></script>
+<script>
+window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date());
+<?php if (preg_match('/^G-[A-Z0-9]+$/i', $ga4)): ?>gtag('config', '<?= e($ga4) ?>');<?php endif; ?>
+<?php if (preg_match('/^AW-\d+$/i', $gads)): ?>gtag('config', '<?= e($gads) ?>');<?php endif; ?>
+</script>
+<?php endif; ?>
+<?php if (preg_match('/^\d{10,20}$/', trim(setting('meta_pixel')))): ?>
+<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','<?= e(trim(setting('meta_pixel'))) ?>');fbq('track','PageView');</script>
+<?php endif; ?>
+<script>window.SINDU_TRACK={endpoint:<?= json_encode(u('track.php')) ?>,track:<?= setting('track_wa', '1') === '1' ? 'true' : 'false' ?>,gads:<?= json_encode(preg_match('/^AW-\d+$/i', $gads) ? $gads : '') ?>,ga4:<?= json_encode(preg_match('/^G-[A-Z0-9]+$/i', $ga4) ? $ga4 : '') ?>,labelWa:<?= json_encode(trim(setting('gads_label_wa'))) ?>,labelBooking:<?= json_encode(trim(setting('gads_label_booking'))) ?>};</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"TravelAgency","name":<?= json_encode($site) ?>,"description":<?= json_encode(setting('meta_desc')) ?>,"telephone":<?= json_encode($phone) ?>,"email":<?= json_encode($email) ?>,"address":<?= json_encode(setting('address')) ?>,"url":<?= json_encode($canonical) ?>}
 </script>
@@ -126,7 +140,7 @@ function site_footer(): void {
       <h4>Paket Wisata</h4>
       <ul class="flist">
         <?php foreach ($cats as $c): ?><li><a href="<?= e(cat_url($c)) ?>"><?= e($c['name']) ?></a></li><?php endforeach; ?>
-        <li><a href="<?= u('kontak.php') ?>">Rental Mobil &amp; Jeep</a></li>
+        <li><?php if ($rc = get_category('rental-mobil-jogja')): ?><a href="<?= e(cat_url($rc)) ?>"><?= e($rc['name']) ?></a><?php else: ?><a href="<?= u('kontak.php') ?>">Rental Mobil &amp; Jeep</a><?php endif; ?></li>
       </ul>
     </div>
     <div>

@@ -171,7 +171,7 @@ function get_package(string $slug): ?array {
                 JOIN categories c ON c.id = p.category_id WHERE p.slug = ?", [$s]);
 }
 function price_unit(string $type): string {
-    return ['per_orang' => '/orang', 'per_mobil' => '/mobil', 'per_pasangan' => '/pasangan', 'per_malam' => '/malam'][$type] ?? '';
+    return ['per_orang' => '/orang', 'per_mobil' => '/mobil', 'per_pasangan' => '/pasangan', 'per_malam' => '/malam', 'per_hari' => '/hari'][$type] ?? '';
 }
 
 // ---------- Flash & CSRF ----------
@@ -198,6 +198,18 @@ function flash_html(): string {
 }
 function redirect(string $to): void { header('Location: ' . $to); exit; }
 function is_post(): bool { return $_SERVER['REQUEST_METHOD'] === 'POST'; }
+
+// ---------- Pelacakan (WhatsApp, booking, iklan) ----------
+function client_ip(): string { return mb_substr((string)($_SERVER['REMOTE_ADDR'] ?? ''), 0, 45); }
+function user_agent_short(): string { return mb_substr((string)($_SERVER['HTTP_USER_AGENT'] ?? ''), 0, 200); }
+/** Catat satu peristiwa konversi ke tabel click_events. Aman dipanggil walau tabel belum ada. */
+function track_event(string $kind, string $source = '', string $item = '', string $message = '', string $ref = '', string $landing = ''): int {
+    try {
+        q("INSERT INTO click_events (kind, source, item, message, referrer, landing, ip, user_agent, created_at) VALUES (?,?,?,?,?,?,?,?,?)",
+            [$kind, mb_substr($source, 0, 200), mb_substr($item, 0, 150), mb_substr($message, 0, 250), mb_substr($ref, 0, 300), mb_substr($landing, 0, 300), client_ip(), user_agent_short(), date('Y-m-d H:i:s')]);
+        return (int)db()->lastInsertId();
+    } catch (Throwable $t) { return 0; }
+}
 
 // ---------- Upload gambar ----------
 function handle_upload(string $field, string $dir = 'upload'): ?string {

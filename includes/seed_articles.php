@@ -624,5 +624,75 @@ Paket gathering perusahaan dihitung per orang dengan minimal 20 peserta. Semakin
 Kirim jumlah peserta, tanggal, dan rundown yang diinginkan melalui form booking atau WhatsApp. Tim kami akan menyusun proposal dan penawaran harga resmi untuk perusahaan Anda dalam waktu satu sampai dua hari kerja.
 TXT;
 
+/* ================= OUTBOUND JOGJA ================= */
+$A['ob'] = <<<TXT
+Outbound adalah kegiatan luar ruang yang dirancang untuk melatih kerja sama, komunikasi, kepemimpinan, dan kepercayaan melalui permainan. Di Yogyakarta, outbound bisa dilakukan di area hijau di lereng Menoreh, hutan pinus Bantul, atau umbul di Klaten, semuanya tidak lebih dari satu setengah jam dari pusat kota.
+
+## Siapa yang Cocok Ikut Paket Outbound
+
+Paket outbound Jogja dari Sindu Wisata dirancang untuk pelajar dan mahasiswa (orientasi, studi banding), komunitas dan organisasi, serta karyawan perusahaan. Games disesuaikan dengan usia dan tujuan acara, jadi peserta tidak perlu khawatir tentang tingkat kesulitan.
+
+## Rangkaian Kegiatan
+
+### Ice Breaking dan Pembagian Kelompok
+
+Acara dibuka dengan permainan singkat untuk mencairkan suasana. Peserta dibagi ke kelompok kecil yang nanti bertanding sepanjang hari.
+
+### Games Kerja Sama
+
+Games seperti human knot, pipa bola, dan menara sedotan memaksa setiap anggota berkontribusi. Instruktur memandu dan mengamati dinamika kelompok untuk dibahas pada sesi refleksi.
+
+### Games Air dan Flying Fox
+
+Estafet air dan games basah-basahan menjadi puncak keceriaan. Peserta yang berani bisa mencoba flying fox dan flying spider dengan pengamanan standar.
+
+### Refleksi dan Penganugerahan
+
+Acara ditutup dengan refleksi bersama tentang pelajaran yang didapat, lalu penganugerahan untuk kelompok terbaik.
+
+## Yang Sudah Termasuk
+
+Transportasi bus atau HiAce, tiket area, instruktur, peralatan games, makan siang, snack, dokumentasi, dan asuransi peserta. Untuk paket dua hari, BBQ dinner, api unggun, dan penginapan juga sudah termasuk.
+
+## Tips Persiapan
+
+Kenakan pakaian olahraga dan sandal gunung, bawa baju ganti, dan gunakan tabir surya. Konfirmasi jumlah peserta akhir seminggu sebelum acara agar instruktur dan peralatan cukup.
+TXT;
+
+/* ================= RENTAL MOBIL JOGJA ================= */
+$A['rm'] = <<<TXT
+Rental mobil Jogja adalah cara paling praktis menjelajahi Yogyakarta dan sekitarnya. Dengan sopir yang mengenal jalan, titik foto terbaik, dan waktu yang tepat untuk menghindari macet, Anda tinggal duduk dan menikmati perjalanan.
+
+## Armada yang Tersedia
+
+### Avanza dan Innova
+
+MPV untuk keluarga kecil hingga rombongan tujuh orang. Avanza paling hemat, sementara Innova lebih nyaman untuk rute luar kota seperti Dieng atau Solo.
+
+### HiAce dan Elf
+
+Microbus 14 sampai 20 kursi untuk keluarga besar, komunitas, dan rombongan kantor. Bagasi luas dan kabin lega membuat perjalanan jauh tetap nyaman.
+
+### Alphard
+
+MPV premium enam penumpang untuk tamu VIP, pengantin, dan perjalanan dinas eksekutif. Sopir berseragam dan layanan standar airport transfer.
+
+### Bus Pariwisata
+
+Bus 31 sampai 59 kursi dengan AC, kursi reclinable, dan kru lengkap untuk rombongan besar, gathering perusahaan, dan studi tour.
+
+## Harga dan Ketentuan
+
+Harga sewa berlaku untuk 12 jam pemakaian dalam kota Yogyakarta dan sudah termasuk sopir, BBM, parkir, tol, air mineral, serta asuransi penumpang. Tujuan luar kota dikenakan surcharge sesuai jarak, begitu pula tanggal merah dan libur nasional.
+
+## Antar-Jemput Bandara dan Stasiun
+
+Semua armada bisa dipakai untuk antar-jemput Bandara Internasional Yogyakarta, Stasiun Tugu, dan Stasiun Lempuyangan. Sopir akan menunggu di titik kumpul dengan papan nama bila diminta.
+
+## Cara Pesan
+
+Pilih armada di halaman ini, isi form booking dengan tanggal, jam penjemputan, dan titik kumpul, atau chat WhatsApp admin untuk konsultasi armada yang paling sesuai.
+TXT;
+
 return $A;
 }

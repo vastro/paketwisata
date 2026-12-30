@@ -45,7 +45,7 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 18px 0; }
 .avatar { width: 36px; height: 36px; border-radius: 50%; background: var(--brand-l, #f6e3d8); color: var(--brand); display: grid; place-items: center; font-weight: 700; }
 .burger { display: none; background: none; border: 0; cursor: pointer; color: var(--ink); }
 .backdrop { display: none; }
-.content { padding: 24px 28px 40px; display: grid; gap: 20px; }
+.content { padding: 24px 28px 40px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
 .burger-admin { display: none; }
 
 /* KPI */
@@ -224,3 +224,16 @@ select, input[type="text"], input[type="number"], input[type="search"], input:no
 .logo-prev img { max-width: 100%; object-fit: contain; }
 .logo-prev .logo-none { color: var(--muted); font-size: 12.5px; background: #fff; border: 1px dashed var(--muted); border-radius: 6px; padding: 4px 12px; }
 .logo-prev.favicon { width: 76px; height: 76px; min-height: 0; max-width: none; }
+
+/* Pelacakan: daftar label + jumlah + bar */
+.pl-row { padding: 7px 0; }
+.pl-top { display: flex; justify-content: space-between; gap: 12px; font-size: 13.5px; }
+.pl-top span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pl-top b { flex: none; }
+.pl-bar { height: 6px; background: #eef2f7; border-radius: 99px; overflow: hidden; margin-top: 5px; }
+.pl-bar i { display: block; height: 100%; border-radius: 99px; transition: width .3s; }
+.kpis.small a.kpi { color: inherit; }
+
+.pl-filter input[type="date"] { width: auto; min-width: 150px; }
+.pl-filter input[type="text"] { width: auto; min-width: 220px; flex: 1 1 220px; }
+.kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); }

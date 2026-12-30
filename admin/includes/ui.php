@@ -16,6 +16,7 @@ function admin_header(string $title, string $active = ''): void {
         ['testimoni', 'Testimoni', 'quote', u(ADMIN_PATH . '/testimoni.php')],
         ['booking', 'Booking', 'calendar', u(ADMIN_PATH . '/booking.php'), $newBook],
         ['pesan', 'Pesan Masuk', 'msg', u(ADMIN_PATH . '/pesan.php'), $newMsg],
+        ['pelacakan', 'Pelacakan Chat & Iklan', 'wa', u(ADMIN_PATH . '/pelacakan.php')],
         ['tampilan', 'Logo, Warna & SEO', 'image', u(ADMIN_PATH . '/pengaturan.php?tab=tampilan')],
         ['pengaturan', 'Pengaturan', 'gear', u(ADMIN_PATH . '/pengaturan.php')],
     ];

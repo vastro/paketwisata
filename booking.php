@@ -35,5 +35,6 @@ q("INSERT INTO bookings (package_id, code, name, phone, whatsapp, email, travel_
     $pid, $code, $data['name'], $data['whatsapp'], $wa, '', $data['travel_date'], $data['pax'], mb_substr($data['note'], 0, 1000),
 ]);
 
+track_event('booking', 'form', $p['title'], $code . ' — ' . $data['name'] . ' (' . $data['pax'] . ' org)', (string)($_SERVER['HTTP_REFERER'] ?? ''), (string)($_POST['landing'] ?? ''));
 $_SESSION['book_done'] = ['code' => $code, 'wa' => "Halo, saya {$data['name']} sudah booking paket \"{$p['title']}\" dengan nomor referensi $code. Mohon diproses ya."];
 redirect($back);

@@ -96,6 +96,7 @@ site_header($p['title'] . ' – ' . rupiah($p['price']), $p['excerpt'], 'kategor
         <form method="post" action="<?= u('booking.php') ?>" class="form">
           <?= csrf_field() ?>
           <input type="hidden" name="package_id" value="<?= (int)$p['id'] ?>">
+          <input type="hidden" name="landing" id="landing-input" value="">
           <label>Nama Lengkap<input name="name" required value="<?= e($oldb['name'] ?? '') ?>" placeholder="Nama Anda"></label>
           <div class="grid g2">
             <label>No. WhatsApp<input name="whatsapp" required inputmode="tel" value="<?= e($oldb['whatsapp'] ?? '') ?>" placeholder="08xxxxxxxxxx"></label>

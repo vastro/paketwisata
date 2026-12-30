@@ -29,6 +29,46 @@
     });
   }
 
+  // ---- Pelacakan klik WhatsApp & konversi iklan ----
+  var WTRACK = window.SINDU_TRACK || null;
+  function abs(u) { try { return new URL(u, location.href).toString(); } catch (e) { return u; } }
+  // Halaman pertama + gclid/utm disimpan agar sumber iklan tetap terketahui meski pengunjung berpindah halaman
+  try {
+    if (!sessionStorage.getItem('sw_landing')) {
+      var p = new URL(location.href), keep = [];
+      ['gclid', 'gbraid', 'wbraid', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid'].forEach(function (k) {
+        var v = p.searchParams.get(k); if (v) keep.push(k + '=' + encodeURIComponent(v));
+      });
+      sessionStorage.setItem('sw_landing', p.pathname + (keep.length ? '?' + keep.join('&') : ''));
+    }
+  } catch (e) {}
+  var landingInput = document.getElementById('landing-input');
+  try { if (landingInput) landingInput.value = sessionStorage.getItem('sw_landing') || ''; } catch (e) {}
+  function fireEvent(name) {
+    try { if (typeof gtag === 'function' && WTRACK && WTRACK.ga4) gtag('event', name, { event_category: 'engagement' }); } catch (e) {}
+    try { if (typeof fbq === 'function') fbq('trackCustom', name); } catch (e) {}
+  }
+  function fireConversion(label) {
+    try { if (typeof gtag === 'function' && WTRACK && WTRACK.gads && label) gtag('event', 'conversion', { send_to: WTRACK.gads + '/' + label }); } catch (e) {}
+  }
+  document.addEventListener('click', function (ev) {
+    var a = ev.target && ev.target.closest ? ev.target.closest('a[href*="wa.me/"]') : null;
+    if (!a) return;
+    var src = (a.textContent || a.getAttribute('aria-label') || '').trim().replace(/\s+/g, ' ').slice(0, 60) || 'WhatsApp';
+    var pkgEl = document.querySelector('.page-hero h1');
+    var data = { source: src, item: pkgEl ? pkgEl.textContent.trim().slice(0, 120) : document.title.slice(0, 120), page: location.href,
+                 landing: (function () { try { return sessionStorage.getItem('sw_landing') || ''; } catch (e) { return ''; } })() };
+    try { var t = new URL(a.href).searchParams.get('text'); if (t) data.msg = t.slice(0, 250); } catch (e) {}
+    try {
+      var body = JSON.stringify(data);
+      if (navigator.sendBeacon) navigator.sendBeacon(WTRACK ? WTRACK.endpoint : 'track.php', new Blob([body], { type: 'application/json' }));
+      else { var x = new XMLHttpRequest(); x.open('POST', WTRACK ? WTRACK.endpoint : 'track.php', true); x.setRequestHeader('Content-Type', 'application/json'); x.send(body); }
+    } catch (e) {}
+    if (WTRACK && WTRACK.track) { fireEvent('whatsapp_click'); fireConversion(WTRACK.labelWa); }
+  }, false);
+  // Konversi booking: dipicu di halaman paket setelah form berhasil terkirim
+  if (document.querySelector('.alert-success') && WTRACK && WTRACK.track) { fireEvent('booking'); fireConversion(WTRACK.labelBooking); }
+
   // Hero slider
   var slides = Array.prototype.slice.call(document.querySelectorAll('.hero .slide'));
   var dots = Array.prototype.slice.call(document.querySelectorAll('.hero .dot'));

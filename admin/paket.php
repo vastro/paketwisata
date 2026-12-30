@@ -74,7 +74,7 @@ admin_header('Paket Wisata', 'paket');
       <?= field('Kategori', 'category_id', opts($cats, $item['category_id']), 'select', 'required') ?>
       <?= field('Durasi', 'duration', $item['duration'], 'text', 'required', 'Contoh: 12 Jam, 2 Hari 1 Malam') ?>
       <?= field('Harga (angka)', 'price', (float)$item['price'] ? (string)(int)$item['price'] : '', 'number', 'required min="0" step="1000"', 'Harga "mulai" atau harga utama, tanpa titik') ?>
-      <?= field('Satuan Harga', 'price_type', opts([['id' => 'per_orang', 'name' => 'Per Orang'], ['id' => 'per_mobil', 'name' => 'Per Mobil'], ['id' => 'per_pasangan', 'name' => 'Per Pasangan'], ['id' => 'per_malam', 'name' => 'Per Malam']], $item['price_type']), 'select') ?>
+      <?= field('Satuan Harga', 'price_type', opts([['id' => 'per_orang', 'name' => 'Per Orang'], ['id' => 'per_mobil', 'name' => 'Per Mobil'], ['id' => 'per_pasangan', 'name' => 'Per Pasangan'], ['id' => 'per_malam', 'name' => 'Per Malam'], ['id' => 'per_hari', 'name' => 'Per Hari']], $item['price_type']), 'select') ?>
     </div>
     <div class="form-grid">
       <label class="check"><input type="checkbox" name="is_from" <?= $item['is_from'] ? 'checked' : '' ?>> Tampilkan kata "Mulai dari"</label>

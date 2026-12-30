@@ -2,7 +2,7 @@
 require_once __DIR__ . '/includes/ui.php';
 $u = require_login();
 $err = ''; $tab = $_GET['tab'] ?? 'identitas';
-if (!in_array($tab, ['identitas', 'tampilan', 'seo'], true)) $tab = 'identitas';
+if (!in_array($tab, ['identitas', 'tampilan', 'seo', 'iklan'], true)) $tab = 'identitas';
 
 $fields = [
     'site_name' => 'Nama Website', 'tagline' => 'Tagline', 'phone' => 'Telepon (tampilan)', 'whatsapp' => 'Nomor WhatsApp (format 62…)',
@@ -42,6 +42,21 @@ if (is_post() && isset($_POST['save_look'])) {
     }
     if (!$err) flash('Logo, favicon, dan warna disimpan.'); redirect(u(ADMIN_PATH . '/pengaturan.php?tab=tampilan'));
 }
+$adFields = ['gads_id' => ['ID Google Ads', 'contoh: AW-123456789 (dari Google Ads > Setup > Conversions)'], 'gads_label_wa' => ['Label konversi – klik WhatsApp', 'Label aksi konversi untuk klik chat WhatsApp'],
+    'gads_label_booking' => ['Label konversi – form booking', 'Label aksi konversi untuk pengiriman form booking'], 'ga4_id' => ['ID Google Analytics 4', 'contoh: G-XXXXXXXXXX'], 'meta_pixel' => ['Meta Pixel ID (Facebook)', '15–16 digit angka, untuk pelacakan konversi Facebook/Instagram Ads']];
+if (is_post() && isset($_POST['save_ads'])) {
+    csrf_check();
+    foreach ($adFields as $k => $f) {
+        $v = trim($_POST[$k] ?? '');
+        if ($k === 'gads_id') $v = strtoupper($v);
+        if (($k === 'gads_id' && $v !== '' && !preg_match('/^AW-\d+$/', $v)) || ($k === 'ga4_id' && $v !== '' && !preg_match('/^G-[A-Z0-9]+$/i', $v)) || ($k === 'meta_pixel' && $v !== '' && !preg_match('/^\d{10,20}$/', $v)))
+            { $err = 'Format ' . $f[0] . ' tidak valid. ' . $f[1]; continue; }
+        set_setting($k, mb_substr($v, 0, 60));
+    }
+    set_setting('track_wa', isset($_POST['track_wa']) ? '1' : '0');
+    flash($err ?: 'Pengaturan iklan & pelacakan disimpan.', $err ? 'danger' : 'success');
+    redirect(u(ADMIN_PATH . '/pengaturan.php?tab=iklan'));
+}
 if (is_post() && isset($_POST['save_seo'])) {
     csrf_check();
     foreach ($seoFields as $k => $l) set_setting($k, trim($_POST[$k] ?? ''));
@@ -50,7 +65,7 @@ if (is_post() && isset($_POST['save_seo'])) {
 }
 
 admin_header('Pengaturan Website', in_array($tab, ['tampilan', 'seo'], true) ? 'tampilan' : 'pengaturan');
-$tabs = [['identitas', 'Identitas & Kontak'], ['tampilan', 'Logo, Favicon & Warna'], ['seo', 'SEO & Analytics']];
+$tabs = [['identitas', 'Identitas & Kontak'], ['tampilan', 'Logo, Favicon & Warna'], ['seo', 'SEO & Analytics'], ['iklan', 'Iklan & Pelacakan']];
 ?>
 <div class="tabs-adm"><?php foreach ($tabs as $t): ?><a class="<?= $tab === $t[0] ? 'active' : '' ?>" href="?tab=<?= $t[0] ?>"><?= e($t[1]) ?></a><?php endforeach; ?></div>
 <?php if ($err): ?><div class="alert alert-danger"><?= e($err) ?></div><?php endif; ?>
@@ -160,7 +175,7 @@ $tabs = [['identitas', 'Identitas & Kontak'], ['tampilan', 'Logo, Favicon & Warn
   <div class="actions"><button class="btn btn-primary">Simpan Logo, Favicon & Warna</button></div>
 </form>
 
-<?php else: ?>
+<?php elseif ($tab === 'seo'): ?>
 <form method="post" class="form panel"><?= csrf_field() ?><input type="hidden" name="save_seo" value="1">
   <div class="panel-head"><h2 class="sect-title"><?= icon('search') ?> SEO</h2><button class="btn btn-primary btn-sm">Simpan</button></div>
   <div class="form-grid">
@@ -178,5 +193,23 @@ $tabs = [['identitas', 'Identitas & Kontak'], ['tampilan', 'Logo, Favicon & Warn
   </div>
   <div class="actions"><button class="btn btn-primary">Simpan Pengaturan SEO</button></div>
 </form>
+<?php elseif ($tab === 'iklan'): ?>
+<form method="post" class="form panel"><?= csrf_field() ?><input type="hidden" name="save_ads" value="1">
+  <div class="panel-head"><h2 class="sect-title"><?= icon('wa') ?> Pelacakan Chat WhatsApp</h2><button class="btn btn-primary btn-sm">Simpan</button></div>
+  <div class="field"><span>Data pengunjung</span><label class="check"><input type="checkbox" name="track_wa" <?= setting('track_wa', '1') === '1' ? 'checked' : '' ?>> Catat setiap klik tombol WhatsApp, form booking, dan form kontak</label>
+    <small class="hint">Saat aktif, halaman <a href="pelacakan.php">Pelacakan Chat &amp; Iklan</a> menampilkan paket yang paling sering dichat, halaman asal, serta sumber iklan (gclid / fbclid / utm).</small></div>
+  <div class="panel-head" style="margin-top:14px"><h3 class="sect-title"><?= icon('shield') ?> Google Ads – Konversi</h3></div>
+  <div class="form-grid">
+    <?= field('ID Google Ads', 'gads_id', setting('gads_id'), 'text', 'maxlength="20" placeholder="AW-123456789"', 'Dari Google Ads > Alat > Conversions > Setup. Kosongkan jika belum memakai Google Ads.') ?>
+    <?= field('ID Google Analytics 4', 'ga4_id', setting('ga4_id'), 'text', 'maxlength="20" placeholder="G-XXXXXXXXXX"', 'Opsional. Mengirim event whatsapp_click & booking ke GA4.') ?>
+    <?= field('Label konversi – klik WhatsApp', 'gads_label_wa', setting('gads_label_wa'), 'text', 'maxlength="40"', 'Buat aksi konversi "WhatsApp" di Google Ads, lalu salin Label.') ?>
+    <?= field('Label konversi – form booking', 'gads_label_booking', setting('gads_label_booking'), 'text', 'maxlength="40"', 'Buat aksi konversi "Booking" di Google Ads, lalu salin Label.') ?>
+    <?= field('Meta Pixel ID (Facebook)', 'meta_pixel', setting('meta_pixel'), 'text', 'maxlength="20"', 'Untuk konversi Facebook & Instagram Ads. Kosongkan jika tidak dipakai.') ?>
+  </div>
+  <p class="small muted">Di Google Ads pilih <b>Import > Google Analytics 4</b> atau buat konversi <b>Website</b> dengan kategori "Klik WhatsApp" lalu masukkan labelnya di atas. Konversi otomatis terkirim saat pengunjung menekan tombol WhatsApp atau mengirim form booking.</p>
+  <div class="btn-row"><button class="btn btn-primary">Simpan Pengaturan Iklan</button></div>
+</form>
+<?php else: ?>
+<p class="muted">Tab tidak dikenal.</p>
 <?php endif; ?>
 <?php admin_footer(); ?>

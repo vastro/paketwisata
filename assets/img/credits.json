@@ -184,5 +184,55 @@
  "art-1": null,
  "art-2": null,
  "art-3": null,
- "art-4": null
+ "art-4": null,
+ "car-avanza": {
+  "page": "https://commons.wikimedia.org/wiki/File:2022_Toyota_Avanza_1.3_E,_IIMS_Hybrid,_Grand_City,_Central_Surabaya.jpg",
+  "artist": "Alex Neman",
+  "license": "CC BY-SA 4.0"
+ },
+ "car-innova": {
+  "page": "https://commons.wikimedia.org/wiki/File:2022_Toyota_Kijang_Innova_Zenix_V_(Indonesia)_front_view.jpg",
+  "artist": "Andra Febrian",
+  "license": "CC BY-SA 4.0"
+ },
+ "car-hiace": {
+  "page": "https://commons.wikimedia.org/wiki/File:2020_Toyota_HiAce_(front).jpg",
+  "artist": "User3204",
+  "license": "CC BY 4.0"
+ },
+ "car-elf": {
+  "page": "https://commons.wikimedia.org/wiki/File:Isuzu_NKR55_microbus_in_Jakarta_20110324.jpg",
+  "artist": "Celica21gtfour",
+  "license": "CC BY-SA 3.0"
+ },
+ "car-alphard": {
+  "page": "https://commons.wikimedia.org/wiki/File:2018-2023_Toyota_Alphard_X.jpg",
+  "artist": "TTTNIS",
+  "license": "CC0"
+ },
+ "car-bus": {
+  "page": "https://commons.wikimedia.org/wiki/File:Indonesian_Tour_bus.jpg",
+  "artist": "Tni fans111",
+  "license": "CC BY-SA 4.0"
+ },
+ "outbound-1": {
+  "page": "https://commons.wikimedia.org/wiki/File:Outbound_indonesia.jpg",
+  "artist": "Outwardbound indonesia",
+  "license": "CC BY-SA 4.0"
+ },
+ "outbound-2": {
+  "page": "https://commons.wikimedia.org/wiki/File:Bulldozer_Game.jpg",
+  "artist": "Trawas Outbound Provider",
+  "license": "CC BY-SA 3.0"
+ },
+ "cat-ob": {
+  "page": "https://commons.wikimedia.org/wiki/File:Outbound_training.jpg",
+  "artist": "Sayyidah Rachmawati",
+  "license": "CC BY-SA 4.0"
+ },
+ "cat-rm": {
+  "page": "https://commons.wikimedia.org/wiki/File:2022_Toyota_Avanza_1.3_E,_IIMS_Hybrid,_Grand_City,_Central_Surabaya.jpg",
+  "artist": "Alex Neman",
+  "license": "CC BY-SA 4.0"
+ }
 }

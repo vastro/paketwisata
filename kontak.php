@@ -13,6 +13,7 @@ if (is_post()) {
     if ($errors) $_SESSION['contact_old'] = $d;
     else {
         q("INSERT INTO messages (name, email, phone, subject, body) VALUES (?,?,?,?,?)", [$d['name'], $d['email'], $d['phone'], mb_substr($d['subject'], 0, 160), mb_substr($d['body'], 0, 2000)]);
+        track_event('kontak', 'form', $d['subject'], $d['name'] . ' — ' . $d['phone'], (string)($_SERVER['HTTP_REFERER'] ?? ''), (string)($_POST['landing'] ?? ''));
         $sent = true; unset($_SESSION['contact_old']);
         redirect(u('kontak.php') . '?sent=1');
     }
@@ -42,6 +43,7 @@ site_header('Kontak Kami', 'Hubungi ' . setting('site_name') . ' untuk pemesanan
         <h2>Kirim Pesan</h2>
         <?php if ($errors): ?><div class="alert alert-danger"><?= e(implode(' ', $errors)) ?></div><?php endif; ?>
         <form method="post" class="form">
+          <input type="hidden" name="landing" id="landing-input" value="">
           <?= csrf_field() ?>
           <div class="grid g2">
             <label>Nama Lengkap<input name="name" required value="<?= e($old['name'] ?? '') ?>"></label>

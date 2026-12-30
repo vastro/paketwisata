@@ -120,3 +120,18 @@ CREATE TABLE IF NOT EXISTS messages (
   is_read    TINYINT(1) NOT NULL DEFAULT 0,
   created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS click_events (
+  id          INT AUTO_INCREMENT PRIMARY KEY,
+  kind        VARCHAR(20) NOT NULL,                 -- wa | booking | kontak
+  source      VARCHAR(200) NOT NULL DEFAULT '',     -- tombol / halaman asal klik
+  item        VARCHAR(150) NOT NULL DEFAULT '',     -- judul paket / kategori / armada
+  message     VARCHAR(255) NOT NULL DEFAULT '',     -- pesan WhatsApp / kode booking
+  referrer    VARCHAR(300) NOT NULL DEFAULT '',
+  landing     VARCHAR(300) NOT NULL DEFAULT '',     -- halaman pertama + ?gclid / utm (first touch)
+  ip          VARCHAR(45) NOT NULL DEFAULT '',
+  user_agent  VARCHAR(200) NOT NULL DEFAULT '',
+  created_at  DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  KEY idx_events_kind (kind),
+  KEY idx_events_created (created_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE utf8mb4_unicode_ci;
