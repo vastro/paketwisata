@@ -6,7 +6,7 @@ $GLOBALS['no_flashes'] = true;
 
 $slides = rows("SELECT * FROM slides WHERE status = 1 ORDER BY sort, id");
 $cats = categories();
-$featured = rows("SELECT p.*, c.name AS cat_name, c.slug AS cat_slug FROM packages p JOIN categories c ON c.id = p.category_id
+$featured = rows("SELECT p.*, c.name AS cat_name, c.slug AS cat_slug, c.icon AS cat_icon FROM packages p JOIN categories c ON c.id = p.category_id
                  WHERE p.status = 'publish' AND p.featured = 1 ORDER BY p.sort, p.id");
 $byCat = [];
 foreach ($cats as $c) $byCat[$c['id']] = ['cat' => $c, 'items' => []];
@@ -40,7 +40,7 @@ site_header('index', setting('meta_desc'), 'beranda', 'page-home');
         <div class="btn-row">
           <?php $link = $s['button_link'] ?: 'paket-wisata-1-hari.html'; $href = str_starts_with($link, '#') ? u($link) : (preg_match('#^https?://#', $link) ? $link : u(preg_match('/\.(html|php)$/', $link) ? $link : $link . '.html')); ?>
           <a class="btn btn-primary" href="<?= e($href) ?>"><?= e($s['button_text'] ?: 'Lihat Paket') ?> <?= icon('arrow', 18) ?></a>
-          <a class="btn btn-ghost" href="<?= e(wa_link('Halo ' . setting('site_name') . ', saya ingin konsultasi paket wisata Jogja.')) ?>" target="_blank" rel="noopener"><?= icon('wa', 18) ?> Konsultasi Gratis</a>
+          <a class="btn btn-ghost" data-src="Slider Beranda" href="<?= e(wa_link('Halo ' . setting('site_name') . ', saya ingin konsultasi paket wisata Jogja.')) ?>" target="_blank" rel="noopener"><?= icon('wa', 18) ?> Konsultasi Gratis</a>
         </div>
       </div>
     </div>
@@ -108,7 +108,7 @@ site_header('index', setting('meta_desc'), 'beranda', 'page-home');
         <div class="feat"><?= icon($w['icon'], 26) ?><b><?= e($w['t']) ?></b><p><?= e($w['d']) ?></p></div>
         <?php endforeach; ?>
       </div>
-      <a class="btn btn-primary mt" href="<?= e(wa_link('Halo, saya ingin custom paket wisata Jogja.')) ?>" target="_blank" rel="noopener">Request Paket Custom</a>
+      <a class="btn btn-primary mt" data-src="Tentang Kami – Custom" href="<?= e(wa_link('Halo, saya ingin custom paket wisata Jogja.')) ?>" target="_blank" rel="noopener">Request Paket Custom</a>
     </div>
   </div>
 </section>
@@ -143,7 +143,7 @@ site_header('index', setting('meta_desc'), 'beranda', 'page-home');
       </figure>
       <?php endforeach; ?>
     </div>
-    <div class="center"><a class="btn btn-outline light" href="<?= e(wa_link('Halo, saya mau bikin testimoni / bertanya.')) ?>" target="_blank" rel="noopener">Bertanya via WhatsApp</a></div>
+    <div class="center"><a class="btn btn-outline light" data-src="Section Testimoni" href="<?= e(wa_link('Halo, saya mau bikin testimoni / bertanya.')) ?>" target="_blank" rel="noopener">Bertanya via WhatsApp</a></div>
   </div>
 </section>
 
@@ -153,7 +153,7 @@ site_header('index', setting('meta_desc'), 'beranda', 'page-home');
       <div><span class="eyebrow">Artikel Wisata</span><h2>Tips &amp; Inspirasi Liburan</h2></div>
       <a class="btn btn-outline" href="<?= u(PRETTY_URL ? 'artikel.html' : 'blog.php') ?>">Semua Artikel</a>
     </div>
-    <div class="grid cards-3">
+    <div class="grid cards-3 postgrid">
       <?php foreach ($arts as $a): ?>
       <a class="post" href="<?= e(art_url($a)) ?>">
         <div class="post-media"><img src="<?= img_url($a['image']) ?>" alt="<?= e($a['title']) ?>" loading="lazy" width="600" height="360"></div>
@@ -177,7 +177,7 @@ site_header('index', setting('meta_desc'), 'beranda', 'page-home');
         <p>Konsultasikan rute liburan Anda sekarang, gratis, tanpa harus booking dulu.</p>
       </div>
       <div class="btn-row">
-        <a class="btn btn-primary" href="<?= e(wa_link('Halo ' . setting('site_name') . ', saya mau tanya paket wisata.')) ?>" target="_blank" rel="noopener"><?= icon('wa', 18) ?> Chat WhatsApp</a>
+        <a class="btn btn-primary" data-src="CTA Bawah Beranda" href="<?= e(wa_link('Halo ' . setting('site_name') . ', saya mau tanya paket wisata.')) ?>" target="_blank" rel="noopener"><?= icon('wa', 18) ?> Chat WhatsApp</a>
         <a class="btn btn-ghost" href="<?= u('kontak.php') ?>">Hubungi Kami</a>
       </div>
     </div>

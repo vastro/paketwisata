@@ -92,6 +92,64 @@ function adjust_hex(string $hex, int $pct): string {
     }
     return '#' . $out;
 }
+/** Campur warna hex dengan putih: tint_hex('#189bc8', 0.85) -> versi pucat untuk latar chip. */
+function tint_hex(string $hex, float $pct = 0.85): string {
+    $hex = ltrim(preg_replace('/[^0-9a-f]/i', '', $hex), '');
+    if (strlen($hex) === 3) $hex = $hex[0] . $hex[0] . $hex[1] . $hex[1] . $hex[2] . $hex[2];
+    if (strlen($hex) !== 6) return '#dcf0f7';
+    $out = '';
+    for ($i = 0; $i < 3; $i++) {
+        $c = (int)round(hexdec(substr($hex, $i * 2, 2)) * (1 - $pct) + 255 * $pct);
+        $out .= str_pad(dechex(max(0, min(255, $c))), 2, '0', STR_PAD_LEFT);
+    }
+    return '#' . $out;
+}
+
+// ---------- Rental / armada ----------
+/** Apakah kategori ini kategori rental/armada (bukan paket wisata)? */
+function is_rental_cat(array $cat): bool {
+    $s = mb_strtolower(($cat['slug'] ?? '') . ' ' . ($cat['name'] ?? ''));
+    return str_contains($s, 'rental') || str_contains($s, 'sewa');
+}
+/** Apakah paket ini item rental/armada? Bekerja juga untuk baris hasil JOIN. */
+function is_rental_pkg(array $p): bool {
+    if (isset($p['cat_slug']) || isset($p['cat_name'])) {
+        $s = mb_strtolower(($p['cat_slug'] ?? '') . ' ' . ($p['cat_name'] ?? ''));
+    } else {
+        $c = row('SELECT slug, name FROM categories WHERE id = ?', [$p['category_id'] ?? 0]);
+        $s = mb_strtolower(($c['slug'] ?? '') . ' ' . ($c['name'] ?? ''));
+    }
+    return str_contains($s, 'rental') || str_contains($s, 'sewa');
+}
+/** Nama kendaraan dari judul sewa: "Sewa Avanza Jogja" -> "Avanza". */
+function rental_item_name(string $title): string {
+    $t = trim($title);
+    $t = preg_replace('/^(sewa|rental)\s+/i', '', $t);
+    $t = preg_replace('/\s+(jogja|yogyakarta)(\s+(murah|terbaik|termurah|terpercaya))?$/i', '', $t);
+    return trim($t) !== '' ? trim($t) : 'Mobil';
+}
+/** Kumpulan label sesuai jenis paket: wisata (default) atau rental/armada. */
+function pkg_labels(array $p): array {
+    if (!is_rental_pkg($p)) {
+        return [
+            'rental' => false, 'noun' => 'paket', 'noun_cap' => 'Paket',
+            'desc' => 'Deskripsi Paket', 'rute' => 'Rute Perjalanan', 'harga' => 'Harga Tour',
+            'serupa' => 'Paket Serupa', 'form' => 'Form Booking', 'submit' => 'Kirim Booking',
+            'mbar' => 'Booking', 'price_small' => 'Harga paket', 'date' => 'Tanggal Berangkat',
+            'pax' => 'Jumlah Peserta', 'book_btn' => 'Book Now',
+            'wa_tanya' => 'Tanya via WhatsApp', 'wa_msg' => 'paket',
+        ];
+    }
+    $item = rental_item_name((string)$p['title']);
+    return [
+        'rental' => true, 'noun' => 'armada', 'noun_cap' => 'Armada',
+        'desc' => 'Detail Mobil', 'rute' => 'Spesifikasi Armada', 'harga' => 'Harga Sewa ' . $item,
+        'serupa' => 'Armada Serupa', 'form' => 'Form Sewa Mobil', 'submit' => 'Kirim Permintaan Sewa',
+        'mbar' => 'Sewa', 'price_small' => 'Harga sewa', 'date' => 'Tanggal Mulai Sewa',
+        'pax' => 'Jumlah Penumpang', 'book_btn' => 'Sewa Sekarang',
+        'wa_tanya' => 'Tanya via WhatsApp', 'wa_msg' => 'sewa mobil',
+    ];
+}
 /** Bersihkan HTML dari editor: buang script, iframe tak dikenal, dan atribut event. */
 function clean_html(string $html): string {
     $html = preg_replace('#<script\b[^>]*>.*?</script>#is', '', $html);

@@ -2,6 +2,17 @@
 require_once __DIR__ . '/includes/ui.php';
 $u = require_login();
 $err = '';
+if (is_post() && isset($_POST['save_size'])) {
+    csrf_check();
+    $hm = (int)($_POST['slider_h_mobile'] ?? 260);
+    $hd = (int)($_POST['slider_h_desktop'] ?? 88);
+    if ($hm < 160 || $hm > 560) $hm = 260;
+    if ($hd < 40 || $hd > 100) $hd = 88;
+    set_setting('slider_h_mobile', (string)$hm);
+    set_setting('slider_h_desktop', (string)$hd);
+    flash('Ukuran slider disimpan.');
+    redirect(u(ADMIN_PATH . '/slider.php'));
+}
 if (is_post() && isset($_POST['save'])) {
     csrf_check();
     $id = (int)($_POST['id'] ?? 0);
@@ -49,6 +60,19 @@ admin_header('Slider Beranda', 'slider');
   </form>
 </div>
 <?php else: ?>
+<div class="panel"><div class="panel-head"><h2>Ukuran Slider (Desktop &amp; Mobile)</h2></div>
+  <form method="post" class="form"><?= csrf_field() ?><input type="hidden" name="save_size" value="1">
+    <div class="form-grid">
+      <label class="field"><span>Tinggi slider di <b>ponsel</b> (piksel)</span>
+        <div class="swatches"><input type="number" name="slider_h_mobile" value="<?= (int)setting('slider_h_mobile', '260') ?>" min="160" max="560" style="width:110px"> px</div>
+        <small class="hint">Perkecil angka ini agar slider lebih pendek di ponsel. Default <b>260</b> (rentang 160–560). Ubah lalu simpan, terus lihat beranda dari ponsel.</small></label>
+      <label class="field"><span>Tinggi slider di <b>desktop</b> (% tinggi layar)</span>
+        <div class="swatches"><input type="number" name="slider_h_desktop" value="<?= (int)setting('slider_h_desktop', '88') ?>" min="40" max="100" style="width:110px"> vh</div>
+        <small class="hint">Default <b>88</b> (rentang 40–100). 100 = satu layar penuh.</small></label>
+    </div>
+    <div class="actions"><button class="btn btn-primary btn-sm">Simpan Ukuran Slider</button></div>
+  </form>
+</div>
 <div class="panel"><div class="panel-head"><h2>Slider (<?= count($list) ?>)</h2><a class="btn btn-primary btn-sm" href="?action=new">+ Tambah Slide</a></div>
   <div class="table-wrap"><table class="table">
     <thead><tr><th>Gambar</th><th>Judul</th><th>Tombol</th><th>Urutan</th><th>Status</th><th></th></tr></thead>

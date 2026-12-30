@@ -85,7 +85,8 @@ function pl_bar(string $label, int $n, int $max, string $color, string $title = 
 <div class="grid-2">
 <div class="panel">
   <div class="panel-head"><h2>Paket / Halaman Paling Sering Dichat</h2></div>
-  <?php foreach ($topItems as $r) pl_bar(mb_strimwidth($r['k'], 0, 60, '…'), (int)$r['n'], $mx, '#1fa25a', $r['k']); if (!$topItems): ?><p class="muted">Belum ada data.</p><?php endif; ?>
+  <?php foreach ($topItems as $r) pl_bar(mb_strimwidth($r['k'], 0, 60, '…'), (int)$r['n'], $mx, '#1ea55c', $r['k']); if (!$topItems): ?><p class="muted">Belum ada data.</p><?php endif; ?>
+  <p class="small muted" style="margin:12px 0 0">Klik tombol WhatsApp di kartu paket &amp; kartu armada (beranda, halaman kategori, detail) kini ikut tercatat — nama paket/armadanya otomatis terisi di daftar ini berkat atribut <code>data-item</code>.</p>
 </div>
 <div class="panel">
   <div class="panel-head"><h2>Sumber Iklan (Google Ads / Meta / UTM)</h2></div>
@@ -97,11 +98,12 @@ function pl_bar(string $label, int $n, int $max, string $color, string $title = 
 <div class="grid-2 mt">
 <div class="panel">
   <div class="panel-head"><h2>Tombol Asal</h2></div>
-  <?php foreach ($topSrc as $r) pl_bar($r['k'], (int)$r['n'], (int)($topSrc[0]['n'] ?? 0), '#d9a441'); if (!$topSrc): ?><p class="muted">Belum ada data.</p><?php endif; ?>
+  <?php foreach ($topSrc as $r) pl_bar($r['k'], (int)$r['n'], (int)($topSrc[0]['n'] ?? 0), '#f5a93b'); if (!$topSrc): ?><p class="muted">Belum ada data.</p><?php endif; ?>
+  <p class="small muted" style="margin:12px 0 0">Label tombol: <b>Kartu Paket</b> / <b>Kartu Armada</b> (tombol WA di kartu produk), <b>Kartu Booking</b> (detail), <b>Bilah Booking Bawah</b>, <b>Tombol Navbar</b>, <b>Hero Kategori</b>, <b>Slider Beranda</b>, <b>CTA Bawah Beranda</b>, <b>Tombol WA Melayang</b>, <b>Sidebar Artikel</b>, dan teks tombol lainnya.</p>
 </div>
 <div class="panel">
   <div class="panel-head"><h2>Halaman Asal Klik</h2></div>
-  <?php foreach ($topPages as $r) pl_bar(mb_strimwidth($r['k'], 0, 46, '…'), (int)$r['n'], (int)($topPages[0]['n'] ?? 0), '#b4441f', $r['k']); if (!$topPages): ?><p class="muted">Belum ada data.</p><?php endif; ?>
+  <?php foreach ($topPages as $r) pl_bar(mb_strimwidth($r['k'], 0, 46, '…'), (int)$r['n'], (int)($topPages[0]['n'] ?? 0), '#189bc8', $r['k']); if (!$topPages): ?><p class="muted">Belum ada data.</p><?php endif; ?>
 </div>
 </div>
 
@@ -116,7 +118,7 @@ function pl_bar(string $label, int $n, int $max, string $color, string $title = 
   </div>
   <div class="table-wrap"><table class="table">
     <thead><tr><th>Waktu</th><th>Jenis</th><th>Paket / Halaman</th><th>Pesan / Kode</th><th>Halaman</th><th>Sumber</th><th>IP</th><th></th></tr></thead>
-    <tbody><?php foreach ($list as $r): $c = ['wa' => '#1fa25a', 'booking' => '#2f6fb3', 'kontak' => '#b07d16'][$r['kind']] ?? '#6b5d52'; ?>
+    <tbody><?php foreach ($list as $r): $c = ['wa' => '#1ea55c', 'booking' => '#2f6fb3', 'kontak' => '#b07d16'][$r['kind']] ?? '#5f6f80'; ?>
       <tr>
         <td style="white-space:nowrap"><?= e(tanggal($r['created_at'], true)) ?></td>
         <td><span class="pill" style="background:<?= $c ?>20;color:<?= $c ?>"><?= e($kindLabel[$r['kind']] ?? $r['kind']) ?></span><br><small class="muted"><?= e($r['source']) ?></small></td>

@@ -28,7 +28,7 @@ site_header('Artikel & Tips Wisata Jogja', 'Kumpulan tips, panduan, dan inspiras
       </div>
     </a>
     <?php endif; ?>
-    <div class="grid cards-3 mt">
+    <div class="grid cards-3 postgrid mt">
       <?php foreach ($all as $a): ?>
       <a class="post" href="<?= e(art_url($a)) ?>">
         <div class="post-media"><img src="<?= img_url($a['image']) ?>" alt="<?= e($a['title']) ?>" loading="lazy" width="600" height="360"></div>

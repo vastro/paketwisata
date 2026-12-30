@@ -12,9 +12,19 @@ function site_header(string $title, string $desc = '', string $active = 'beranda
     $cats = categories();
     $canonical = 'http' . (($_SERVER['HTTPS'] ?? '') === 'on' ? 's' : '') . '://' . ($_SERVER['HTTP_HOST'] ?? '') . ($_SERVER['REQUEST_URI'] ?? '/');
     $fullTitle = ($seo['title'] ?? '') ?: ($title === 'index' ? (setting('meta_title_home') ?: $site . ' – ' . setting('tagline')) : (str_contains($title, $site) ? $title : $title . ' | ' . $site));
-    // Warna tema (dapat diubah dari admin > Pengaturan > Warna)
-    $c1 = setting('color_primary', '#b4441f'); $c2 = setting('color_accent', '#d9a441'); $c3 = setting('color_dark', '#1e1814');
-    $brandD = adjust_hex($c1, -22);
+    // Warna tema & font (dapat diubah dari admin > Pengaturan > Logo, Warna & Font; gaya sindutrans.id)
+    $c1 = setting('color_primary', '#189bc8'); $c2 = setting('color_accent', '#f5a93b'); $c3 = setting('color_dark', '#13294b');
+    $cF = setting('color_footer', '') ?: $c3;
+    $cL = setting('color_label', '') ?: '#e8552f';
+    $cT = setting('color_text', '') ?: '#1e2a3a';
+    $fh = setting('font_heading', '') ?: 'Poppins'; $fb = setting('font_body', '') ?: 'Inter';
+    $fh = in_array($fh, ['Poppins', 'Inter', 'Plus Jakarta Sans', 'Montserrat', 'Nunito Sans', 'DM Sans', 'Open Sans', 'Raleway', 'Playfair Display', 'Merriweather', 'Lora'], true) ? $fh : 'Poppins';
+    $fb = in_array($fb, ['Inter', 'Poppins', 'Plus Jakarta Sans', 'Nunito Sans', 'DM Sans', 'Open Sans', 'Montserrat', 'Roboto', 'Lora'], true) ? $fb : 'Inter';
+    $fontUrl = 'https://fonts.googleapis.com/css2?family=' . str_replace(' ', '+', $fh) . ':wght@500;600;700;800&family=' . str_replace(' ', '+', $fb) . ':wght@400;500;600;700&display=swap';
+    $brandD = adjust_hex($c1, -20);
+    $brandL = tint_hex($c1, 0.86);
+    $heroHm = (int)setting('slider_h_mobile', '260'); if ($heroHm < 160 || $heroHm > 560) $heroHm = 260;
+    $heroHd = (int)setting('slider_h_desktop', '88'); if ($heroHd < 40 || $heroHd > 100) $heroHd = 88;
     $pkg = $GLOBALS['current_pkg'] ?? null;
     ?>
 <!doctype html>
@@ -35,9 +45,10 @@ function site_header(string $title, string $desc = '', string $active = 'beranda
 <?php if ($robotsNo = !((setting('robots_index', '1') === '1') && empty($seo['noindex']))): ?><meta name="robots" content="noindex, nofollow"><?php endif; ?>
 <?php if ($v = setting('site_verification')): echo $v . "\n"; endif; ?>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="<?= e($fontUrl) ?>" rel="stylesheet">
 <link rel="stylesheet" href="<?= u('assets/style.css') ?><?= '?v=' . @filemtime(__DIR__ . '/../assets/style.css') ?>">
-<style>:root{--brand:<?= e($c1) ?>;--brand-d:<?= e($brandD) ?>;--gold:<?= e($c2) ?>;--dark:<?= e($c3) ?>;}</style>
+<style>:root{--brand:<?= e($c1) ?>;--brand-d:<?= e($brandD) ?>;--brand-l:<?= e($brandL) ?>;--gold:<?= e($c2) ?>;--dark:<?= e($c3) ?>;--foot:<?= e($cF) ?>;--label:<?= e($cL) ?>;--ink:<?= e($cT) ?>;--font-d:'<?= e($fh) ?>';--font-b:'<?= e($fb) ?>';--hero-h-m:<?= $heroHm ?>px;--hero-h-d:<?= $heroHd ?>;}</style>
 <?php if ($an = setting('analytics')): ?>
 <script><?= preg_replace('/<\/?script[^>]*>/i', '', $an) ?></script>
 <?php endif; ?>
@@ -105,7 +116,7 @@ window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(argume
       <a class="<?= $active === 'kontak' ? 'active' : '' ?>" href="<?= u('kontak.php') ?>">Kontak</a>
     </nav>
     <div class="nav-r">
-      <a class="btn btn-primary btn-sm hide-s" href="<?= e(wa_link('Halo ' . $site . ', saya ingin bertanya tentang paket wisata Jogja.')) ?>" target="_blank" rel="noopener"><?= icon('wa', 18) ?> Chat Admin</a>
+      <a class="btn btn-primary btn-sm hide-s" data-src="Tombol Navbar" href="<?= e(wa_link('Halo ' . $site . ', saya ingin bertanya tentang paket wisata Jogja.')) ?>" target="_blank" rel="noopener"><?= icon('wa', 18) ?> Chat Admin</a>
       <button class="burger" id="burger" aria-label="Buka menu" aria-expanded="false"><?= icon('menu', 26) ?></button>
     </div>
   </div>
@@ -169,7 +180,7 @@ function site_footer(): void {
   </div></div>
 </footer>
 
-<a class="wa-float" href="<?= e(wa_link('Halo ' . setting('site_name', APP_NAME) . ', saya ingin bertanya.')) ?>" target="_blank" rel="noopener" aria-label="Chat WhatsApp"><?= icon('wa', 28) ?><span>WhatsApp</span></a>
+<a class="wa-float" data-src="Tombol WA Melayang" href="<?= e(wa_link('Halo ' . setting('site_name', APP_NAME) . ', saya ingin bertanya.')) ?>" target="_blank" rel="noopener" aria-label="Chat WhatsApp"><?= icon('wa', 28) ?><span>WhatsApp</span></a>
 <script src="<?= u('assets/app.js') ?><?= '?v=' . @filemtime(__DIR__ . '/../assets/app.js') ?>"></script>
 </body>
 </html>

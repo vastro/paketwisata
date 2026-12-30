@@ -54,9 +54,15 @@
   document.addEventListener('click', function (ev) {
     var a = ev.target && ev.target.closest ? ev.target.closest('a[href*="wa.me/"]') : null;
     if (!a) return;
-    var src = (a.textContent || a.getAttribute('aria-label') || '').trim().replace(/\s+/g, ' ').slice(0, 60) || 'WhatsApp';
+    // Sumber tombol: data-src (label rapi di admin) atau teks tombol
+    var src = a.getAttribute('data-src')
+      || (a.textContent || a.getAttribute('aria-label') || '').trim().replace(/\s+/g, ' ').slice(0, 60)
+      || 'WhatsApp';
+    // Item: data-item (judul paket/armada di kartu) atau judul halaman
     var pkgEl = document.querySelector('.page-hero h1');
-    var data = { source: src, item: pkgEl ? pkgEl.textContent.trim().slice(0, 120) : document.title.slice(0, 120), page: location.href,
+    var item = a.getAttribute('data-item')
+      || (pkgEl ? pkgEl.textContent.trim().slice(0, 120) : document.title.slice(0, 120));
+    var data = { source: src, item: item, page: location.href,
                  landing: (function () { try { return sessionStorage.getItem('sw_landing') || ''; } catch (e) { return ''; } })() };
     try { var t = new URL(a.href).searchParams.get('text'); if (t) data.msg = t.slice(0, 250); } catch (e) {}
     try {

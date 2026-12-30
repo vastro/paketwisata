@@ -9,7 +9,9 @@ $fields = [
     'email' => 'Email', 'address' => 'Alamat', 'instagram' => 'URL Instagram', 'facebook' => 'URL Facebook', 'tiktok' => 'URL TikTok',
     'bank' => 'Rekening pembayaran', 'about' => 'Tentang Kami (beranda)', 'meta_desc' => 'Deskripsi meta bawaan (SEO)',
 ];
-$colorFields = ['color_primary' => ['Warna utama', '#b4441f'], 'color_accent' => ['Warna aksen', '#d9a441'], 'color_dark' => ['Warna gelap (footer & banner)', '#1e1814']];
+$colorFields = ['color_primary' => ['Warna utama (tombol, topbar, harga)', '#189bc8'], 'color_accent' => ['Warna aksen (bintang, hover)', '#f5a93b'], 'color_dark' => ['Warna gelap (banner & bagian gelap)', '#13294b'], 'color_footer' => ['Warna footer', '#13294b'], 'color_label' => ['Warna label section (eyebrow)', '#e8552f'], 'color_text' => ['Warna teks utama', '#1e2a3a']];
+$fontHeadingOptions = ['Poppins' => 'Poppins (seperti sindutrans.id)', 'Plus Jakarta Sans' => 'Plus Jakarta Sans', 'Montserrat' => 'Montserrat', 'Inter' => 'Inter', 'Nunito Sans' => 'Nunito Sans', 'DM Sans' => 'DM Sans', 'Open Sans' => 'Open Sans', 'Raleway' => 'Raleway', 'Playfair Display' => 'Playfair Display (serif)', 'Merriweather' => 'Merriweather (serif)', 'Lora' => 'Lora (serif)'];
+$fontBodyOptions = ['Inter' => 'Inter (seperti sindutrans.id)', 'Poppins' => 'Poppins', 'Plus Jakarta Sans' => 'Plus Jakarta Sans', 'Nunito Sans' => 'Nunito Sans', 'DM Sans' => 'DM Sans', 'Open Sans' => 'Open Sans', 'Montserrat' => 'Montserrat', 'Roboto' => 'Roboto', 'Lora' => 'Lora (serif)'];
 $seoFields = ['meta_title_home' => 'Judul beranda (meta title)', 'site_verification' => 'Kode verifikasi meta (Google Search Console, dll)', 'analytics' => 'Kode script statistik (Google Analytics / Meta Pixel)'];
 
 if (is_post() && isset($_POST['save'])) {
@@ -40,7 +42,11 @@ if (is_post() && isset($_POST['save_look'])) {
         if (strlen($c) === 4) $c = '#' . $c[1] . $c[1] . $c[2] . $c[2] . $c[3] . $c[3];
         set_setting($k, $c);
     }
-    if (!$err) flash('Logo, favicon, dan warna disimpan.'); redirect(u(ADMIN_PATH . '/pengaturan.php?tab=tampilan'));
+    foreach (['font_heading' => $fontHeadingOptions, 'font_body' => $fontBodyOptions] as $k => $opts) {
+        $v = trim($_POST[$k] ?? '');
+        set_setting($k, array_key_exists($v, $opts) ? $v : '');
+    }
+    if (!$err) flash('Logo, favicon, warna, dan font disimpan.'); redirect(u(ADMIN_PATH . '/pengaturan.php?tab=tampilan'));
 }
 $adFields = ['gads_id' => ['ID Google Ads', 'contoh: AW-123456789 (dari Google Ads > Setup > Conversions)'], 'gads_label_wa' => ['Label konversi – klik WhatsApp', 'Label aksi konversi untuk klik chat WhatsApp'],
     'gads_label_booking' => ['Label konversi – form booking', 'Label aksi konversi untuk pengiriman form booking'], 'ga4_id' => ['ID Google Analytics 4', 'contoh: G-XXXXXXXXXX'], 'meta_pixel' => ['Meta Pixel ID (Facebook)', '15–16 digit angka, untuk pelacakan konversi Facebook/Instagram Ads']];
@@ -65,7 +71,7 @@ if (is_post() && isset($_POST['save_seo'])) {
 }
 
 admin_header('Pengaturan Website', in_array($tab, ['tampilan', 'seo'], true) ? 'tampilan' : 'pengaturan');
-$tabs = [['identitas', 'Identitas & Kontak'], ['tampilan', 'Logo, Favicon & Warna'], ['seo', 'SEO & Analytics'], ['iklan', 'Iklan & Pelacakan']];
+$tabs = [['identitas', 'Identitas & Kontak'], ['tampilan', 'Logo, Warna & Font'], ['seo', 'SEO & Analytics'], ['iklan', 'Iklan & Pelacakan']];
 ?>
 <div class="tabs-adm"><?php foreach ($tabs as $t): ?><a class="<?= $tab === $t[0] ? 'active' : '' ?>" href="?tab=<?= $t[0] ?>"><?= e($t[1]) ?></a><?php endforeach; ?></div>
 <?php if ($err): ?><div class="alert alert-danger"><?= e($err) ?></div><?php endif; ?>
@@ -91,7 +97,7 @@ $tabs = [['identitas', 'Identitas & Kontak'], ['tampilan', 'Logo, Favicon & Warn
   <tr><td>File installer</td><td><?= is_file(__DIR__ . '/../install.php') ? '<span class="pill s-baru">install.php masih ada – hapus dari server</span>' : '<span class="pill s-selesai">install.php sudah dihapus (aman)</span>' ?></td></tr></tbody></table>
 </form>
 
-<?php elseif ($tab === 'tampilan'): $c1 = setting('color_primary', '#b4441f'); $c2 = setting('color_accent', '#d9a441'); $c3 = setting('color_dark', '#1e1814'); ?>
+<?php elseif ($tab === 'tampilan'): $c1 = setting('color_primary', '#189bc8'); $c2 = setting('color_accent', '#f5a93b'); $c3 = setting('color_dark', '#13294b'); ?>
 <form method="post" enctype="multipart/form-data" class="form panel"><?= csrf_field() ?><input type="hidden" name="save_look" value="1">
   <div class="panel-head"><h2 class="sect-title"><?= icon('image') ?> Logo &amp; Favicon</h2><button class="btn btn-primary btn-sm">Simpan</button></div>
   <div class="form-grid">
@@ -145,7 +151,7 @@ $tabs = [['identitas', 'Identitas & Kontak'], ['tampilan', 'Logo, Favicon & Warn
   });
   </script>
   <hr>
-  <div class="panel-head"><h3 class="sect-title"><?= icon('palette') ?> Warna Website</h3></div>
+  <div class="panel-head"><h3 class="sect-title"><?= icon('palette') ?> Warna Website (gaya sindutrans.id)</h3></div>
   <div class="form-grid">
     <?php foreach ($colorFields as $k => $f): ?>
     <label class="field"><span><?= e($f[0]) ?></span>
@@ -154,16 +160,33 @@ $tabs = [['identitas', 'Identitas & Kontak'], ['tampilan', 'Logo, Favicon & Warn
       <small class="hint">Kode hex, contoh <?= e($f[1]) ?>. Default: <?= e($f[1]) ?>.</small></label>
     <?php endforeach; ?>
   </div>
+  <hr>
+  <div class="panel-head"><h3 class="sect-title"><?= icon('doc') ?> Font Website</h3></div>
+  <div class="form-grid">
+    <label class="field"><span>Font judul (heading)</span>
+      <select name="font_heading"><?php foreach ($fontHeadingOptions as $v => $l): ?><option value="<?= e($v) ?>" <?= (setting('font_heading', '') ?: 'Poppins') === $v ? 'selected' : '' ?>><?= e($l) ?></option><?php endforeach; ?></select>
+      <small class="hint">Dipakai untuk judul halaman, harga, dan nama menu. Default: Poppins (seperti sindutrans.id).</small></label>
+    <label class="field"><span>Font teks (body)</span>
+      <select name="font_body"><?php foreach ($fontBodyOptions as $v => $l): ?><option value="<?= e($v) ?>" <?= (setting('font_body', '') ?: 'Inter') === $v ? 'selected' : '' ?>><?= e($l) ?></option><?php endforeach; ?></select>
+      <small class="hint">Dipakai untuk seluruh teks isi. Default: Inter (seperti sindutrans.id).</small></label>
+  </div>
   <script>
   function updPrev() {
     document.getElementById('previewBtn').style.background = document.querySelector('[name=color_primary]').value;
     document.getElementById('previewGold').style.color = document.querySelector('[name=color_accent]').value;
     document.getElementById('prevDark').style.background = document.querySelector('[name=color_dark]').value;
+    var fh = document.querySelector('[name=font_heading]'), fb = document.querySelector('[name=font_body]');
+    if (fh) document.getElementById('prevDark').style.fontFamily = "'" + fb.value + "'";
+    if (fh) document.getElementById('prevDark').querySelector('h4').style.fontFamily = "'" + fh.value + "'";
   }
   document.querySelectorAll('[data-color-for]').forEach(function (t) {
     var c = t.previousElementSibling;
     t.addEventListener('input', function () { if (/^#[0-9a-f]{6}$/i.test(t.value)) c.value = t.value; updPrev(); });
     c.addEventListener('input', function () { t.value = c.value; updPrev(); });
+  });
+  ['font_heading', 'font_body'].forEach(function (n) {
+    var el = document.querySelector('[name=' + n + ']');
+    el && el.addEventListener('change', updPrev);
   });
   </script>
   <script>if (document.getElementById('previewBtn')) updPrev();</script>
@@ -196,8 +219,8 @@ $tabs = [['identitas', 'Identitas & Kontak'], ['tampilan', 'Logo, Favicon & Warn
 <?php elseif ($tab === 'iklan'): ?>
 <form method="post" class="form panel"><?= csrf_field() ?><input type="hidden" name="save_ads" value="1">
   <div class="panel-head"><h2 class="sect-title"><?= icon('wa') ?> Pelacakan Chat WhatsApp</h2><button class="btn btn-primary btn-sm">Simpan</button></div>
-  <div class="field"><span>Data pengunjung</span><label class="check"><input type="checkbox" name="track_wa" <?= setting('track_wa', '1') === '1' ? 'checked' : '' ?>> Catat setiap klik tombol WhatsApp, form booking, dan form kontak</label>
-    <small class="hint">Saat aktif, halaman <a href="pelacakan.php">Pelacakan Chat &amp; Iklan</a> menampilkan paket yang paling sering dichat, halaman asal, serta sumber iklan (gclid / fbclid / utm).</small></div>
+  <div class="field"><span>Data pengunjung</span><label class="check"><input type="checkbox" name="track_wa" <?= setting('track_wa', '1') === '1' ? 'checked' : '' ?>> Catat setiap klik tombol WhatsApp (termasuk tombol WA di kartu paket &amp; armada), form booking, dan form kontak</label>
+    <small class="hint">Saat aktif, halaman <a href="pelacakan.php">Pelacakan Chat &amp; Iklan</a> menampilkan paket/armada yang paling sering dichat, tombol asal (Kartu Paket, Kartu Armada, Kartu Booking, Bilah Booking, Navbar, dll), serta sumber iklan (gclid / fbclid / utm).</small></div>
   <div class="panel-head" style="margin-top:14px"><h3 class="sect-title"><?= icon('shield') ?> Google Ads – Konversi</h3></div>
   <div class="form-grid">
     <?= field('ID Google Ads', 'gads_id', setting('gads_id'), 'text', 'maxlength="20" placeholder="AW-123456789"', 'Dari Google Ads > Alat > Conversions > Setup. Kosongkan jika belum memakai Google Ads.') ?>

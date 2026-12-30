@@ -75,6 +75,27 @@ ditambahkan otomatis tanpa menghapus data lama.
 - **Logo, favicon, dan warna** bisa diubah dari Admin → "Logo, Favicon & Warna" (warna utama, aksen, gelap).
 - **Kode statistik** (Google Analytics / Meta Pixel) dari Admin → SEO & Analytics.
 
+### Versi 3 (baru)
+
+- **Tema gaya sindutrans.id**: warna utama biru sian (#189bc8), footer navy (#13294b), label section oranye-merah,
+  font Poppins (judul) + Inter (teks). Semuanya bisa diubah dari Admin → Pengaturan → **Logo, Warna & Font**:
+  6 pilihan warna (utama, aksen, gelap, footer, label, teks) + pilihan font judul/teks (11 & 9 opsi Google Fonts).
+- **Ukuran slider diatur dari admin**: tinggi slider beranda di ponsel (px) dan desktop (vh) diatur di
+  Admin → Slider Beranda → "Ukuran Slider". Default ponsel 260px (lebih pendek & cepat dilihat).
+- **Kartu paket & armada 2 kolom di ponsel** dengan ikon kategori, harga, tombol Chat WhatsApp (ikon hijau)
+  dan tombol Book/Sewa.
+- **Tombol Chat WhatsApp di setiap kartu** (beranda, halaman kategori, detail, bilah booking bawah) —
+  semua klik tercatat di Pelacakan dengan label sumber rapi (Kartu Paket / Kartu Armada / Kartu Booking /
+  Bilah Booking Bawah / Tombol Navbar / dll) dan nama paket/armada otomatis terisi.
+- **Halaman detail armada rental** memakai label khusus: "Detail Mobil" (bukan Deskripsi Paket),
+  "Spesifikasi Armada" (bukan Rute Perjalanan), "Harga Sewa Avanza" (mengikuti nama kendaraan),
+  "Form Sewa Mobil", "Armada Serupa", tombol "Sewa Sekarang", label tanggal "Tanggal Mulai Sewa" &
+  "Jumlah Penumpang". Kategori rental juga menampilkan "N armada tersedia" & "Harga Sewa & Spesifikasi Armada".
+- **Ukuran teks artikel & detail paket** dirapikan: 16–17px, jarak baris nyaman, judul sub-bagian proporsional
+  di ponsel maupun desktop.
+- `router.php` baru: menjalankan website dengan URL `.html` via server bawaan PHP (`php -S 0.0.0.0:3000 router.php`)
+  tanpa Apache/mod_rewrite — berguna untuk uji coba lokal.
+
 ### Deploy otomatis dari GitHub ke Hostinger
 
 1. Dorong kode ini ke repositori GitHub (lihat `DEPLOY.md`).

@@ -115,7 +115,7 @@ try {
         if ($converted) $steps[] = "Kolase <b>$converted</b> tabel diseragamkan menjadi utf8mb4_unicode_ci";
     }
     if ($repaired) $steps[] = "Struktur database diperbaiki: <b>$repaired</b> kolom yang kurang sudah ditambahkan";
-    $addSettings = ['gads_id' => '', 'gads_label_wa' => '', 'gads_label_booking' => '', 'ga4_id' => '', 'meta_pixel' => '', 'track_wa' => '1', 'color_primary' => '', 'color_accent' => '', 'color_dark' => '', 'logo' => '', 'logo_footer' => '', 'logo_w' => '275', 'logo_h' => '92', 'logo_fw' => '180', 'logo_fh' => '55', 'favicon' => '',
+    $addSettings = ['gads_id' => '', 'gads_label_wa' => '', 'gads_label_booking' => '', 'ga4_id' => '', 'meta_pixel' => '', 'track_wa' => '1', 'color_primary' => '', 'color_accent' => '', 'color_dark' => '', 'color_footer' => '', 'color_label' => '', 'color_text' => '', 'font_heading' => '', 'font_body' => '', 'slider_h_mobile' => '260', 'slider_h_desktop' => '88', 'logo' => '', 'logo_footer' => '', 'logo_w' => '275', 'logo_h' => '92', 'logo_fw' => '180', 'logo_fh' => '55', 'favicon' => '',
                     'meta_title_home' => '', 'robots_index' => '1', 'analytics' => '', 'site_verification' => ''];
     foreach ($addSettings as $k => $v) if (val('SELECT v FROM settings WHERE k = ?', [$k]) === null) { q('INSERT INTO settings (k, v) VALUES (?, ?)', [$k, $v]); }
     $steps[] = 'Pengaturan SEO, logo &amp; warna siap';

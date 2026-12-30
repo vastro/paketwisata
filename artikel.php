@@ -36,7 +36,7 @@ site_header($a['title'], $a['excerpt'], 'artikel');
       <div class="side-card">
         <b>Konsultasi Liburan</b>
         <p class="small muted">Tanya rute, harga, atau jadwal langsung ke admin kami.</p>
-        <a class="btn btn-wa btn-block" target="_blank" rel="noopener" href="<?= e(wa_link('Halo, saya baca artikel "' . $a['title'] . '" dan mau bertanya.')) ?>"><?= icon('wa', 18) ?> Chat WhatsApp</a>
+        <a class="btn btn-wa btn-block" data-src="Sidebar Artikel" data-item="<?= e($a['title']) ?>" target="_blank" rel="noopener" href="<?= e(wa_link('Halo, saya baca artikel "' . $a['title'] . '" dan mau bertanya.')) ?>"><?= icon('wa', 18) ?> Chat WhatsApp</a>
       </div>
       <?php if ($more): ?>
       <div class="side-card">
