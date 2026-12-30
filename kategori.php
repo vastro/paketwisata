@@ -47,7 +47,7 @@ site_header($cat['seo_title'] ?: $cat['name'], $desc, 'kategori', '', ['desc' =>
 </section>
 
 <?php if (trim((string)$cat['article']) !== ''): ?>
-<section class="section">
+<section class="section join-top">
   <div class="wrap">
     <div class="longtext collapsed cat-article" id="artikel-kategori">
       <div class="prose prose-wide longtext-body"><?= body_html($cat['article']) ?></div>

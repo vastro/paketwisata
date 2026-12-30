@@ -150,17 +150,27 @@ function site_footer(): void {
     <div>
       <h4>Paket Wisata</h4>
       <ul class="flist">
-        <?php foreach ($cats as $c): ?><li><a href="<?= e(cat_url($c)) ?>"><?= e($c['name']) ?></a></li><?php endforeach; ?>
-        <li><?php if ($rc = get_category('rental-mobil-jogja')): ?><a href="<?= e(cat_url($rc)) ?>"><?= e($rc['name']) ?></a><?php else: ?><a href="<?= u('kontak.php') ?>">Rental Mobil &amp; Jeep</a><?php endif; ?></li>
+        <?php $hasRental = false; foreach ($cats as $c): if ($c['slug'] === 'rental-mobil-jogja') $hasRental = true; ?>
+        <li><a href="<?= e(cat_url($c)) ?>"><?= e($c['name']) ?></a></li>
+        <?php endforeach; ?>
+        <?php if (!$hasRental): /* fallback: tautan rental hanya bila kategori rental belum ada (hindari menu dobel) */ ?>
+        <li><a href="<?= u('kontak.php') ?>">Rental Mobil &amp; Jeep</a></li>
+        <?php endif; ?>
       </ul>
     </div>
     <div>
       <h4>Informasi</h4>
       <ul class="flist">
         <li><a href="<?= u('#why') ?>">Tentang Kami</a></li>
-        <li><a href="<?= u(PRETTY_URL ? 'artikel.html' : 'blog.php') ?>">Artikel Wisata</a></li>
+        <li><a href="<?= u('syarat.php') ?>">Syarat &amp; Ketentuan</a></li>
+        <li><a href="<?= u(PRETTY_URL ? 'artikel.html' : 'blog.php') ?>">Artikel Wisata</a>
+          <?php if ($arts): /* artikel terbaru kini menjadi sub-menu "Artikel Wisata" */ ?>
+          <ul class="flist-sub">
+            <?php foreach ($arts as $a): ?><li><a href="<?= e(art_url($a)) ?>"><?= e($a['title']) ?></a></li><?php endforeach; ?>
+          </ul>
+          <?php endif; ?>
+        </li>
         <li><a href="<?= u('kontak.php') ?>">Hubungi Kami</a></li>
-        <?php foreach ($arts as $a): ?><li><a href="<?= e(art_url($a)) ?>"><?= e($a['title']) ?></a></li><?php endforeach; ?>
       </ul>
     </div>
     <div>

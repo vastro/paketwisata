@@ -19,6 +19,11 @@ AddDefaultCharset UTF-8
   # detail paket: paket/nama-slug.html
   RewriteRule ^paket/([a-z0-9-]+)\.html$ paket.php?slug=$1 [QSA,L]
 
+  # halaman syarat & ketentuan: syarat-ketentuan.html -> syarat.php
+  # (bila ada file statis syarat-ketentuan.html di hosting, file itu yang dipakai)
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteRule ^syarat-ketentuan\.html$ syarat.php [QSA,L]
+
   # SEO otomatis
   RewriteRule ^robots\.txt$ robots.txt.php [L]
   RewriteRule ^sitemap\.xml$ sitemap.xml.php [L]

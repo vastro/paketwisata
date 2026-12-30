@@ -66,7 +66,7 @@ site_header('index', setting('meta_desc'), 'beranda', 'page-home');
   </div>
 </section>
 
-<section class="section" id="paket">
+<section class="section join-top" id="paket">
   <div class="wrap">
     <div class="sec-head">
       <div>
@@ -169,7 +169,7 @@ site_header('index', setting('meta_desc'), 'beranda', 'page-home');
   </div>
 </section>
 
-<section class="section section-tight">
+<section class="section section-tight join-top">
   <div class="wrap">
     <div class="cta-band">
       <div>
