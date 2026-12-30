@@ -12,6 +12,8 @@ function admin_header(string $title, string $active = ''): void {
         ['paket', 'Paket Wisata', 'layers', u(ADMIN_PATH . '/paket.php')],
         ['kategori', 'Kategori', 'route', u(ADMIN_PATH . '/kategori.php')],
         ['slider', 'Slider Beranda', 'image', u(ADMIN_PATH . '/slider.php')],
+        ['beranda', 'Editor Beranda', 'edit', u(ADMIN_PATH . '/beranda.php')],
+        ['faq', 'FAQ Beranda', 'msg', u(ADMIN_PATH . '/faq.php')],
         ['artikel', 'Artikel', 'doc', u(ADMIN_PATH . '/artikel.php')],
         ['testimoni', 'Testimoni', 'quote', u(ADMIN_PATH . '/testimoni.php')],
         ['booking', 'Booking', 'calendar', u(ADMIN_PATH . '/booking.php'), $newBook],
@@ -21,6 +23,11 @@ function admin_header(string $title, string $active = ''): void {
         ['pengaturan', 'Pengaturan', 'gear', u(ADMIN_PATH . '/pengaturan.php')],
     ];
     $unreadMsgs = $newMsg; $newBk = $newBook;
+    // Warna dashboard admin (diatur dari Admin > Pengaturan > Logo, Warna & SEO)
+    $sb = setting('admin_color_sb', '#1b2530');
+    $ap = setting('admin_color_primary', setting('color_primary', '#b4441f'));
+    $abg = setting('admin_color_bg', '#f4f6f8');
+    $sbLight = hex_is_light($sb);
     ?>
 <!doctype html>
 <html lang="id">
@@ -31,6 +38,27 @@ function admin_header(string $title, string $active = ''): void {
 <link rel="icon" href="<?= u('assets/favicon.svg') ?>" type="image/svg+xml">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="<?= u('assets/admin.css') ?><?= '?v=' . @filemtime(__DIR__ . '/../../assets/admin.css') ?>">
+<style>
+/* Tema dashboard admin - warna diatur dari Pengaturan > Logo, Warna & SEO */
+:root{
+  --sb:<?= e($sb) ?>;
+  --sb-2:<?= e(adjust_hex($sb, $sbLight ? -8 : 8)) ?>;
+  --brand:<?= e($ap) ?>;
+  --bg:<?= e($abg) ?>;
+  --sb-text:<?= $sbLight ? '#435062' : '#c7d0dc' ?>;
+  --sb-text-strong:<?= $sbLight ? '#1b2430' : '#ffffff' ?>;
+  --sb-hover:<?= $sbLight ? 'rgba(0,0,0,.055)' : 'rgba(255,255,255,.06)' ?>;
+  --sb-line:<?= $sbLight ? 'rgba(0,0,0,.1)' : 'rgba(255,255,255,.08)' ?>;
+}
+.sb { color: var(--sb-text); }
+.brand { color: var(--sb-text-strong); border-bottom-color: var(--sb-line); }
+.brand-text b { color: var(--sb-text-strong); }
+.brand-text small { color: var(--sb-text); opacity: .75; }
+.sb-nav a { color: var(--sb-text); }
+.sb-nav a:hover { background: var(--sb-hover); color: var(--sb-text-strong); }
+.sb-foot { border-top-color: var(--sb-line); }
+.sb-foot a { color: var(--sb-text); opacity: .85; }
+</style>
 </head>
 <body>
 <aside class="sb" id="sb">

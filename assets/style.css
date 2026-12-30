@@ -466,3 +466,54 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 18px 0; }
   .join-top { padding-top: 20px; }
   .longtext { margin: 0 0 24px; }
 }
+
+/* ============================================================
+   v3: overlay putih card (diatur dari admin) & FAQ beranda
+   ============================================================ */
+/* Panel putih menempel di bawah gambar card dengan sudut membulat,
+   gaya card sindutrans.id. Warna/opasitas/blur/radius/tumpukan
+   dikendalikan CSS variables dari Admin > Pengaturan > Logo, Warna & SEO > Tampilan Card. */
+.card-body, .post-body {
+  position: relative; z-index: 2;
+  background: var(--card-ov-bg, rgba(255, 255, 255, .96));
+  backdrop-filter: blur(var(--card-ov-blur, 8px));
+  -webkit-backdrop-filter: blur(var(--card-ov-blur, 8px));
+  transition: background .3s;
+}
+@media (min-width: 821px) {
+  .card-body, .post-body {
+    margin-top: calc(-1 * var(--card-ov-overlap, 26px));
+    border-radius: var(--card-ov-radius, 22px);
+    padding-top: calc(20px + var(--card-ov-overlap, 26px) * .55);
+    box-shadow: 0 -12px 32px rgba(35, 26, 20, .10);
+  }
+}
+/* Saat overlay dibuat transparan penuh (<45%), teks card otomatis jadi putih agar tetap terbaca */
+.card.ov-dark .card-body, .ov-dark .post-body { color: #fff; }
+.card.ov-dark .card-title a, .card.ov-dark .card-cat { color: #fff; }
+.card.ov-dark .card-route, .card.ov-dark .card-foot small, .ov-dark .post-body .muted { color: #e8dfd1; }
+.card.ov-dark .card-foot { border-top-color: rgba(255, 255, 255, .25); }
+
+/* ---------- FAQ beranda ---------- */
+.faq-wrap { display: grid; grid-template-columns: .8fr 1.2fr; gap: 40px; align-items: start; }
+.faq-head .eyebrow { margin-bottom: 8px; }
+.faq-head h2 { font-size: clamp(24px, 2.6vw, 32px); }
+.faq-head p { margin: 10px 0 18px; max-width: 380px; }
+.faq-list { display: grid; gap: 12px; }
+.faq-item { background: #fff; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; transition: box-shadow .25s, border-color .25s; }
+.faq-item[open] { border-color: var(--brand); box-shadow: var(--shadow); }
+.faq-item summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 14px; justify-content: space-between; padding: 16px 20px; font-weight: 700; font-size: 15.5px; color: var(--ink); }
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary:hover { color: var(--brand); }
+.faq-chev { flex: none; color: var(--brand); transition: transform .25s; }
+.faq-item[open] .faq-chev { transform: rotate(180deg); }
+.faq-a { padding: 0 20px 18px; font-size: 14.5px; color: var(--muted); }
+.faq-a p { margin: 0 0 10px; }
+.faq-a p:last-child { margin-bottom: 0; }
+.faq-a ul { margin: 0; padding-left: 18px; }
+@media (max-width: 820px) {
+  .faq-wrap { grid-template-columns: 1fr; gap: 20px; }
+  .faq-head p { max-width: none; }
+  .faq-item summary { padding: 14px 16px; font-size: 14.5px; }
+  .faq-a { padding: 0 16px 14px; }
+}

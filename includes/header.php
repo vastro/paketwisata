@@ -25,6 +25,12 @@ function site_header(string $title, string $desc = '', string $active = 'beranda
     $brandL = tint_hex($c1, 0.86);
     $heroHm = (int)setting('slider_h_mobile', '260'); if ($heroHm < 160 || $heroHm > 560) $heroHm = 260;
     $heroHd = (int)setting('slider_h_desktop', '88'); if ($heroHd < 40 || $heroHd > 100) $heroHd = 88;
+    // Overlay putih card (diatur dari admin > Pengaturan > Logo, Warna & SEO > Tampilan Card)
+    $ovC = setting('card_overlay_color', '#ffffff');
+    $ovO = max(0, min(100, (int)setting('card_overlay_opacity', '96')));
+    $ovB = max(0, min(24, (int)setting('card_overlay_blur', '8')));
+    $ovR = max(0, min(40, (int)setting('card_overlay_radius', '22')));
+    $ovS = max(0, min(80, (int)setting('card_overlay_overlap', '26')));
     $pkg = $GLOBALS['current_pkg'] ?? null;
     ?>
 <!doctype html>
@@ -48,7 +54,7 @@ function site_header(string $title, string $desc = '', string $active = 'beranda
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="<?= e($fontUrl) ?>" rel="stylesheet">
 <link rel="stylesheet" href="<?= u('assets/style.css') ?><?= '?v=' . @filemtime(__DIR__ . '/../assets/style.css') ?>">
-<style>:root{--brand:<?= e($c1) ?>;--brand-d:<?= e($brandD) ?>;--brand-l:<?= e($brandL) ?>;--gold:<?= e($c2) ?>;--dark:<?= e($c3) ?>;--foot:<?= e($cF) ?>;--label:<?= e($cL) ?>;--ink:<?= e($cT) ?>;--font-d:'<?= e($fh) ?>';--font-b:'<?= e($fb) ?>';--hero-h-m:<?= $heroHm ?>px;--hero-h-d:<?= $heroHd ?>;}</style>
+<style>:root{--brand:<?= e($c1) ?>;--brand-d:<?= e($brandD) ?>;--brand-l:<?= e($brandL) ?>;--gold:<?= e($c2) ?>;--dark:<?= e($c3) ?>;--foot:<?= e($cF) ?>;--label:<?= e($cL) ?>;--ink:<?= e($cT) ?>;--font-d:'<?= e($fh) ?>';--font-b:'<?= e($fb) ?>';--hero-h-m:<?= $heroHm ?>px;--hero-h-d:<?= $heroHd ?>;--card-ov-bg:<?= e(hex_to_rgba($ovC, $ovO / 100)) ?>;--card-ov-blur:<?= $ovB ?>px;--card-ov-radius:<?= $ovR ?>px;--card-ov-overlap:<?= $ovS ?>px;}</style>
 <?php if ($an = setting('analytics')): ?>
 <script><?= preg_replace('/<\/?script[^>]*>/i', '', $an) ?></script>
 <?php endif; ?>
@@ -75,7 +81,7 @@ window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(argume
 </script>
 <?php endif; ?>
 </head>
-<body class="<?= e($bodyClass) ?>">
+<body class="<?= e($bodyClass . ($ovO < 45 ? ' ov-dark' : '')) ?>">
 <a class="skip" href="#konten">Lewati ke konten</a>
 
 <div class="topbar">

@@ -135,3 +135,11 @@ CREATE TABLE IF NOT EXISTS click_events (
   KEY idx_events_kind (kind),
   KEY idx_events_created (created_at)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS faqs (
+  id       INT AUTO_INCREMENT PRIMARY KEY,
+  question VARCHAR(190) NOT NULL,
+  answer   TEXT NOT NULL,
+  sort     INT NOT NULL DEFAULT 10,
+  status   TINYINT(1) NOT NULL DEFAULT 1
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE utf8mb4_unicode_ci;

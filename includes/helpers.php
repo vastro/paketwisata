@@ -104,6 +104,22 @@ function tint_hex(string $hex, float $pct = 0.85): string {
     }
     return '#' . $out;
 }
+/** Warna hex -> rgba(r, g, b, a) untuk overlay putih card. */
+function hex_to_rgba(string $hex, float $alpha = 1.0): string {
+    $hex = ltrim(preg_replace('/[^0-9a-f]/i', '', $hex), '');
+    if (strlen($hex) === 3) $hex = $hex[0] . $hex[0] . $hex[1] . $hex[1] . $hex[2] . $hex[2];
+    if (strlen($hex) !== 6) $hex = 'ffffff';
+    $alpha = max(0, min(1, $alpha));
+    return sprintf('rgba(%d, %d, %d, %.2f)', hexdec(substr($hex, 0, 2)), hexdec(substr($hex, 2, 2)), hexdec(substr($hex, 4, 2)), $alpha);
+}
+/** true bila warna hex terang (untuk memilih warna teks di atasnya). */
+function hex_is_light(string $hex): bool {
+    $hex = ltrim(preg_replace('/[^0-9a-f]/i', '', $hex), '');
+    if (strlen($hex) === 3) $hex = $hex[0] . $hex[0] . $hex[1] . $hex[1] . $hex[2] . $hex[2];
+    if (strlen($hex) !== 6) return false;
+    [$r, $g, $b] = [hexdec(substr($hex, 0, 2)), hexdec(substr($hex, 2, 2)), hexdec(substr($hex, 4, 2))];
+    return (0.299 * $r + 0.587 * $g + 0.114 * $b) > 150;
+}
 
 // ---------- Rental / armada ----------
 /** Apakah kategori ini kategori rental/armada (bukan paket wisata)? */

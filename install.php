@@ -54,6 +54,8 @@ try {
         'messages' => "CREATE TABLE IF NOT EXISTS messages (id $id, name VARCHAR(100) NOT NULL, email VARCHAR(120) NOT NULL DEFAULT '',
             phone VARCHAR(30) NOT NULL DEFAULT '', subject VARCHAR(160) NOT NULL DEFAULT '', body TEXT NOT NULL,
             is_read INT NOT NULL DEFAULT 0, created_at $now)$tail",
+        'faqs' => "CREATE TABLE IF NOT EXISTS faqs (id $id, question VARCHAR(190) NOT NULL, answer TEXT NOT NULL,
+            sort INT NOT NULL DEFAULT 10, status INT NOT NULL DEFAULT 1)$tail",
     ];
     $schemas['click_events'] = ddl(
         "CREATE TABLE IF NOT EXISTS click_events (id INTEGER PRIMARY KEY AUTOINCREMENT, kind VARCHAR(20) NOT NULL, source VARCHAR(200) NOT NULL DEFAULT '',
@@ -116,9 +118,21 @@ try {
     }
     if ($repaired) $steps[] = "Struktur database diperbaiki: <b>$repaired</b> kolom yang kurang sudah ditambahkan";
     $addSettings = ['gads_id' => '', 'gads_label_wa' => '', 'gads_label_booking' => '', 'ga4_id' => '', 'meta_pixel' => '', 'track_wa' => '1', 'color_primary' => '', 'color_accent' => '', 'color_dark' => '', 'color_footer' => '', 'color_label' => '', 'color_text' => '', 'font_heading' => '', 'font_body' => '', 'slider_h_mobile' => '260', 'slider_h_desktop' => '88', 'logo' => '', 'logo_footer' => '', 'logo_w' => '275', 'logo_h' => '92', 'logo_fw' => '180', 'logo_fh' => '55', 'favicon' => '',
-                    'meta_title_home' => '', 'robots_index' => '1', 'analytics' => '', 'site_verification' => ''];
+                    'meta_title_home' => '', 'robots_index' => '1', 'analytics' => '', 'site_verification' => '',
+                    // v3: warna dashboard admin, overlay card, FAQ beranda
+                    'admin_color_sb' => '', 'admin_color_primary' => '', 'admin_color_bg' => '',
+                    'card_overlay_color' => '', 'card_overlay_opacity' => '96', 'card_overlay_blur' => '8', 'card_overlay_radius' => '22', 'card_overlay_overlap' => '26',
+                    'home_faq_on' => '1'];
     foreach ($addSettings as $k => $v) if (val('SELECT v FROM settings WHERE k = ?', [$k]) === null) { q('INSERT INTO settings (k, v) VALUES (?, ?)', [$k, $v]); }
     $steps[] = 'Pengaturan SEO, logo &amp; warna siap';
+
+    // FAQ beranda contoh: diisi hanya saat tabel faqs masih kosong (aman dijalankan ulang; editan tidak ditimpa).
+    if ((int)val('SELECT COUNT(*) FROM faqs') === 0) {
+        foreach (sindu_seed_faqs() as $i => $f) {
+            q('INSERT INTO faqs (question, answer, sort, status) VALUES (?,?,?,?)', [$f['q'], $f['a'], ($i + 1) * 10, 1]);
+        }
+        $steps[] = count(sindu_seed_faqs()) . ' FAQ beranda dibuat (edit di menu FAQ)';
+    }
 
     // Logo bawaan TourNesia: dipasang sekali bila situs belum pernah punya logo.
     if ((int)val("SELECT COUNT(*) FROM settings WHERE k = 'logo_tournesia_set'") === 0) {

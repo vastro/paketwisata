@@ -1007,3 +1007,28 @@ $OUT = [
 foreach ($OUT['categories'] as $i => $c) if (isset($ART[$c['key']])) $OUT['categories'][$i]['article'] = $ART[$c['key']];
 return $OUT;
 }
+/** FAQ default untuk beranda (diisi installer saat tabel faqs masih kosong; editable di admin > FAQ). */
+function sindu_seed_faqs(): array {
+  return [
+   ['q' => 'Apa saja isi Paket Wisata Jogja 1 hari?',
+    'a' => "Paket 1 hari mencakup city tour Keraton, Taman Sari, dan Malioboro (12 jam, mulai Rp550.000/mobil) atau Borobudur Sunrise via Puncak Setumbu + Jeep Merapi (14 jam, mulai Rp350.000/orang). Semua paket private trip dan sudah termasuk mobil, sopir, dan BBM. Tiket masuk objek wisata bisa disertakan sesuai permintaan."],
+   ['q' => 'Berapa harga Paket Wisata Jogja 2 hari 1 malam?',
+    'a' => "Paket 2 hari 1 malam mulai sekitar Rp750.000 per orang untuk rombongan, sudah termasuk hotel, transportasi, sopir, dan rute per hari. Semakin banyak peserta, harga per orang semakin murah. Rute favorit: Borobudur – Merapi – Pantai Timang, atau Dieng – city tour."],
+   ['q' => 'Apakah Paket Wisata Jogja 3 hari cocok untuk keluarga dengan anak?',
+    'a' => "Sangat cocok. Rute 3 hari 2 malam dibuat santai: maksimal 2–3 destinasi per hari, hotel pusat kota atau dekat destinasi, dan waktu istirahat cukup. Pilihan ringan untuk anak: Malioboro, Taman Sari, kebun binatang Gembira Loka, pantai berpasir halus, serta jeep Merapi rute pendek."],
+   ['q' => 'Apa perbedaan Paket Wisata Jogja 4 hari dan 5 hari?',
+    'a' => "Paket 4 hari 3 malam menggabungkan Jogja + Dieng atau Solo. Paket 5 hari 4 malam menambah destinasi jauh seperti Pantai Timang/Tong Tounge, Jomblang Cave, atau cukup tempo lebih longgar tanpa berpindah hotel terlalu sering. Pilih 5 hari jika ingin liburan tanpa terburu-buru."],
+   ['q' => 'Bagaimana itinerary Paket Honeymoon Jogja?',
+    'a' => "Paket honeymoon mulai Rp1.850.000 per pasangan: villa private pool, dekorasi bunga dan hand bouquet, sunrise berdua di Puncak Setumbu, sunset di Candi Ijo, serta dinner romantis. Rute bisa di-custom sesuai keinginan, misalnya tambahan foto prewedding di Berbah atau pantai selatan."],
+   ['q' => 'Apa saja pilihan Rental Mobil Jogja?',
+    'a' => "Ada dua pilihan: lepas kunci mulai Rp300.000/hari (Toyota Avanza 7 kursi, manual) dan pakai sopir mulai Rp450.000/hari (sudah termasuk BBM untuk area Jogja). Armada lain: Xenia, Brio, Innova, Hiace, hingga ELF. Semua mobil terawat dan siap pakai."],
+   ['q' => 'Apa isi Paket Gathering Jogja dan Paket Gathering Perusahaan?',
+    'a' => "Paket gathering (komunitas/keluarga besar) berisi outbound, fun games di pantai, makan bersama, dan malam keakraban. Paket gathering perusahaan menambahkan meeting ballroom, team building karyawan, gala dinner, bus pariwisata, dokumentasi, dan asuransi. Penawaran (penawaran resmi) dibuat khusus sesuai jumlah peserta."],
+   ['q' => 'Bagaimana cara booking paket di Sindu Wisata?',
+    'a' => "Pilih paket, klik Book Now lalu isi form booking, atau langsung chat WhatsApp admin. Setelah jadwal disepakati, DP 30% mengunci mobil, hotel, dan tiket; pelunasan pada hari keberangkatan (bisa transfer atau cash)."],
+   ['q' => 'Apakah bisa request rute custom?',
+    'a' => "Bisa. Semua paket bersifat private trip sehingga rute, jam mulai, dan destinasi dapat disesuaikan. Ceritakan keinginan Anda lewat WhatsApp, tim kami menyusun itinerary dan penawaran harga gratis tanpa komitmen."],
+   ['q' => 'Apakah harga sudah termasuk tiket masuk objek wisata?',
+    'a' => "Harga paket umumnya mencakup transportasi, sopir, dan BBM; tiket masuk ditampilkan terpisah agar transparan (tidak ada biaya tersembunyi). Jika Anda ingin all-in termasuk tiket, pilih opsi \"termasuk tiket\" saat konsultasi dan kami hitungkan di penawaran."],
+  ];
+}

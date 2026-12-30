@@ -14,18 +14,36 @@ foreach ($featured as $p) $byCat[$p['category_id']]['items'][] = $p;
 $arts = rows("SELECT * FROM articles WHERE status = 'publish' ORDER BY created_at DESC LIMIT 3");
 $testi = rows("SELECT * FROM testimonials WHERE status = 1 ORDER BY sort, id LIMIT 8");
 $countPkg = (int)val("SELECT COUNT(*) FROM packages WHERE status = 'publish'");
-$stats = [
-    [$countPkg, 'Paket Wisata'],
-    ['12rb+', 'Traveler Liburan'],
-    ['4.9', 'Rating Ulasan'],
-    ['10', 'Tahun Melayani'],
-];
-$why = [
-    ['icon' => 'shield', 't' => 'Terpercaya & Legal', 'd' => 'Sudah berpengalaman lebih dari 10 tahun melayani wisatawan di Jogja dengan ratusan ulasan positif.'],
-    ['icon' => 'wallet', 't' => 'Harga Transparan', 'd' => 'Tidak ada biaya tersembunyi. Semua yang termasuk dan tidak termasuk tertulis jelas di setiap paket.'],
-    ['icon' => 'users', 't' => 'Private Trip', 'd' => 'Perjalanan hanya untuk Anda dan rombongan, bebas mengatur waktu dan tujuan.'],
-    ['icon' => 'car', 't' => 'Sopir Profesional', 'd' => 'Sopir lokal berpengalaman yang paham medan, sejarah, dan spot foto terbaik.'],
-];
+
+// Semua teks beranda di bawah ini bisa diubah dari Admin > Editor Beranda (disimpan sebagai settings).
+$stats = [];
+for ($i = 1; $i <= 4; $i++) {
+    $n = setting("home_stat{$i}_n", ['', '12rb+', '4.9', '10'][$i - 1]);
+    $l = setting("home_stat{$i}_l", ['Paket Wisata', 'Traveler Liburan', 'Rating Ulasan', 'Tahun Melayani'][$i - 1]);
+    if ($n === '') $n = (string)($i === 1 ? $countPkg : ['12rb+', '4.9', '10'][$i - 1]);
+    $stats[] = [$n, $l];
+}
+$why = [];
+for ($i = 1; $i <= 4; $i++) {
+    $d = [
+        ['shield', 'Terpercaya & Legal', 'Sudah berpengalaman lebih dari 10 tahun melayani wisatawan di Jogja dengan ratusan ulasan positif.'],
+        ['wallet', 'Harga Transparan', 'Tidak ada biaya tersembunyi. Semua yang termasuk dan tidak termasuk tertulis jelas di setiap paket.'],
+        ['users', 'Private Trip', 'Perjalanan hanya untuk Anda dan rombongan, bebas mengatur waktu dan tujuan.'],
+        ['car', 'Sopir Profesional', 'Sopir lokal berpengalaman yang paham medan, sejarah, dan spot foto terbaik.'],
+   ][$i - 1];
+    $why[] = ['icon' => setting("home_feat{$i}_icon", $d[0]), 't' => setting("home_feat{$i}_t", $d[1]), 'd' => setting("home_feat{$i}_d", $d[2])];
+}
+$steps = [];
+for ($i = 1; $i <= 4; $i++) {
+    $d = [
+        ['Pilih Paket', 'Tentukan paket sesuai durasi libur dan budget, atau minta rute custom.'],
+        ['Isi Form / Chat', 'Isi form booking atau chat WhatsApp admin untuk konfirmasi jadwal.'],
+        ['Bayar DP', 'DP 30% untuk mengunci mobil, hotel, dan tiket. Pelunasan saat hari H.'],
+        ['Enjoy Jogja', 'Kami antar-jemput, Anda tinggal menikmati perjalanan bersama sopir kami.'],
+   ][$i - 1];
+    $steps[] = [sprintf('%02d', $i), setting("home_step{$i}_t", $d[0]), setting("home_step{$i}_d", $d[1])];
+}
+$faqs = setting('home_faq_on', '1') === '1' ? rows("SELECT * FROM faqs WHERE status = 1 ORDER BY sort, id") : [];
 site_header('index', setting('meta_desc'), 'beranda', 'page-home');
 ?>
 <section class="hero" id="hero">
@@ -70,10 +88,10 @@ site_header('index', setting('meta_desc'), 'beranda', 'page-home');
   <div class="wrap">
     <div class="sec-head">
       <div>
-        <span class="eyebrow">Paket Wisata Jogja</span>
-        <h2>Pilih Petualangan Anda</h2>
+        <span class="eyebrow"><?= e(setting('home_pkg_eyebrow', 'Paket Wisata Jogja')) ?></span>
+        <h2><?= e(setting('home_pkg_title', 'Pilih Petualangan Anda')) ?></h2>
       </div>
-      <p class="muted">Dari city tour satu hari, honeymoon, sampai gathering perusahaan, semua sudah termasuk transportasi, tiket, dan sopir.</p>
+      <p class="muted"><?= e(setting('home_pkg_desc', 'Dari city tour satu hari, honeymoon, sampai gathering perusahaan, semua sudah termasuk transportasi, tiket, dan sopir.')) ?></p>
     </div>
     <div class="tabs" role="tablist">
       <?php $i = 0; foreach ($byCat as $g): if (!$g['items']) continue; ?>
@@ -101,7 +119,7 @@ site_header('index', setting('meta_desc'), 'beranda', 'page-home');
     </div>
     <div>
       <span class="eyebrow">Tentang Kami</span>
-      <h2><?= e(setting('site_name')) ?>, Tim Lokal yang Paham Jogja</h2>
+      <h2><?= e(setting('home_about_title', setting('site_name') . ', Tim Lokal yang Paham Jogja')) ?></h2>
       <p class="lead muted"><?= e(setting('about')) ?></p>
       <div class="grid feat-grid">
         <?php foreach ($why as $w): ?>
@@ -116,14 +134,11 @@ site_header('index', setting('meta_desc'), 'beranda', 'page-home');
 <section class="section">
   <div class="wrap">
     <div class="sec-head center">
-      <span class="eyebrow">Cara Booking</span>
-      <h2>Liburan Tinggal Berangkat</h2>
+      <span class="eyebrow"><?= e(setting('home_steps_eyebrow', 'Cara Booking')) ?></span>
+      <h2><?= e(setting('home_steps_title', 'Liburan Tinggal Berangkat')) ?></h2>
     </div>
     <ol class="steps">
-      <li><span>01</span><b>Pilih Paket</b><p>Tentukan paket sesuai durasi libur dan budget, atau minta rute custom.</p></li>
-      <li><span>02</span><b>Isi Form / Chat</b><p>Isi form booking atau chat WhatsApp admin untuk konfirmasi jadwal.</p></li>
-      <li><span>03</span><b>Bayar DP</b><p>DP 30% untuk mengunci mobil, hotel, dan tiket. Pelunasan saat hari H.</p></li>
-      <li><span>04</span><b>Enjoy Jogja</b><p>Kami antar-jemput, Anda tinggal menikmati perjalanan bersama sopir kami.</p></li>
+      <?php foreach ($steps as [$no, $t, $d]): ?><li><span><?= e($no) ?></span><b><?= e($t) ?></b><p><?= e($d) ?></p></li><?php endforeach; ?>
     </ol>
   </div>
 </section>
@@ -131,8 +146,8 @@ site_header('index', setting('meta_desc'), 'beranda', 'page-home');
 <section class="section section-dark">
   <div class="wrap">
     <div class="sec-head center light">
-      <span class="eyebrow light">Testimoni</span>
-      <h2>Cerita Mereka Bersama <?= e(setting('site_name')) ?></h2>
+      <span class="eyebrow light"><?= e(setting('home_testi_eyebrow', 'Testimoni')) ?></span>
+      <h2><?= e(setting('home_testi_title', 'Cerita Mereka Bersama ' . setting('site_name'))) ?></h2>
     </div>
     <div class="testi-track" id="testi-track">
       <?php foreach ($testi as $t): ?>
@@ -150,7 +165,7 @@ site_header('index', setting('meta_desc'), 'beranda', 'page-home');
 <section class="section">
   <div class="wrap">
     <div class="sec-head">
-      <div><span class="eyebrow">Artikel Wisata</span><h2>Tips &amp; Inspirasi Liburan</h2></div>
+      <div><span class="eyebrow"><?= e(setting('home_art_eyebrow', 'Artikel Wisata')) ?></span><h2><?= e(setting('home_art_title', 'Tips & Inspirasi Liburan')) ?></h2></div>
       <a class="btn btn-outline" href="<?= u(PRETTY_URL ? 'artikel.html' : 'blog.php') ?>">Semua Artikel</a>
     </div>
     <div class="grid cards-3 postgrid">
@@ -169,16 +184,44 @@ site_header('index', setting('meta_desc'), 'beranda', 'page-home');
   </div>
 </section>
 
+<?php if ($faqs): ?>
+<section class="section section-cream" id="faq">
+  <div class="wrap faq-wrap">
+    <div class="faq-head">
+      <span class="eyebrow"><?= e(setting('home_faq_eyebrow', 'FAQ')) ?></span>
+      <h2><?= e(setting('home_faq_title', 'Pertanyaan yang Sering Diajukan')) ?></h2>
+      <p class="muted"><?= e(setting('home_faq_desc', 'Belum menemukan jawabannya? Chat WhatsApp kami, dibalas cepat setiap hari 07.00–21.00 WIB.')) ?></p>
+      <a class="btn btn-primary btn-sm" data-src="Section FAQ" href="<?= e(wa_link('Halo, saya ingin bertanya seputar paket wisata Jogja.')) ?>" target="_blank" rel="noopener"><?= icon('wa', 16) ?> Tanya via WhatsApp</a>
+    </div>
+    <div class="faq-list">
+      <?php foreach ($faqs as $i => $f): ?>
+      <details class="faq-item" <?= $i === 0 ? 'open' : '' ?>>
+        <summary><?= e($f['question']) ?><?= icon('chevron', 18, 'icon faq-chev') ?></summary>
+        <div class="faq-a"><?= body_html($f['answer']) ?></div>
+      </details>
+      <?php endforeach; ?>
+    </div>
+  </div>
+</section>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[<?php
+$ld = [];
+foreach ($faqs as $f) $ld[] = '{"@type":"Question","name":' . json_encode($f['question']) . ',"acceptedAnswer":{"@type":"Answer","text":' . json_encode(strip_tags($f['answer'])) . '}}';
+echo implode(',', $ld);
+?>]}
+</script>
+<?php endif; ?>
+
 <section class="section section-tight join-top">
   <div class="wrap">
     <div class="cta-band">
       <div>
-        <h2>Siap Jelajahi Jogja?</h2>
-        <p>Konsultasikan rute liburan Anda sekarang, gratis, tanpa harus booking dulu.</p>
+        <h2><?= e(setting('home_cta_title', 'Siap Jelajahi Jogja?')) ?></h2>
+        <p><?= e(setting('home_cta_desc', 'Konsultasikan rute liburan Anda sekarang, gratis, tanpa harus booking dulu.')) ?></p>
       </div>
       <div class="btn-row">
-        <a class="btn btn-primary" data-src="CTA Bawah Beranda" href="<?= e(wa_link('Halo ' . setting('site_name') . ', saya mau tanya paket wisata.')) ?>" target="_blank" rel="noopener"><?= icon('wa', 18) ?> Chat WhatsApp</a>
-        <a class="btn btn-ghost" href="<?= u('kontak.php') ?>">Hubungi Kami</a>
+        <a class="btn btn-primary" data-src="CTA Bawah Beranda" href="<?= e(wa_link('Halo ' . setting('site_name') . ', saya mau tanya paket wisata.')) ?>" target="_blank" rel="noopener"><?= icon('wa', 18) ?> <?= e(setting('home_cta_btn1', 'Chat WhatsApp')) ?></a>
+        <a class="btn btn-ghost" href="<?= u('kontak.php') ?>"><?= e(setting('home_cta_btn2', 'Hubungi Kami')) ?></a>
       </div>
     </div>
   </div>

@@ -48,6 +48,30 @@ if (is_post() && isset($_POST['save_look'])) {
     }
     if (!$err) flash('Logo, favicon, warna, dan font disimpan.'); redirect(u(ADMIN_PATH . '/pengaturan.php?tab=tampilan'));
 }
+// v3: warna dashboard admin
+$adminColorFields = ['admin_color_sb' => ['Warna sidebar menu', '#1b2530'], 'admin_color_primary' => ['Warna aksen dashboard', '#b4441f'], 'admin_color_bg' => ['Warna latar konten', '#f4f6f8']];
+if (is_post() && isset($_POST['save_admin_color'])) {
+    csrf_check();
+    foreach ($adminColorFields as $k => $f) {
+        $c = strtolower(trim($_POST[$k] ?? '')); $old = setting($k, $f[1]);
+        $c = ($c !== '' && preg_match('/^#([0-9a-f]{3}|[0-9a-f]{6})$/', $c)) ? $c : $old;
+        if (strlen($c) === 4) $c = '#' . $c[1] . $c[1] . $c[2] . $c[2] . $c[3] . $c[3];
+        set_setting($k, $c);
+    }
+    flash('Warna dashboard admin disimpan.'); redirect(u(ADMIN_PATH . '/pengaturan.php?tab=tampilan'));
+}
+// v3: overlay putih card
+$cardRangeFields = ['card_overlay_opacity' => ['Transparansi overlay', 0, 100, 96], 'card_overlay_blur' => ['Kabur (blur) di belakang overlay', 0, 24, 8], 'card_overlay_radius' => ['Kelengkungan sudut panel putih', 0, 40, 22], 'card_overlay_overlap' => ['Tinggi tumpukan ke gambar', 0, 80, 26]];
+if (is_post() && isset($_POST['save_card'])) {
+    csrf_check();
+    $c = strtolower(trim($_POST['card_overlay_color'] ?? ''));
+    set_setting('card_overlay_color', preg_match('/^#([0-9a-f]{3}|[0-9a-f]{6})$/', $c) ? (strlen($c) === 4 ? '#' . $c[1] . $c[1] . $c[2] . $c[2] . $c[3] . $c[3] : $c) : setting('card_overlay_color', '#ffffff'));
+    foreach ($cardRangeFields as $k => $f) {
+        $n = (int)($_POST[$k] ?? $f[3]);
+        set_setting($k, (string)max($f[1], min($f[2], $n)));
+    }
+    flash('Tampilan card disimpan.'); redirect(u(ADMIN_PATH . '/pengaturan.php?tab=tampilan'));
+}
 $adFields = ['gads_id' => ['ID Google Ads', 'contoh: AW-123456789 (dari Google Ads > Setup > Conversions)'], 'gads_label_wa' => ['Label konversi – klik WhatsApp', 'Label aksi konversi untuk klik chat WhatsApp'],
     'gads_label_booking' => ['Label konversi – form booking', 'Label aksi konversi untuk pengiriman form booking'], 'ga4_id' => ['ID Google Analytics 4', 'contoh: G-XXXXXXXXXX'], 'meta_pixel' => ['Meta Pixel ID (Facebook)', '15–16 digit angka, untuk pelacakan konversi Facebook/Instagram Ads']];
 if (is_post() && isset($_POST['save_ads'])) {
@@ -196,6 +220,106 @@ $tabs = [['identitas', 'Identitas & Kontak'], ['tampilan', 'Logo, Warna & Font']
     </div>
     <small class="hint">Pratinjau memakai warna yang tersimpan. Simpan lalu buka website untuk melihat hasilnya.</small></div>
   <div class="actions"><button class="btn btn-primary">Simpan Logo, Favicon & Warna</button></div>
+</form>
+
+<form method="post" class="form panel"><?= csrf_field() ?><input type="hidden" name="save_admin_color" value="1">
+  <div class="panel-head"><h3 class="sect-title"><?= icon('palette') ?> Warna Dashboard Admin</h3><button class="btn btn-primary btn-sm">Simpan</button></div>
+  <p class="small muted">Mengatur warna tampilan dashboard admin ini saja (sidebar, aksen tombol/menu aktif, dan latar konten) &mdash; tidak mengubah warna website publik.</p>
+  <div class="form-grid">
+    <?php foreach ($adminColorFields as $k => $f): ?>
+    <label class="field"><span><?= e($f[0]) ?></span>
+      <div class="swatches"><input type="color" name="<?= e($k) ?>" value="<?= e(setting($k, $f[1])) ?>" style="width:52px;height:36px;padding:2px;border:1px solid #cfd6df;border-radius:8px;background:#fff">
+      <input type="text" value="<?= e(setting($k, $f[1])) ?>" maxlength="7" pattern="#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})" data-admin-color="<?= e($k) ?>"></div>
+      <small class="hint">Kode hex, contoh <?= e($f[1]) ?>. Default: <?= e($f[1]) ?>.</small></label>
+    <?php endforeach; ?>
+  </div>
+  <div class="field" style="margin-top:10px"><span>Pratinjau dashboard</span>
+    <div class="admin-preview" id="adminPrev" style="display:flex;border-radius:14px;overflow:hidden;border:1px solid #e5e9ef;max-width:560px;height:190px">
+      <div id="adminPrevSb" style="width:150px;background:<?= e(setting('admin_color_sb', '#1b2530')) ?>;color:#c7d0dc;padding:12px 10px;display:flex;flex-direction:column;gap:6px">
+        <span style="color:#fff;font-weight:700;font-size:12px;margin-bottom:6px">Admin Panel</span>
+        <span class="adm-prev-item" style="background:<?= e(setting('admin_color_primary', '#b4441f')) ?>;color:#fff">Dashboard</span>
+        <span class="adm-prev-item">Paket Wisata</span>
+        <span class="adm-prev-item">Booking</span>
+        <span class="adm-prev-item">Pengaturan</span>
+      </div>
+      <div id="adminPrevBg" style="flex:1;background:<?= e(setting('admin_color_bg', '#f4f6f8')) ?>;padding:14px">
+        <div style="background:#fff;border-radius:10px;padding:12px;box-shadow:0 1px 3px rgba(16,24,40,.08)"><b style="font-size:13px">Klik WhatsApp Hari Ini</b><div style="font-size:22px;font-weight:700;color:<?= e(setting('admin_color_primary', '#b4441f')) ?>">12</div></div>
+      </div>
+    </div>
+    <small class="hint">Jika sidebar dibuat terang, warna teks menyesuaikan otomatis. Simpan lalu muat ulang halaman untuk melihat hasilnya.</small></div>
+  <script>
+  (function () {
+    var hex2rgb = function (h) { h = h.replace('#', ''); if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2]; return [parseInt(h.substr(0, 2), 16), parseInt(h.substr(2, 2), 16), parseInt(h.substr(4, 2), 16)]; };
+    var inputs = {};
+    ['admin_color_sb', 'admin_color_primary', 'admin_color_bg'].forEach(function (k) { inputs[k] = document.querySelector('[name=' + k + ']'); });
+    Object.keys(inputs).forEach(function (k) {
+      var el = inputs[k]; if (!el) return;
+      el.addEventListener('input', function () {
+        var sb = inputs.admin_color_sb.value, c = hex2rgb(sb), lum = 0.299 * c[0] + 0.587 * c[1] + 0.114 * c[2];
+        var txt = lum > 150 ? '#435062' : '#c7d0dc';
+        if (k === 'admin_color_sb') { document.getElementById('adminPrevSb').style.background = sb; document.getElementById('adminPrevSb').style.color = txt; document.getElementById('adminPrevSb').children[0].style.color = lum > 150 ? '#1b2430' : '#ffffff'; }
+        if (k === 'admin_color_primary') { document.querySelector('.adm-prev-item').style.background = el.value; document.querySelector('#adminPrevBg b + div').style.color = el.value; }
+        if (k === 'admin_color_bg') document.getElementById('adminPrevBg').style.background = el.value;
+      });
+    });
+  })();
+  </script>
+  <div class="actions"><button class="btn btn-primary">Simpan Warna Dashboard Admin</button></div>
+</form>
+
+<form method="post" class="form panel"><?= csrf_field() ?><input type="hidden" name="save_card" value="1">
+  <div class="panel-head"><h3 class="sect-title"><?= icon('image') ?> Tampilan Card (Overlay Putih)</h3><button class="btn btn-primary btn-sm">Simpan</button></div>
+  <p class="small muted">Mengatur panel putih pada semua card (paket wisata, rental, artikel) seperti card di sindutrans.id: warna, transparansi, keburan, kelengkungan sudut, dan tinggi tumpukan ke gambar.</p>
+  <div class="form-grid">
+    <label class="field"><span>Warna overlay</span>
+      <div class="swatches"><input type="color" name="card_overlay_color" value="<?= e(setting('card_overlay_color', '#ffffff')) ?>" style="width:52px;height:36px;padding:2px;border:1px solid #cfd6df;border-radius:8px;background:#fff">
+      <input type="text" value="<?= e(setting('card_overlay_color', '#ffffff')) ?>" maxlength="7" pattern="#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})" data-card-color="card_overlay_color"></div>
+      <small class="hint">Default putih #ffffff.</small></label>
+    <?php foreach ($cardRangeFields as $k => $f): ?>
+    <label class="field"><span><?= e($f[0]) ?></span>
+      <div class="swatches"><input type="range" name="<?= e($k) ?>" min="<?= $f[1] ?>" max="<?= $f[2] ?>" value="<?= e(setting($k, (string)$f[3])) ?>" data-range="<?= e($k) ?>" style="flex:1">
+      <output data-out="<?= e($k) ?>" style="min-width:44px;text-align:center;font-weight:700"><?= e(setting($k, (string)$f[3])) ?><?= $k === 'card_overlay_opacity' ? '%' : 'px' ?></output></div>
+      <small class="hint"><?= $k === 'card_overlay_opacity' ? '0% = penuh transparan (teks otomatis jadi putih agar terbaca), 100% = putih solid. Default 96%.' : ($k === 'card_overlay_blur' ? 'Efek kaca buram di belakang panel. Default 8px.' : ($k === 'card_overlay_radius' ? 'Sudut atas panel putih membulat. Default 22px.' : 'Seberapa tinggi panel menempel naik ke atas gambar. Default 26px.')) ?></small></label>
+    <?php endforeach; ?>
+  </div>
+  <div class="field" style="margin-top:12px"><span>Pratinjau card</span>
+    <div class="card" id="cardPrev" style="max-width:340px;--card-ov-bg:<?= e(hex_to_rgba(setting('card_overlay_color', '#ffffff'), ((int)setting('card_overlay_opacity', '96')) / 100)) ?>;--card-ov-blur:<?= (int)setting('card_overlay_blur', '8') ?>px;--card-ov-radius:<?= (int)setting('card_overlay_radius', '22') ?>px;--card-ov-overlap:<?= (int)setting('card_overlay_overlap', '26') ?>px">
+      <div class="card-media" style="aspect-ratio:3/2;background:linear-gradient(135deg,#7fb1d9,#2f6fb3);position:relative"><span class="badge badge-light" style="position:absolute;left:12px;top:12px">12 Jam</span></div>
+      <div class="card-body" style="padding:20px 22px 22px;display:flex;flex-direction:column">
+        <a class="card-cat" tabindex="-1">PAKET WISATA JOGJA 1 HARI</a>
+        <h3 class="card-title" style="font-size:18px">Jogja City Tour &ndash; Keraton, Taman Sari &amp; Malioboro</h3>
+        <p class="card-route"><?= icon('map', 15) ?> Keraton &bull; Taman Sari &bull; Malioboro</p>
+        <div class="card-foot"><div><small>Mulai dari</small><div class="price">Rp550.000 <span>/mobil</span></div></div><span class="btn btn-primary btn-sm">Book Now</span></div>
+      </div>
+    </div>
+    <small class="hint">Pratinjau berubah langsung saat pengaturan digeser. Klik Simpan untuk menerapkan ke website.</small></div>
+  <script>
+  (function () {
+    var hex2rgb = function (h) { h = h.replace('#', ''); if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2]; return [parseInt(h.substr(0, 2), 16), parseInt(h.substr(2, 2), 16), parseInt(h.substr(4, 2), 16)]; };
+    function apply() {
+      var c = document.querySelector('[name=card_overlay_color]').value;
+      var op = +document.querySelector('[name=card_overlay_opacity]').value;
+      var bl = +document.querySelector('[name=card_overlay_blur]').value;
+      var rd = +document.querySelector('[name=card_overlay_radius]').value;
+      var ov = +document.querySelector('[name=card_overlay_overlap]').value;
+      var rgb = hex2rgb(c);
+      var p = document.getElementById('cardPrev');
+      p.style.setProperty('--card-ov-bg', 'rgba(' + rgb[0] + ',' + rgb[1] + ',' + rgb[2] + ',' + (op / 100) + ')');
+      p.style.setProperty('--card-ov-blur', bl + 'px');
+      p.style.setProperty('--card-ov-radius', rd + 'px');
+      p.style.setProperty('--card-ov-overlap', ov + 'px');
+      p.classList.toggle('ov-dark', op < 45);
+      document.querySelector('[data-out=card_overlay_opacity]').textContent = op + '%';
+      document.querySelector('[data-out=card_overlay_blur]').textContent = bl + 'px';
+      document.querySelector('[data-out=card_overlay_radius]').textContent = rd + 'px';
+      document.querySelector('[data-out=card_overlay_overlap]').textContent = ov + 'px';
+    }
+    ['card_overlay_color', 'card_overlay_opacity', 'card_overlay_blur', 'card_overlay_radius', 'card_overlay_overlap'].forEach(function (k) {
+      var el = document.querySelector('[name=' + k + ']'); el && el.addEventListener('input', apply);
+    });
+  })();
+  </script>
+  <div class="actions"><button class="btn btn-primary">Simpan Tampilan Card</button></div>
 </form>
 
 <?php elseif ($tab === 'seo'): ?>
